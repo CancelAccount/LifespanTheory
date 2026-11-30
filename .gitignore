@@ -1,0 +1,41 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.sln.docstates
+.vscode/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# C# 编译中间产物
+1.7/Source/obj/
+1.7/Source/bin/
+1.7/AssembliesDebug/
+
+# 临时文件
+*.tmp
+*.temp
+*.cache
+~$*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# 操作系统
+.DS_Store
+
+# 打包产物
+dist/
+
+# 1.7 游戏内 bake 的资产包，属构建产物，不入库
+Assets.zip
+Assets.zip.*
+
+# 工作区配置
+*.code-workspace
+
+# IDE 截图缓存
+.screenshots/

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RA.LogPrefix>[RomanceAgePatch]</RA.LogPrefix>
+  <RA.SettingsCategory>Romance Age Patch</RA.SettingsCategory>
+  <RA.Settings.Enabled>Enable life-stage scaling</RA.Settings.Enabled>
+  <RA.Settings.EnabledTip>Romance chance is evaluated by life-stage-equivalent age instead of absolute age gap; disable to restore vanilla behavior.</RA.Settings.EnabledTip>
+  <RA.Settings.VerboseLog>Verbose logging</RA.Settings.VerboseLog>
+  <RA.Settings.VerboseLogTip>Enable for troubleshooting; keep off during normal play.</RA.Settings.VerboseLogTip>
+  <RA.Settings.AllowMinorRomance>Disable the minor-romance gate</RA.Settings.AllowMinorRomance>
+  <RA.Settings.AllowMinorRomanceTip>Disables the vanilla age-16 protection gate for non-short-lived species, lowering it to age-13. (If you pick this, brace yourself for a shock.)</RA.Settings.AllowMinorRomanceTip>
+  <RA.Settings.CrossSpeciesFactor>Cross-species romance factor</RA.Settings.CrossSpeciesFactor>
+  <RA.Settings.CrossSpeciesFactorTip>Extra chance multiplier for romance between different humanlike races; default 100%, lower it to make cross-species love rarer.</RA.Settings.CrossSpeciesFactorTip>
+  <RA.Letter.LoliconPunishment.Label>Zap!</RA.Letter.LoliconPunishment.Label>
+  <RA.Letter.LoliconPunishment.Text>Romance with minors? Straight to the lightning storm.</RA.Letter.LoliconPunishment.Text>
+</LanguageData>

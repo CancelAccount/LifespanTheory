@@ -1,0 +1,33 @@
+using Verse;
+
+namespace RomanceAgePatch
+{
+    /// <summary>
+    /// mod 的持久化设置，由游戏写入 ModSettings 文件。
+    /// 字段新增时必须在 ExposeData 中登记，否则不会随存档/配置保存。
+    /// </summary>
+    public class RASettings : ModSettings
+    {
+        /// <summary>是否启用生命阶段折算；关闭时完全回落原版绝对年龄计算。</summary>
+        public bool enabled = true;
+
+        /// <summary>是否放行未成年恋爱（关闭原版 16 岁未成年保护门）；默认关闭，开启时触发警告彩蛋。</summary>
+        public bool allowMinorRomance = false;
+
+        /// <summary>Humanlike 跨种族求偶的额外系数（0.05–1）；默认 0.2，仅作用于不同 def 的类人种族。</summary>
+        public float crossSpeciesFactor = RAConstants.DefaultCrossSpeciesFactor;
+
+        /// <summary>是否输出详细日志；发行版默认关闭，避免刷屏。</summary>
+        public bool verboseLogging;
+
+        /// <summary>序列化设置字段。</summary>
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref enabled, "enabled", true);
+            Scribe_Values.Look(ref allowMinorRomance, "allowMinorRomance", false);
+            Scribe_Values.Look(ref crossSpeciesFactor, "crossSpeciesFactor", RAConstants.DefaultCrossSpeciesFactor);
+            Scribe_Values.Look(ref verboseLogging, "verboseLogging", false);
+        }
+    }
+}

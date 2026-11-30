@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 1.7 工程。游戏为定制 CoreCLR（net10.0）运行时，程序集扁平放在游戏根目录：
+       Assembly-CSharp.dll / RimWorld.dll / UnityStubs.dll（Unity API 的 stub 实现）。
+       源码位于本目录（1.7\Source\Core），csproj 与源码同层，便于新增模块目录。
+       Harmony 为硬依赖（工坊 mod 2009463077），运行时由其 0Harmony.dll 提供 patch 能力。 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>RomanceAgePatch</AssemblyName>
+    <RootNamespace>RomanceAgePatch</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <!-- 不写入 git 提交号，避免每次重新构建后入库的 dll 显示为已修改 -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- 游戏直接加载 mod dll，不生成 .deps.json -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- Release 输出到发行目录，Debug 隔离到 AssembliesDebug，避免覆盖已入库的发行版 dll -->
+    <OutputPath Condition="'$(Configuration)' == 'Debug'">..\AssembliesDebug</OutputPath>
+    <OutputPath Condition="'$(Configuration)' != 'Debug'">..\Assemblies</OutputPath>
+  </PropertyGroup>
+
+  <!-- 从 1.7\Source 向上 4 层回到 RimWorld 根目录；Harmony 在工坊 mod 2009463077 的 1.7\Assemblies。
+       命令行可用 -p:RimWorldDir=<目录> -p:HarmonyDir=<目录> 覆盖 -->
+  <PropertyGroup>
+    <RimWorldDir>..\..\..\..</RimWorldDir>
+    <HarmonyDir>$(RimWorldDir)\..\..\workshop\content\294100\2009463077\1.7\Assemblies</HarmonyDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RimWorld">
+      <HintPath>$(RimWorldDir)\RimWorld.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

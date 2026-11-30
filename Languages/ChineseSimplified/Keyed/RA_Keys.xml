@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <RA.LogPrefix>[恋爱年龄补丁]</RA.LogPrefix>
+  <RA.SettingsCategory>恋爱年龄补丁</RA.SettingsCategory>
+  <RA.Settings.Enabled>启用生命阶段折算</RA.Settings.Enabled>
+  <RA.Settings.EnabledTip>恋爱成功率按生命阶段当量而非绝对年龄差计算；关闭后完全恢复原版行为。</RA.Settings.EnabledTip>
+  <RA.Settings.VerboseLog>输出详细日志</RA.Settings.VerboseLog>
+  <RA.Settings.VerboseLogTip>排查问题时开启；正常游玩请保持关闭。</RA.Settings.VerboseLogTip>
+  <RA.Settings.AllowMinorRomance>关闭未成年恋爱门控</RA.Settings.AllowMinorRomance>
+  <RA.Settings.AllowMinorRomanceTip>关闭原版非短生物种的 16 岁未成年保护门，降低为相对年龄13岁。（选择此选项后请做好防电准备）</RA.Settings.AllowMinorRomanceTip>
+  <RA.Settings.CrossSpeciesFactor>跨种族求偶系数</RA.Settings.CrossSpeciesFactor>
+  <RA.Settings.CrossSpeciesFactorTip>不同类人种族之间求偶的额外系数；默认 100%，调低可让跨种族相恋更稀有。</RA.Settings.CrossSpeciesFactorTip>
+  <RA.Letter.LoliconPunishment.Label>电！</RA.Letter.LoliconPunishment.Label>
+  <RA.Letter.LoliconPunishment.Text>踏马的萝莉控我电死你！</RA.Letter.LoliconPunishment.Text>
+</LanguageData>

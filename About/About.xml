@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Romance Age Patch</name>
+  <author>Cancelation</author>
+  <packageId>Cancelation.RomanceAgePatch</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>
+    恋爱年龄补丁：殖民者恋爱成功率改用相对生命周期非绝对年龄差，长寿 / 短生种族之间不再因年龄差过大而无恋爱机会。
+    如80岁成年，750年寿命的种族在100岁时可以和18岁的人类恋爱时无年龄差惩罚。
+
+    Romance Age Patch: romance chance between colonists is evaluated by relative lifespan instead of absolute age gap, so long-lived and short-lived races no longer lose all romance opportunity due to age difference.
+    Example: A race with 80 years of lifespan can have a romance chance with a human at age 18, even if the race is 100 years old.
+  </description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>erdelf.humanoidalienraces</li>
+  </loadAfter>
+</ModMetaData>

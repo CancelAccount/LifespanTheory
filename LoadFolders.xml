@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+  <!-- 1.7 起游戏改为 CoreCLR（net10.0），程序集与 1.6 不通用。
+       本 mod 首个版本只支持 1.7，根目录放 About / Languages，版本内容全部在 1.7 下。 -->
+  <v1.7>
+    <li>/</li>
+    <li>1.7</li>
+  </v1.7>
+</loadFolders>
