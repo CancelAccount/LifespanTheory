@@ -1,12 +1,15 @@
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// 模块内共用常量，集中管理折算基准与门控数值，避免散落的魔法数字。
     /// </summary>
     internal static class RAConstants
     {
-        /// <summary>人类成年锚（HumanlikeAdult 的 minAge），等效年龄折算的基准。</summary>
+        /// <summary>人类成年锚（HumanlikeAdult 的 minAge），分段映射的未成年段终点。</summary>
         public const float HumanAdultAnchor = 18f;
+
+        /// <summary>人类寿命（Human race lifeExpectancy），分段映射的成年段终点。</summary>
+        public const float HumanLifeExpectancy = 80f;
 
         /// <summary>原版未成年保护门与成长因子起点（岁）。</summary>
         public const float VanillaMinorGate = 16f;
@@ -40,6 +43,12 @@ namespace RomanceAgePatch
 
         /// <summary>跨种族系数下限，避免滑条拖到 0 导致完全无机会。</summary>
         public const float MinCrossSpeciesFactor = 0.05f;
+
+        /// <summary>
+        /// 闪电风暴彩蛋的真实时间冷却时长（分钟）。冷却窗口内反复开关设置不再触发风暴与警告信，
+        /// 避免玩家通过反复勾选刷出多场风暴或重复投递警告信。
+        /// </summary>
+        public const int StormCooldownMinutes = 30;
 
         /// <summary>
         /// 兼容排除：米莉安（Milian）系列种族 defName 前缀（Milian_Race / Milian_Mechanoid_*）。

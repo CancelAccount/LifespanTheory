@@ -1,8 +1,9 @@
+using System;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// 「放行未成年恋爱」设置的彩蛋惩罚：在玩家地图降下一场闪电风暴并投递警告信。
@@ -21,6 +22,12 @@ namespace RomanceAgePatch
         /// </summary>
         public static void TriggerMinorRomanceStorm()
         {
+            if (IsStormOnCooldown())
+            {
+                RALogger.Debug(RALogModule.Options, "闪电风暴彩蛋仍在冷却中，跳过本次触发。");
+                return;
+            }
+
             Map map = ResolvePlayerMap();
             if (map == null)
             {
@@ -28,7 +35,11 @@ namespace RomanceAgePatch
                 return;
             }
 
-            SpawnFlashstorm(map);
+            // 仅在实际生成风暴时记录冷却起点并投递警告信；风暴进行中反复开关不再重复刷信。
+            if (!SpawnFlashstorm(map))
+                return;
+
+            RAMod.Settings.lastStormUtcTicks = DateTime.UtcNow.Ticks;
 
             if (Find.LetterStack != null)
             {
@@ -40,6 +51,17 @@ namespace RomanceAgePatch
             }
 
             RALogger.Msg(RALogModule.Options, "玩家开启了未成年恋爱选项，已在其地图降下闪电风暴。");
+        }
+
+        /// <summary>
+        /// 判断闪电风暴彩蛋是否仍处于真实时间冷却窗口内。
+        /// 以 UTC 时间刻度比较，不受游戏暂停、存档读档影响；时钟回拨（差值为负）视为冷却已结束，避免永久锁死。
+        /// </summary>
+        private static bool IsStormOnCooldown()
+        {
+            long elapsed = DateTime.UtcNow.Ticks - RAMod.Settings.lastStormUtcTicks;
+            long cooldownTicks = TimeSpan.TicksPerMinute * RAConstants.StormCooldownMinutes;
+            return elapsed >= 0 && elapsed < cooldownTicks;
         }
 
         /// <summary>优先取当前查看的玩家地图，其次取任意玩家殖民地地图；都没有时返回 null。</summary>
@@ -54,12 +76,13 @@ namespace RomanceAgePatch
         /// 按原版 IncidentWorker_Flashstorm 的方式注册闪电风暴游戏条件；已在生效时跳过重复生成。
         /// 直接注册条件可绕过故事叙述者的禁用条件，保证彩蛋必定触发。
         /// </summary>
-        private static void SpawnFlashstorm(Map map)
+        /// <returns>实际生成了新的闪电风暴时返回 true；已有风暴激活时返回 false。</returns>
+        private static bool SpawnFlashstorm(Map map)
         {
             if (map.gameConditionManager.ConditionIsActive(GameConditionDefOf.Flashstorm))
             {
                 RALogger.Debug(RALogModule.Options, "闪电风暴已在进行中，跳过重复生成。");
-                return;
+                return false;
             }
 
             IncidentDef incident = DefDatabase<IncidentDef>.GetNamed(FlashstormIncidentDefName);
@@ -70,6 +93,8 @@ namespace RomanceAgePatch
 
             if (map.weatherManager.curWeather.rainRate > RainRestartThreshold)
                 map.weatherDecider.StartNextWeather();
+
+            return true;
         }
     }
 }

@@ -1,6 +1,7 @@
+using System;
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// mod 的持久化设置，由游戏写入 ModSettings 文件。
@@ -20,6 +21,12 @@ namespace RomanceAgePatch
         /// <summary>是否输出详细日志；发行版默认关闭，避免刷屏。</summary>
         public bool verboseLogging;
 
+        /// <summary>
+        /// 上次触发闪电风暴彩蛋的 UTC 时间刻度（<see cref="DateTime.Ticks"/>）；
+        /// 0 表示从未触发。用于真实时间冷却，跨暂停、存档、重启均有效。
+        /// </summary>
+        public long lastStormUtcTicks;
+
         /// <summary>序列化设置字段。</summary>
         public override void ExposeData()
         {
@@ -28,6 +35,7 @@ namespace RomanceAgePatch
             Scribe_Values.Look(ref allowMinorRomance, "allowMinorRomance", false);
             Scribe_Values.Look(ref crossSpeciesFactor, "crossSpeciesFactor", RAConstants.DefaultCrossSpeciesFactor);
             Scribe_Values.Look(ref verboseLogging, "verboseLogging", false);
+            Scribe_Values.Look(ref lastStormUtcTicks, "lastStormUtcTicks", 0L);
         }
     }
 }

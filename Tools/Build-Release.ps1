@@ -36,8 +36,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 # ==== 可配置项（按目标 mod 修改）====
-$PackageName    = 'RomanceAgePatch'                     # 发布包顶层文件夹名（zip 解压后的目录名，通常等于 mod 文件夹名）
-$AssemblyName   = 'RomanceAgePatch'                     # 编译产物 dll 名（取自 csproj 项目名，不含 .dll）
+$PackageName    = 'LifespanTheory'                      # 发布包顶层文件夹名（zip 解压后的目录名，通常等于 mod 文件夹名）
+$AssemblyName   = 'LifespanTheory'                      # 编译产物 dll 名（取自 csproj 项目名，不含 .dll）
 # 游戏版本目录（多版本 mod 逐个列出，脚本会逐版本编译并把各自的 dll 放进各自版本的 Assemblies）。
 # 每个版本目录都必须有「<版本>\Source\<AssemblyName>.csproj」，且该 csproj 已把
 # Release 输出到 <版本>\Assemblies、Debug 输出到 <版本>\AssembliesDebug。

@@ -2,7 +2,7 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// 以 Harmony 只读方式访问 Pawn_RelationsTracker 的私有 pawn 字段。

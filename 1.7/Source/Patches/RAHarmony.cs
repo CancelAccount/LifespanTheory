@@ -1,7 +1,7 @@
 using HarmonyLib;
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// Harmony 入口：在 defs 加载完成后统一打补丁。
@@ -11,7 +11,7 @@ namespace RomanceAgePatch
     {
         static RAHarmony()
         {
-            new Harmony("Cancelation.RomanceAgePatch").PatchAll(typeof(RAHarmony).Assembly);
+            new Harmony("Cancelation.LifespanTheory").PatchAll(typeof(RAHarmony).Assembly);
             RALogger.Msg(RALogModule.Patches, "Harmony 补丁已应用：LovinAgeFactor + SecondaryLovinChanceFactor。");
         }
     }

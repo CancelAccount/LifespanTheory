@@ -1,4 +1,4 @@
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// 日志模块前缀常量：集中管理各功能模块的日志标签（日志分包）。

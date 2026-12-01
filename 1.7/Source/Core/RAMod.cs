@@ -1,7 +1,7 @@
 using UnityEngine;
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// Mod 主入口：持有全局设置实例，并提供 Mod 设置页。
@@ -26,7 +26,7 @@ namespace RomanceAgePatch
 
         /// <summary>
         /// 绘制设置页内容。除启用/日志开关外，提供「放行未成年恋爱」选项；
-        /// 该项由关转开时触发一次闪电风暴彩蛋（RAPunishment）。
+        /// 该项由关转开时触发一次闪电风暴彩蛋（RAPunishment），并受真实时间冷却限制，避免反复开关刷屏。
         /// </summary>
         /// <param name="inRect">设置页可用区域。</param>
         public override void DoSettingsWindowContents(Rect inRect)

@@ -1,6 +1,6 @@
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// 统一日志输出（mod 级单份，供全部模块复用）。
@@ -15,7 +15,7 @@ namespace RomanceAgePatch
         private const string PrefixKey = "RA.LogPrefix";
 
         /// <summary>语言系统未就绪时的兜底前缀。</summary>
-        private const string FallbackPrefix = "[RomanceAgePatch]";
+        private const string FallbackPrefix = "[Lifespan Theory]";
 
         /// <summary>本 mod 印象色：前缀与强调正文共用。</summary>
         public const string ThemeColor = "#fff338";

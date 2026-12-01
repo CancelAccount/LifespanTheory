@@ -3,7 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// postfix 覆盖原版 LovinAgeFactor：用等效年龄重放原版的性别偏好窗口与成长因子。

@@ -8,8 +8,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>10</LangVersion>
     <Nullable>enable</Nullable>
-    <AssemblyName>RomanceAgePatch</AssemblyName>
-    <RootNamespace>RomanceAgePatch</RootNamespace>
+    <AssemblyName>LifespanTheory</AssemblyName>
+    <RootNamespace>LifespanTheory</RootNamespace>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
     <!-- 不写入 git 提交号，避免每次重新构建后入库的 dll 显示为已修改 -->

@@ -1,6 +1,6 @@
 using Verse;
 
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// 启动初始化日志（启动期运行一次）：在 Player.log 中留一行可检索的部署标记，

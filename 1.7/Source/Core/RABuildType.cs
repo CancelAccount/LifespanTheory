@@ -1,4 +1,4 @@
-namespace RomanceAgePatch
+namespace LifespanTheory
 {
     /// <summary>
     /// 构建类型中枢：区分调试版与发行版，由编译配置自动驱动（Debug 配置定义 DEBUG 宏）。
