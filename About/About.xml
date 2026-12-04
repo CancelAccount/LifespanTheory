@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Lifespan Theory</name>
+  <name>边缘寿命论 Lifespan Theory</name>
   <author>Cancelation</author>
   <packageId>Cancelation.LifespanTheory</packageId>
   <modVersion>0.1.0</modVersion>
@@ -8,11 +8,11 @@
     <li>1.7</li>
   </supportedVersions>
   <description>
-    边缘寿命论：殖民者恋爱成功率按生命阶段当量而非绝对年龄差计算，长寿 / 短生种族之间不再因年龄差过大而无恋爱机会。
-    如 80 岁成年、750 年寿命的种族，168 岁时相当于人类的青年。
+    边缘寿命论：殖民者恋爱成功率按生命阶段当量而非绝对年龄差计算，长生种和短生种之间不再因绝对年龄差过大而无恋爱机会。
+    如 80 岁成年、750 年寿命的种族，100 岁时相当于人类的青年，与20岁的人类无恋爱年龄差惩罚。
 
     Lifespan Theory: romance chance between colonists is evaluated by life-stage-equivalent age instead of absolute age gap, so long-lived and short-lived races no longer lose all romance opportunity due to age difference.
-    Example: a race that matures at 80 with a 750-year lifespan is treated as a young adult at age 168.
+    Example: a race that matures at 80 with a 750-year lifespan is treated as a young adult at age 100, and has no romance age gap penalty with age 20.
   </description>
   <modDependencies>
     <li>
@@ -23,5 +23,6 @@
   </modDependencies>
   <loadAfter>
     <li>erdelf.humanoidalienraces</li>
+    <li>cj.rimtalk</li>
   </loadAfter>
 </ModMetaData>
