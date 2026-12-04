@@ -8,7 +8,7 @@ namespace LifespanTheory
     /// 以 Harmony 只读方式访问 Pawn_RelationsTracker 的私有 pawn 字段。
     /// 原字段为 private（Pawn_RelationsTracker#L1159），此处不修改其可见性，仅通过委托读取。
     /// </summary>
-    internal static class RAPawnAccess
+    internal static class LTPawnAccess
     {
         private static readonly AccessTools.FieldRef<Pawn_RelationsTracker, Pawn> PawnRef =
             AccessTools.FieldRefAccess<Pawn_RelationsTracker, Pawn>("pawn");

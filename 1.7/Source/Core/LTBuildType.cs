@@ -4,7 +4,7 @@ namespace LifespanTheory
     /// 构建类型中枢：区分调试版与发行版，由编译配置自动驱动（Debug 配置定义 DEBUG 宏）。
     /// const 使其在 Release 下可被编译器折叠，无运行时开销。
     /// </summary>
-    public static class RABuildType
+    public static class LTBuildType
     {
 #if DEBUG
         public const bool DebugBuild = true;

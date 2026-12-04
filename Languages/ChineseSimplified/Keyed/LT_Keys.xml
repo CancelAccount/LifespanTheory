@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LT.LogPrefix>[边缘寿命论]</LT.LogPrefix>
+  <LT.SettingsCategory>边缘寿命论</LT.SettingsCategory>
+  <LT.Settings.Enabled>启用生命阶段折算</LT.Settings.Enabled>
+  <LT.Settings.EnabledTip>恋爱成功率按生命阶段当量而非绝对年龄差计算；关闭后完全恢复原版行为。</LT.Settings.EnabledTip>
+  <LT.Settings.VerboseLog>输出详细日志</LT.Settings.VerboseLog>
+  <LT.Settings.VerboseLogTip>排查问题时开启；正常游玩请保持关闭。</LT.Settings.VerboseLogTip>
+  <LT.Settings.AllowMinorRomance>关闭未成年恋爱门控</LT.Settings.AllowMinorRomance>
+  <LT.Settings.AllowMinorRomanceTip>关闭原版非短生物种的 16 岁未成年保护门，降低为相对年龄13岁。（选择此选项后请做好防电准备）</LT.Settings.AllowMinorRomanceTip>
+  <LT.Settings.CrossSpeciesFactor>跨种族求偶系数</LT.Settings.CrossSpeciesFactor>
+  <LT.Settings.CrossSpeciesFactorTip>不同类人种族之间求偶的额外系数；默认 100%，调低可让跨种族相恋更稀有。</LT.Settings.CrossSpeciesFactorTip>
+  <LT.Settings.WeddingGapThreshold>寿命差婚礼触发阈值</LT.Settings.WeddingGapThreshold>
+  <LT.Settings.WeddingGapThresholdTip>夫妻双方有效寿命的绝对差达到该值时，新婚双方额外获得「跨越寿命的婚礼」心情（+10，持续 30 天）；默认 100 年。</LT.Settings.WeddingGapThresholdTip>
+  <LT.Settings.WeddingGapValue>{0} 年</LT.Settings.WeddingGapValue>
+  <LT.CharacterTab.EquivalentAge>等效年龄：{0} 岁（实际 {1} 岁 / 有效寿命 {2} 年）</LT.CharacterTab.EquivalentAge>
+  <LT.RimTalk.EquivalentAge>等效年龄 {0} 岁（实际 {1} 岁 / 有效寿命 {2} 年）</LT.RimTalk.EquivalentAge>
+  <LT.RomanceFactors.EquivalentAge>相对生命周期：{0} {1} 岁 / {2} {3} 岁（差距 {4} 岁）</LT.RomanceFactors.EquivalentAge>
+  <LT.Letter.LoliconPunishment.Label>电！</LT.Letter.LoliconPunishment.Label>
+  <LT.Letter.LoliconPunishment.Text>踏马的萝莉控我电似你！</LT.Letter.LoliconPunishment.Text>
+</LanguageData>

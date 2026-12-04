@@ -7,26 +7,26 @@ namespace LifespanTheory
     /// Mod 主入口：持有全局设置实例，并提供 Mod 设置页。
     /// 功能 patch（生命阶段折算的 LovinAgeFactor 覆写）在后续迭代中通过 Harmony 挂接。
     /// </summary>
-    public class RAMod : Mod
+    public class LTMod : Mod
     {
         /// <summary>全局设置实例，由构造函数初始化；语言系统就绪前不要读取翻译。</summary>
-        public static RASettings Settings = null!;
+        public static LTSettings Settings = null!;
 
         /// <summary>
         /// 构造函数：从 ModContentPack 加载（或创建）持久化设置。
         /// </summary>
         /// <param name="content">本 mod 的内容包，由游戏注入。</param>
-        public RAMod(ModContentPack content) : base(content)
+        public LTMod(ModContentPack content) : base(content)
         {
-            Settings = GetSettings<RASettings>();
+            Settings = GetSettings<LTSettings>();
         }
 
         /// <summary>设置页标题，显示在游戏选项的 Mod 设置列表中。</summary>
-        public override string SettingsCategory() => "RA.SettingsCategory".Translate();
+        public override string SettingsCategory() => "LT.SettingsCategory".Translate();
 
         /// <summary>
         /// 绘制设置页内容。除启用/日志开关外，提供「放行未成年恋爱」选项；
-        /// 该项由关转开时触发一次闪电风暴彩蛋（RAPunishment），并受真实时间冷却限制，避免反复开关刷屏。
+        /// 该项由关转开时触发一次闪电风暴彩蛋（LTPunishment），并受真实时间冷却限制，避免反复开关刷屏。
         /// </summary>
         /// <param name="inRect">设置页可用区域。</param>
         public override void DoSettingsWindowContents(Rect inRect)
@@ -34,33 +34,44 @@ namespace LifespanTheory
             var listing = new Listing_Standard();
             listing.Begin(inRect);
             listing.CheckboxLabeled(
-                "RA.Settings.Enabled".Translate(),
+                "LT.Settings.Enabled".Translate(),
                 ref Settings.enabled,
-                "RA.Settings.EnabledTip".Translate());
+                "LT.Settings.EnabledTip".Translate());
             listing.CheckboxLabeled(
-                "RA.Settings.VerboseLog".Translate(),
+                "LT.Settings.VerboseLog".Translate(),
                 ref Settings.verboseLogging,
-                "RA.Settings.VerboseLogTip".Translate());
+                "LT.Settings.VerboseLogTip".Translate());
 
             // 记录勾选前状态，用于识别「由关转开」的一次性触发。
             bool allowedBefore = Settings.allowMinorRomance;
             listing.CheckboxLabeled(
-                "RA.Settings.AllowMinorRomance".Translate(),
+                "LT.Settings.AllowMinorRomance".Translate(),
                 ref Settings.allowMinorRomance,
-                "RA.Settings.AllowMinorRomanceTip".Translate());
+                "LT.Settings.AllowMinorRomanceTip".Translate());
             if (!allowedBefore && Settings.allowMinorRomance)
-                RAPunishment.TriggerMinorRomanceStorm();
+                LTPunishment.TriggerMinorRomanceStorm();
 
-            string crossSpeciesLabel = "RA.Settings.CrossSpeciesFactor".Translate().Resolve()
+            string crossSpeciesLabel = "LT.Settings.CrossSpeciesFactor".Translate().Resolve()
                 + "  " + Settings.crossSpeciesFactor.ToStringPercent();
             listing.Label(
                 crossSpeciesLabel,
                 -1f,
-                new TipSignal("RA.Settings.CrossSpeciesFactorTip".Translate().Resolve()));
+                new TipSignal("LT.Settings.CrossSpeciesFactorTip".Translate().Resolve()));
             Settings.crossSpeciesFactor = listing.Slider(
                 Settings.crossSpeciesFactor,
-                RAConstants.MinCrossSpeciesFactor,
+                LTConstants.MinCrossSpeciesFactor,
                 1f);
+
+            string weddingGapLabel = "LT.Settings.WeddingGapThreshold".Translate().Resolve()
+                + "  " + "LT.Settings.WeddingGapValue".Translate(Settings.weddingLifespanGapThreshold.ToString("0"));
+            listing.Label(
+                weddingGapLabel,
+                -1f,
+                new TipSignal("LT.Settings.WeddingGapThresholdTip".Translate().Resolve()));
+            Settings.weddingLifespanGapThreshold = Mathf.Round(listing.Slider(
+                Settings.weddingLifespanGapThreshold,
+                LTConstants.MinWeddingLifespanGapThreshold,
+                LTConstants.MaxWeddingLifespanGapThreshold));
 
             listing.End();
         }

@@ -9,10 +9,10 @@ namespace LifespanTheory
     /// 正文默认不染色，保留日志级别自带配色。
     /// mod 前缀优先取翻译 key，语言系统未就绪时回退硬编码常量。
     /// </summary>
-    public static class RALogger
+    public static class LTLogger
     {
-        /// <summary>翻译 key：日志前缀（见 Languages/*/Keyed/RA_Keys.xml）。</summary>
-        private const string PrefixKey = "RA.LogPrefix";
+        /// <summary>翻译 key：日志前缀（见 Languages/*/Keyed/LT_Keys.xml）。</summary>
+        private const string PrefixKey = "LT.LogPrefix";
 
         /// <summary>语言系统未就绪时的兜底前缀。</summary>
         private const string FallbackPrefix = "[Lifespan Theory]";
@@ -71,7 +71,7 @@ namespace LifespanTheory
         /// <summary>仅在设置中开启详细日志时输出；设置未初始化时静默。</summary>
         public static void Debug(string module, string message)
         {
-            if (RAMod.Settings != null && RAMod.Settings.verboseLogging)
+            if (LTMod.Settings != null && LTMod.Settings.verboseLogging)
                 Log.Message(Tag(module) + " [调试] " + message);
         }
     }

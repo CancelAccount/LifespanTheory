@@ -8,7 +8,7 @@ namespace LifespanTheory
     /// <summary>
     /// 「放行未成年恋爱」设置的彩蛋惩罚：在玩家地图降下一场闪电风暴并投递警告信。
     /// </summary>
-    public static class RAPunishment
+    public static class LTPunishment
     {
         /// <summary>原版闪电风暴事件 Def 名；仅用于读取其持续时间范围，保持与原版数值同步。</summary>
         private const string FlashstormIncidentDefName = "Flashstorm";
@@ -24,14 +24,14 @@ namespace LifespanTheory
         {
             if (IsStormOnCooldown())
             {
-                RALogger.Debug(RALogModule.Options, "闪电风暴彩蛋仍在冷却中，跳过本次触发。");
+                LTLogger.Debug(LTLogModule.Options, "闪电风暴彩蛋仍在冷却中，跳过本次触发。");
                 return;
             }
 
             Map map = ResolvePlayerMap();
             if (map == null)
             {
-                RALogger.Warn(RALogModule.Options, "没有可用的玩家地图，闪电风暴未生成。");
+                LTLogger.Warn(LTLogModule.Options, "没有可用的玩家地图，闪电风暴未生成。");
                 return;
             }
 
@@ -39,18 +39,18 @@ namespace LifespanTheory
             if (!SpawnFlashstorm(map))
                 return;
 
-            RAMod.Settings.lastStormUtcTicks = DateTime.UtcNow.Ticks;
+            LTMod.Settings.lastStormUtcTicks = DateTime.UtcNow.Ticks;
 
             if (Find.LetterStack != null)
             {
                 Find.LetterStack.ReceiveLetter(
-                    "RA.Letter.LoliconPunishment.Label".Translate(),
-                    "RA.Letter.LoliconPunishment.Text".Translate(),
+                    "LT.Letter.LoliconPunishment.Label".Translate(),
+                    "LT.Letter.LoliconPunishment.Text".Translate(),
                     LetterDefOf.NegativeEvent,
                     new LookTargets(map.Center, map));
             }
 
-            RALogger.Msg(RALogModule.Options, "玩家开启了未成年恋爱选项，已在其地图降下闪电风暴。");
+            LTLogger.Msg(LTLogModule.Options, "玩家开启了未成年恋爱选项，已在其地图降下闪电风暴。");
         }
 
         /// <summary>
@@ -59,8 +59,8 @@ namespace LifespanTheory
         /// </summary>
         private static bool IsStormOnCooldown()
         {
-            long elapsed = DateTime.UtcNow.Ticks - RAMod.Settings.lastStormUtcTicks;
-            long cooldownTicks = TimeSpan.TicksPerMinute * RAConstants.StormCooldownMinutes;
+            long elapsed = DateTime.UtcNow.Ticks - LTMod.Settings.lastStormUtcTicks;
+            long cooldownTicks = TimeSpan.TicksPerMinute * LTConstants.StormCooldownMinutes;
             return elapsed >= 0 && elapsed < cooldownTicks;
         }
 
@@ -81,7 +81,7 @@ namespace LifespanTheory
         {
             if (map.gameConditionManager.ConditionIsActive(GameConditionDefOf.Flashstorm))
             {
-                RALogger.Debug(RALogModule.Options, "闪电风暴已在进行中，跳过重复生成。");
+                LTLogger.Debug(LTLogModule.Options, "闪电风暴已在进行中，跳过重复生成。");
                 return false;
             }
 

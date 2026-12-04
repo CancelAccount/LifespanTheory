@@ -4,7 +4,7 @@ namespace LifespanTheory
     /// 日志模块前缀常量：集中管理各功能模块的日志标签（日志分包）。
     /// Player.log 中靠模块前缀区分来源，新增模块时只改这一处。
     /// </summary>
-    public static class RALogModule
+    public static class LTLogModule
     {
         /// <summary>核心基础设施与 mod 级事件（初始化、构建/包信息、年龄折算）。</summary>
         public const string Core = "Core";

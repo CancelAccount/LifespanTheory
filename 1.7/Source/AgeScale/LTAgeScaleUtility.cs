@@ -13,7 +13,7 @@ namespace LifespanTheory
     ///   成年段：本种族成年锚–寿命 → 18–80。
     /// 人类（成年 18 / 寿命 80）为恒等映射；寿命缺失或与成年锚矛盾时回落到单段映射。
     /// </summary>
-    public static class RAAgeScaleUtility
+    public static class LTAgeScaleUtility
     {
         /// <summary>折算基准：成年锚 + 基础寿命，按 def 缓存（def 运行时不可变）。</summary>
         private struct Scale
@@ -37,7 +37,7 @@ namespace LifespanTheory
             if (race.IsMechanoid || !race.IsFlesh)
                 return false;
 
-            return !pawn.def.defName.StartsWith(RAConstants.MilianDefPrefix, StringComparison.Ordinal);
+            return !pawn.def.defName.StartsWith(LTConstants.MilianDefPrefix, StringComparison.Ordinal);
         }
 
         /// <summary>
@@ -55,19 +55,19 @@ namespace LifespanTheory
             if (scale.Adult > 0f && lifespan > scale.Adult)
             {
                 if (actual <= scale.Adult)
-                    return actual / scale.Adult * RAConstants.HumanAdultAnchor;
+                    return actual / scale.Adult * LTConstants.HumanAdultAnchor;
 
-                return RAConstants.HumanAdultAnchor
+                return LTConstants.HumanAdultAnchor
                     + (actual - scale.Adult) / (lifespan - scale.Adult)
-                    * (RAConstants.HumanLifeExpectancy - RAConstants.HumanAdultAnchor);
+                    * (LTConstants.HumanLifeExpectancy - LTConstants.HumanAdultAnchor);
             }
 
             // 寿命缺失/可疑时优先用成年锚单段折算，最后才用寿命单段折算。
             if (scale.Adult > 0f)
-                return actual / scale.Adult * RAConstants.HumanAdultAnchor;
+                return actual / scale.Adult * LTConstants.HumanAdultAnchor;
 
             if (lifespan > 0f)
-                return actual / lifespan * RAConstants.HumanLifeExpectancy;
+                return actual / lifespan * LTConstants.HumanLifeExpectancy;
 
             return actual;
         }
@@ -85,6 +85,9 @@ namespace LifespanTheory
             return factor > 0f ? baseLifespan * factor : baseLifespan;
         }
 
+        /// <summary>个体有效寿命（种族基础寿命 × LifespanFactor），供婚礼等模块复用。</summary>
+        public static float EffectiveLifespan(Pawn pawn) => EffectiveLifespan(pawn, ScaleOf(pawn).Lifespan);
+
         /// <summary>取本种族成年锚（HAR 字段优先，生命阶段兜底）。</summary>
         public static float AdultAnchor(Pawn pawn) => ScaleOf(pawn).Adult;
 
@@ -101,7 +104,7 @@ namespace LifespanTheory
                 Lifespan = pawn.RaceProps.lifeExpectancy
             };
             Cache[def] = scale;
-            RALogger.Debug(RALogModule.Core,
+            LTLogger.Debug(LTLogModule.Core,
                 $"折算基准 {def.defName}：成年 {scale.Adult:0.##} / 基础寿命 {scale.Lifespan:0.##}");
             return scale;
         }

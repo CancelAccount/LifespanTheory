@@ -16,18 +16,18 @@ namespace LifespanTheory
         /// <summary>追加「两人等效年龄 + 差距」一行；仅在本 mod 生效且双方均受支持时显示。</summary>
         public static void Postfix(Pawn romancer, Pawn romanceTarget, ref string __result)
         {
-            if (!RAMod.Settings.enabled || __result == null)
+            if (!LTMod.Settings.enabled || __result == null)
                 return;
 
             if (romancer == null || romanceTarget == null)
                 return;
 
-            if (!RAAgeScaleUtility.IsSupported(romancer) || !RAAgeScaleUtility.IsSupported(romanceTarget))
+            if (!LTAgeScaleUtility.IsSupported(romancer) || !LTAgeScaleUtility.IsSupported(romanceTarget))
                 return;
 
-            float romancerAge = RAAgeScaleUtility.EquivalentAge(romancer);
-            float targetAge = RAAgeScaleUtility.EquivalentAge(romanceTarget);
-            string line = "RA.RomanceFactors.EquivalentAge".Translate(
+            float romancerAge = LTAgeScaleUtility.EquivalentAge(romancer);
+            float targetAge = LTAgeScaleUtility.EquivalentAge(romanceTarget);
+            string line = "LT.RomanceFactors.EquivalentAge".Translate(
                 romancer.LabelShort,
                 romancerAge.ToString("0.0"),
                 romanceTarget.LabelShort,

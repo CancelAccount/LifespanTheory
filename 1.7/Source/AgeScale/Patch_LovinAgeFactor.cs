@@ -16,46 +16,46 @@ namespace LifespanTheory
         /// <summary>用等效年龄替换绝对年龄后，按原版公式重算年龄因子。</summary>
         public static void Postfix(Pawn_RelationsTracker __instance, Pawn otherPawn, ref float __result)
         {
-            if (!RAMod.Settings.enabled)
+            if (!LTMod.Settings.enabled)
                 return;
 
-            Pawn self = RAPawnAccess.Owner(__instance);
+            Pawn self = LTPawnAccess.Owner(__instance);
             if (self == null || otherPawn == null)
                 return;
 
             // 兼容排除：机械体 / 非有机体 / 米莉安系列交由其专用 mod 处理（D17）。
-            if (!RAAgeScaleUtility.IsSupported(self) || !RAAgeScaleUtility.IsSupported(otherPawn))
+            if (!LTAgeScaleUtility.IsSupported(self) || !LTAgeScaleUtility.IsSupported(otherPawn))
                 return;
 
-            float eqSelf = RAAgeScaleUtility.EquivalentAge(self);
-            float eqOther = RAAgeScaleUtility.EquivalentAge(otherPawn);
+            float eqSelf = LTAgeScaleUtility.EquivalentAge(self);
+            float eqOther = LTAgeScaleUtility.EquivalentAge(otherPawn);
 
             // 成长因子起点随门控模式切换：默认 16（原版），放行模式前移至 13（D14）。
-            float rampStart = RAMod.Settings.allowMinorRomance
-                ? RAConstants.UnlockMinorGate
-                : RAConstants.VanillaMinorGate;
+            float rampStart = LTMod.Settings.allowMinorRomance
+                ? LTConstants.UnlockMinorGate
+                : LTConstants.VanillaMinorGate;
 
             float window;
             if (self.gender == Gender.Male)
             {
                 window = GenMath.FlatHill(
-                    RAConstants.AgeFactorFloor,
-                    eqSelf + RAConstants.MaleMinOffset,
-                    eqSelf + RAConstants.MaleLowerOffset,
-                    eqSelf + RAConstants.MaleUpperOffset,
-                    eqSelf + RAConstants.MaleMaxOffset,
-                    RAConstants.AgeFactorFloor,
+                    LTConstants.AgeFactorFloor,
+                    eqSelf + LTConstants.MaleMinOffset,
+                    eqSelf + LTConstants.MaleLowerOffset,
+                    eqSelf + LTConstants.MaleUpperOffset,
+                    eqSelf + LTConstants.MaleMaxOffset,
+                    LTConstants.AgeFactorFloor,
                     eqOther);
             }
             else if (self.gender == Gender.Female)
             {
                 window = GenMath.FlatHill(
-                    RAConstants.AgeFactorFloor,
-                    eqSelf + RAConstants.FemaleMinOffset,
-                    eqSelf + RAConstants.FemaleLowerOffset,
-                    eqSelf + RAConstants.FemaleUpperOffset,
-                    eqSelf + RAConstants.FemaleMaxOffset,
-                    RAConstants.AgeFactorFloor,
+                    LTConstants.AgeFactorFloor,
+                    eqSelf + LTConstants.FemaleMinOffset,
+                    eqSelf + LTConstants.FemaleLowerOffset,
+                    eqSelf + LTConstants.FemaleUpperOffset,
+                    eqSelf + LTConstants.FemaleMaxOffset,
+                    LTConstants.AgeFactorFloor,
                     eqOther);
             }
             else
@@ -64,8 +64,8 @@ namespace LifespanTheory
                 window = 1f;
             }
 
-            float selfRamp = Mathf.InverseLerp(rampStart, RAConstants.RampEnd, eqSelf);
-            float otherRamp = Mathf.InverseLerp(rampStart, RAConstants.RampEnd, eqOther);
+            float selfRamp = Mathf.InverseLerp(rampStart, LTConstants.RampEnd, eqSelf);
+            float otherRamp = Mathf.InverseLerp(rampStart, LTConstants.RampEnd, eqOther);
             __result = window * selfRamp * otherRamp;
         }
     }

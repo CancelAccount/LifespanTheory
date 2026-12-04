@@ -19,15 +19,15 @@ namespace LifespanTheory
         [HarmonyPriority(Priority.Last)]
         public static void Postfix(Pawn_RelationsTracker __instance, Pawn otherPawn, ref float __result)
         {
-            if (!RAMod.Settings.enabled || __result > 0f)
+            if (!LTMod.Settings.enabled || __result > 0f)
                 return;
 
-            Pawn self = RAPawnAccess.Owner(__instance);
+            Pawn self = LTPawnAccess.Owner(__instance);
             if (self == null || otherPawn == null || self == otherPawn)
                 return;
 
             // 兼容排除：机械体 / 非有机体 / 米莉安系列交由其专用 mod 处理（D17）。
-            if (!RAAgeScaleUtility.IsSupported(self) || !RAAgeScaleUtility.IsSupported(otherPawn))
+            if (!LTAgeScaleUtility.IsSupported(self) || !LTAgeScaleUtility.IsSupported(otherPawn))
                 return;
 
             bool sameSpecies = self.def == otherPawn.def;
@@ -36,8 +36,8 @@ namespace LifespanTheory
                 return;
 
             bool blockedByMinorGate =
-                self.ageTracker.AgeBiologicalYearsFloat < RAConstants.VanillaMinorGate ||
-                otherPawn.ageTracker.AgeBiologicalYearsFloat < RAConstants.VanillaMinorGate;
+                self.ageTracker.AgeBiologicalYearsFloat < LTConstants.VanillaMinorGate ||
+                otherPawn.ageTracker.AgeBiologicalYearsFloat < LTConstants.VanillaMinorGate;
             // 同族且双方均已成年：0 来自成长因子或性取向，无需重算，保持原版。
             if (sameSpecies && !blockedByMinorGate)
                 return;
@@ -47,19 +47,19 @@ namespace LifespanTheory
                 return;
 
             // D13：无论是否放行，Baby / Child 阶段一律不参与恋爱。
-            if (RAAgeScaleUtility.IsJuvenile(self) || RAAgeScaleUtility.IsJuvenile(otherPawn))
+            if (LTAgeScaleUtility.IsJuvenile(self) || LTAgeScaleUtility.IsJuvenile(otherPawn))
                 return;
 
-            float gate = RAMod.Settings.allowMinorRomance
-                ? RAConstants.UnlockMinorGate
-                : RAConstants.VanillaMinorGate;
-            if (RAAgeScaleUtility.EquivalentAge(self) < gate ||
-                RAAgeScaleUtility.EquivalentAge(otherPawn) < gate)
+            float gate = LTMod.Settings.allowMinorRomance
+                ? LTConstants.UnlockMinorGate
+                : LTConstants.VanillaMinorGate;
+            if (LTAgeScaleUtility.EquivalentAge(self) < gate ||
+                LTAgeScaleUtility.EquivalentAge(otherPawn) < gate)
                 return;
 
             float factor = self.relations.LovinAgeFactor(otherPawn) * self.relations.PrettinessFactor(otherPawn);
             if (!sameSpecies)
-                factor *= Mathf.Clamp(RAMod.Settings.crossSpeciesFactor, RAConstants.MinCrossSpeciesFactor, 1f);
+                factor *= Mathf.Clamp(LTMod.Settings.crossSpeciesFactor, LTConstants.MinCrossSpeciesFactor, 1f);
             __result = factor;
         }
 

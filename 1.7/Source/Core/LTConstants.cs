@@ -3,7 +3,7 @@ namespace LifespanTheory
     /// <summary>
     /// 模块内共用常量，集中管理折算基准与门控数值，避免散落的魔法数字。
     /// </summary>
-    internal static class RAConstants
+    internal static class LTConstants
     {
         /// <summary>人类成年锚（HumanlikeAdult 的 minAge），分段映射的未成年段终点。</summary>
         public const float HumanAdultAnchor = 18f;
@@ -43,6 +43,50 @@ namespace LifespanTheory
 
         /// <summary>跨种族系数下限，避免滑条拖到 0 导致完全无机会。</summary>
         public const float MinCrossSpeciesFactor = 0.05f;
+
+        /// <summary>
+        /// 寿命差婚礼：双方有效寿命绝对差的默认触发阈值（年）。
+        /// 本机已装种族实测分层为 70–100 / 200 / 750–850 / 2000+，
+        /// 取 100 年可覆盖常规层与中长寿及以上种族的全部跨层组合。
+        /// </summary>
+        public const float DefaultWeddingLifespanGapThreshold = 100f;
+
+        /// <summary>寿命差婚礼阈值滑条下限（年）。</summary>
+        public const float MinWeddingLifespanGapThreshold = 50f;
+
+        /// <summary>寿命差婚礼阈值滑条上限（年）。</summary>
+        public const float MaxWeddingLifespanGapThreshold = 500f;
+
+        /// <summary>角色信息页等效年龄行的额外高度。</summary>
+        public const float CharacterTabExtraHeight = 24f;
+
+        /// <summary>
+        /// 寿命差婚礼额外心情的 ThoughtDef 名：短寿方与长寿方各一条。
+        /// 定义见 Defs/ThoughtDefs/Thoughts_MarriageLifespan.xml（各 +10，30 天，与原版 GotMarried 叠加）。
+        /// </summary>
+        public const string WeddingShortLivedThoughtDefName = "LT_GotMarried_Wedding_ShortLived";
+        public const string WeddingLongLivedThoughtDefName = "LT_GotMarried_Wedding_LongLived";
+
+        /// <summary>衰老判定阈值：生物年龄 / 有效寿命 达到该比例即进入衰老叙事（与原版老年病曲线同一横轴）。</summary>
+        public const float AgingThresholdRatio = 0.7f;
+
+        /// <summary>衰老三态互斥记忆：自己老、伴侣老、双方都老。</summary>
+        public const string AgingSelfThoughtDefName = "LT_Aging_Self";
+        public const string AgingPartnerThoughtDefName = "LT_Aging_Partner";
+        public const string AgingBothThoughtDefName = "LT_Aging_Both";
+
+        /// <summary>衰老心情基础惩罚（Self / Partner）。</summary>
+        public const int AgingBaseMoodPenalty = -1;
+
+        /// <summary>每多一种老年病的额外惩罚（Self / Partner）。</summary>
+        public const int AgingPerDiseasePenalty = -2;
+
+        /// <summary>双方都进入衰老期时的心情：共同迟暮反而减轻对未来的恐惧（+1）。</summary>
+        public const int AgingBothMoodOffset = 1;
+
+        /// <summary>丧偶心情：短寿方先走 / 长寿方先走，各一条，固定 -5。</summary>
+        public const string SpouseDiedShortLivedThoughtDefName = "LT_Died_ShortLived";
+        public const string SpouseDiedLongLivedThoughtDefName = "LT_Died_LongLived";
 
         /// <summary>
         /// 闪电风暴彩蛋的真实时间冷却时长（分钟）。冷却窗口内反复开关设置不再触发风暴与警告信，

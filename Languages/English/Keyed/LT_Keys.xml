@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LT.LogPrefix>[Lifespan Theory]</LT.LogPrefix>
+  <LT.SettingsCategory>Lifespan Theory</LT.SettingsCategory>
+  <LT.Settings.Enabled>Enable life-stage scaling</LT.Settings.Enabled>
+  <LT.Settings.EnabledTip>Romance chance is evaluated by life-stage-equivalent age instead of absolute age gap; disable to restore vanilla behavior.</LT.Settings.EnabledTip>
+  <LT.Settings.VerboseLog>Verbose logging</LT.Settings.VerboseLog>
+  <LT.Settings.VerboseLogTip>Enable for troubleshooting; keep off during normal play.</LT.Settings.VerboseLogTip>
+  <LT.Settings.AllowMinorRomance>Disable the minor-romance gate</LT.Settings.AllowMinorRomance>
+  <LT.Settings.AllowMinorRomanceTip>Disables the vanilla age-16 protection gate for non-short-lived species, lowering it to age-13. (If you pick this, brace yourself for a shock.)</LT.Settings.AllowMinorRomanceTip>
+  <LT.Settings.CrossSpeciesFactor>Cross-species romance factor</LT.Settings.CrossSpeciesFactor>
+  <LT.Settings.CrossSpeciesFactorTip>Extra chance multiplier for romance between different humanlike races; default 100%, lower it to make cross-species love rarer.</LT.Settings.CrossSpeciesFactorTip>
+  <LT.Settings.WeddingGapThreshold>Lifespan-gap wedding threshold</LT.Settings.WeddingGapThreshold>
+  <LT.Settings.WeddingGapThresholdTip>When the absolute difference between the couple's effective lifespans reaches this many years, both newlyweds gain an extra "married across lifetimes" memory (+10 mood, 30 days). Default: 100 years.</LT.Settings.WeddingGapThresholdTip>
+  <LT.Settings.WeddingGapValue>{0} yrs</LT.Settings.WeddingGapValue>
+  <LT.CharacterTab.EquivalentAge>Life-stage equivalent: {0} yrs (actual {1} / effective lifespan {2})</LT.CharacterTab.EquivalentAge>
+  <LT.RimTalk.EquivalentAge>Life-stage equivalent age: {0} (actual {1} / effective lifespan {2})</LT.RimTalk.EquivalentAge>
+  <LT.RomanceFactors.EquivalentAge>Life-stage equivalent: {0} {1} yrs / {2} {3} yrs (gap {4} yrs)</LT.RomanceFactors.EquivalentAge>
+  <LT.Letter.LoliconPunishment.Label>Zap!</LT.Letter.LoliconPunishment.Label>
+  <LT.Letter.LoliconPunishment.Text>Romance with minors? Straight to the lightning storm.</LT.Letter.LoliconPunishment.Text>
+</LanguageData>
