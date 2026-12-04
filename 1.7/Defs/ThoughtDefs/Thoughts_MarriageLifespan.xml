@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    跨寿命夫妻叙事（D23–D25），共 7 条：
+    婚礼 2 条：寿命差达标时按长短分别发给夫妻双方，各 +10、30 天，与原版 GotMarried（+40）叠加。
+    衰老 3 条：三态互斥，共用 LTThought_Aging 动态计算数值，每人任何时刻最多 1 条。
+    丧偶 2 条：按「谁先走」发给存活方，各 -5、30 天，原版 -20 保留。
+    文案为占位符 TODO，由作者填写。
+  -->
+  <ThoughtDef>
+    <defName>LT_GotMarried_Wedding_ShortLived</defName>
+    <durationDays>30.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <nullifyingHediffs>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
+    </nullifyingHediffs>
+    <stages>
+      <li>
+        <label>TODO: wedding (short-lived side)</label>
+        <description>TODO: wedding description (short-lived side).</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_GotMarried_Wedding_LongLived</defName>
+    <durationDays>30.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <nullifyingHediffs>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
+    </nullifyingHediffs>
+    <stages>
+      <li>
+        <label>TODO: wedding (long-lived side)</label>
+        <description>TODO: wedding description (long-lived side).</description>
+        <baseMoodEffect>10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_Aging_Self</defName>
+    <thoughtClass>LifespanTheory.LTThought_Aging</thoughtClass>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>TODO: aging (self)</label>
+        <description>TODO: aging description (self).</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_Aging_Partner</defName>
+    <thoughtClass>LifespanTheory.LTThought_Aging</thoughtClass>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>TODO: aging (partner)</label>
+        <description>TODO: aging description (partner).</description>
+        <baseMoodEffect>0</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_Aging_Both</defName>
+    <thoughtClass>LifespanTheory.LTThought_Aging</thoughtClass>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>TODO: aging (both)</label>
+        <description>TODO: aging description (both).</description>
+        <baseMoodEffect>1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_Died_ShortLived</defName>
+    <durationDays>30.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>TODO: widowed (short-lived partner died)</label>
+        <description>TODO: widowed description (short-lived partner died).</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_Died_LongLived</defName>
+    <durationDays>30.0</durationDays>
+    <stackLimit>1</stackLimit>
+    <developmentalStageFilter>Adult</developmentalStageFilter>
+    <stages>
+      <li>
+        <label>TODO: widowed (long-lived partner died)</label>
+        <description>TODO: widowed description (long-lived partner died).</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
