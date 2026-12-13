@@ -104,6 +104,34 @@ namespace LifespanTheory
         /// </summary>
         public const string MilianDefPrefix = "Milian_";
 
+        /// <summary>善终概率起点：年龄 / 有效寿命达到该比例后概率开始上升（D26）。</summary>
+        public const float NaturalDeathStartRatio = 0.9f;
+
+        /// <summary>善终概率满值：比例达到该值后必然善终（D26）。</summary>
+        public const float NaturalDeathFullRatio = 1.2f;
+
+        /// <summary>入睡后到掷骰的最短 / 最长等待（游戏内小时，含两端；D66）。</summary>
+        public const int NaturalDeathMinDelayHours = 1;
+        public const int NaturalDeathMaxDelayHours = 3;
+
+        /// <summary>无睡眠需求种族两次掷骰之间的冷却（游戏内小时，含两端；D67）。</summary>
+        public const int NaturalDeathNoSleepMinCooldownHours = 20;
+        public const int NaturalDeathNoSleepMaxCooldownHours = 28;
+
+        /// <summary>无睡眠种族被征召拦截后的重试冷却（游戏内小时，含两端；D68）。</summary>
+        public const int NaturalDeathDraftRetryMinHours = 1;
+        public const int NaturalDeathDraftRetryMaxHours = 3;
+
+        /// <summary>善终死因 HediffDef 名（D26）。</summary>
+        public const string NaturalDeathHediffDefName = "LT_NaturalDeath";
+
+        /// <summary>善终提示 LetterDef 名（D26）。</summary>
+        public const string NaturalDeathLetterDefName = "LT_Letter_NaturalDeath";
+
+        /// <summary>善终两档心情的 ThoughtDef 名（D63）：朋友 / 远亲 -2，血亲 -3。</summary>
+        public const string NaturalDeathThoughtFriendDefName = "LT_NaturalDeath_Friend";
+        public const string NaturalDeathThoughtKinDefName = "LT_NaturalDeath_Kin";
+
         /// <summary>
         /// Humans Alien Races 的程序集名前缀（AlienRace.dll）。
         /// 它同样改写 LovinAgeFactor / SecondaryLovinChanceFactor，属预期同点 patch，兼容检查不告警。

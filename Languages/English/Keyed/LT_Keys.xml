@@ -27,4 +27,12 @@
   <LT.Debug.NoSpouse>Not spouses; nothing done.</LT.Debug.NoSpouse>
   <LT.Letter.LoliconPunishment.Label>Zap!</LT.Letter.LoliconPunishment.Label>
   <LT.Letter.LoliconPunishment.Text>Romance with minors? Straight to the lightning storm.</LT.Letter.LoliconPunishment.Text>
+  <LT.Settings.NaturalDeath>Enable natural death</LT.Settings.NaturalDeath>
+  <LT.Settings.NaturalDeathTip>Colonists nearing the end of their lifespan may pass away peacefully in their sleep; disable to stop natural death entirely.</LT.Settings.NaturalDeathTip>
+  <LT.Letter.NaturalDeath.Label>Peaceful passing</LT.Letter.NaturalDeath.Label>
+  <LT.Letter.NaturalDeath.Text>{0} had simply grown too old. That day {OTHERPAWN_pronoun} fell asleep as usual, and never woke again.</LT.Letter.NaturalDeath.Text>
+  <LT.Debug.NaturalDeath.Now>Force natural death</LT.Debug.NaturalDeath.Now>
+  <LT.Debug.NaturalDeath.NotEligible>This pawn is not eligible for natural death.</LT.Debug.NaturalDeath.NotEligible>
+  <LT.Debug.NaturalDeath.Chance>Show natural death chance</LT.Debug.NaturalDeath.Chance>
+  <LT.Debug.NaturalDeath.ChanceResult>Natural death chance: {0}</LT.Debug.NaturalDeath.ChanceResult>
 </LanguageData>

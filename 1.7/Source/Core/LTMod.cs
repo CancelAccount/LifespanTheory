@@ -73,6 +73,12 @@ namespace LifespanTheory
                 LTConstants.MinWeddingLifespanGapThreshold,
                 LTConstants.MaxWeddingLifespanGapThreshold));
 
+            // 修短随化（老年）篇：善终开关（D47）。设置页分组展示是总览既有约定，待统一分组 UI 时一并整理。
+            listing.CheckboxLabeled(
+                "LT.Settings.NaturalDeath".Translate(),
+                ref Settings.naturalDeathEnabled,
+                "LT.Settings.NaturalDeathTip".Translate());
+
             listing.End();
         }
     }

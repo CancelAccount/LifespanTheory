@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    善终心情（D48 / D50 / D55 / D60 / D62 / D63）：善终死亡时不发放任何原版死亡心情，
+    改为按与死者的社交关系主动发放（见 Patch_NaturalDeathThoughts）：
+      朋友（好感 ≥ 20）与远亲  -2，5 天
+      血亲（父母 / 子女 / 兄弟姐妹 / 半血缘 / 祖孙）  -3，15 天
+      仇人与相识  不发放
+    不再区分目击与未目击。
+    不设 doNotApplyToQuestLodgers（养老客人的子女也要拿到亲属档）；
+    不设 developmentalStageFilter（未成年受影响者也要拿）。
+    stackLimit 5；同一死者只保留一条（stackLimitForSameOtherPawn = 1）。
+    文案：label 的 {0} 为死者短名；description 中死者用 {OTHERPAWN}，
+          人称代词用原版小写后缀 {OTHERPAWN_pronoun} / {OTHERPAWN_objective} / {OTHERPAWN_possessive}（D61，由原版解析器直接解析；
+          大写写法 {OTHERPAWN_PRONOUN} 等由 LTNaturalDeathThought 的预替换兼容）。
+    中文见 Languages/ChineseSimplified/DefInjected/ThoughtDef。
+  -->
+  <ThoughtDef>
+    <defName>LT_NaturalDeath_Friend</defName>
+    <thoughtClass>LifespanTheory.LTNaturalDeathThought</thoughtClass>
+    <durationDays>5.0</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+      <li>Bloodlust</li>
+    </nullifyingTraits>
+    <nullifyingHediffs>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
+    </nullifyingHediffs>
+    <stages>
+      <li>
+        <label>{0} passed away peacefully</label>
+        <description>Time has carried {OTHERPAWN} away without mercy. My life has one fewer fellow traveler.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>LT_NaturalDeath_Kin</defName>
+    <thoughtClass>LifespanTheory.LTNaturalDeathThought</thoughtClass>
+    <durationDays>15.0</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+      <li>Bloodlust</li>
+    </nullifyingTraits>
+    <nullifyingHediffs>
+      <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
+    </nullifyingHediffs>
+    <stages>
+      <li>
+        <label>{0} is gone</label>
+        <description>{OTHERPAWN} left this world in peace. I hope {OTHERPAWN_possessive} soul may rest.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>
