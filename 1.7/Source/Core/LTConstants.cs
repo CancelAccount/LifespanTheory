@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace LifespanTheory
 {
     /// <summary>
@@ -100,5 +103,25 @@ namespace LifespanTheory
         /// 自行处理其关系逻辑（如「米莉安：化身为人」），本 mod 不介入以免覆盖其机制。
         /// </summary>
         public const string MilianDefPrefix = "Milian_";
+
+        /// <summary>
+        /// Humans Alien Races 的程序集名前缀（AlienRace.dll）。
+        /// 它同样改写 LovinAgeFactor / SecondaryLovinChanceFactor，属预期同点 patch，兼容检查不告警。
+        /// </summary>
+        public const string HumanAlienRacesAssemblyPrefix = "AlienRace";
+
+        /// <summary>
+        /// 已知与恋爱链路可能竞合的模组：packageId（小写、不含 Steam 后缀）→ 提示说明。
+        /// 仅作友好提示，真正的冲突检测走 Harmony 补丁表，因此不必穷举。
+        /// Way Better Romance：divinederivative.romance（来源：其 GitHub 仓库 divineDerivative/WayBetterRomance）。
+        /// No Age-Gap Romance Debuff（工坊 3796822550）以 transpiler + postfix 改写 LovinAgeFactor，
+        /// 由补丁表检测覆盖，无需在此登记。
+        /// </summary>
+        public static readonly IReadOnlyDictionary<string, string> KnownConflictMods =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["divinederivative.romance"] =
+                    "Way Better Romance 也会改写恋爱判定；本 mod 的跨种族系数与其设置可能叠加，请按需只保留一处。",
+            };
     }
 }

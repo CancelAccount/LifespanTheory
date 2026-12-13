@@ -15,10 +15,12 @@ namespace LifespanTheory
         private static readonly AccessTools.FieldRef<Need, Pawn> PawnRef =
             AccessTools.FieldRefAccess<Need, Pawn>("pawn");
 
-        /// <summary>每次需求间隔结束时重新评估衰老状态。</summary>
+        /// <summary>每次需求间隔结束时重新评估衰老状态，并兜底清理已复活配偶的丧偶记忆。</summary>
         public static void Postfix(Need_Mood __instance)
         {
-            LTMarriageNarrative.ReconcileAgingThoughts(PawnRef(__instance));
+            Pawn pawn = PawnRef(__instance);
+            LTMarriageNarrative.ReconcileAgingThoughts(pawn);
+            LTMarriageNarrative.ReconcileWidowThoughts(pawn);
         }
     }
 

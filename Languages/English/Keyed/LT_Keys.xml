@@ -11,11 +11,20 @@
   <LT.Settings.CrossSpeciesFactor>Cross-species romance factor</LT.Settings.CrossSpeciesFactor>
   <LT.Settings.CrossSpeciesFactorTip>Extra chance multiplier for romance between different humanlike races; default 100%, lower it to make cross-species love rarer.</LT.Settings.CrossSpeciesFactorTip>
   <LT.Settings.WeddingGapThreshold>Lifespan-gap wedding threshold</LT.Settings.WeddingGapThreshold>
-  <LT.Settings.WeddingGapThresholdTip>When the absolute difference between the couple's effective lifespans reaches this many years, both newlyweds gain an extra "married across lifetimes" memory (+10 mood, 30 days). Default: 100 years.</LT.Settings.WeddingGapThresholdTip>
+  <LT.Settings.WeddingGapThresholdTip>When the absolute difference between the couple's lifespans reaches this many years, both newlyweds gain an extra "wedding beyond time" memory (+10 mood, 30 days). Default: 100 years.</LT.Settings.WeddingGapThresholdTip>
   <LT.Settings.WeddingGapValue>{0} yrs</LT.Settings.WeddingGapValue>
-  <LT.CharacterTab.EquivalentAge>Life-stage equivalent: {0} yrs (actual {1} / effective lifespan {2})</LT.CharacterTab.EquivalentAge>
-  <LT.RimTalk.EquivalentAge>Life-stage equivalent age: {0} (actual {1} / effective lifespan {2})</LT.RimTalk.EquivalentAge>
+  <LT.CharacterTab.EquivalentAge>Life-stage equivalent: {0} yrs (actual {1} / lifespan {2})</LT.CharacterTab.EquivalentAge>
+  <LT.RimTalk.EquivalentAge>Life-stage equivalent age: {0} (actual {1} / lifespan {2})</LT.RimTalk.EquivalentAge>
   <LT.RomanceFactors.EquivalentAge>Life-stage equivalent: {0} {1} yrs / {2} {3} yrs (gap {4} yrs)</LT.RomanceFactors.EquivalentAge>
+  <LT.Aging.Self.Description>I feel my body withering away. I hope {0} will not worry about me.</LT.Aging.Self.Description>
+  <LT.Aging.Self.Separator>, </LT.Aging.Self.Separator>
+  <LT.Debug.Category>Lifespan Theory</LT.Debug.Category>
+  <LT.Debug.Propose>Force propose</LT.Debug.Propose>
+  <LT.Debug.Divorce>Force divorce</LT.Debug.Divorce>
+  <LT.Debug.NoTarget>No valid target on map.</LT.Debug.NoTarget>
+  <LT.Debug.NoLover>Not lovers; nothing done.</LT.Debug.NoLover>
+  <LT.Debug.AlreadyPartner>Already engaged or married.</LT.Debug.AlreadyPartner>
+  <LT.Debug.NoSpouse>Not spouses; nothing done.</LT.Debug.NoSpouse>
   <LT.Letter.LoliconPunishment.Label>Zap!</LT.Letter.LoliconPunishment.Label>
   <LT.Letter.LoliconPunishment.Text>Romance with minors? Straight to the lightning storm.</LT.Letter.LoliconPunishment.Text>
 </LanguageData>

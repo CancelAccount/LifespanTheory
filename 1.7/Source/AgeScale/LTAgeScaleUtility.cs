@@ -162,6 +162,28 @@ namespace LifespanTheory
             return null;
         }
 
+        /// <summary>
+        /// 该 pawn 的生物年龄是否已达到有效寿命的衰老阈值（0.7）。
+        /// 生物年龄停止增长者（如 Biotech 不老基因在 18.5 岁后把 tick 因子降为 0）不再衰老，
+        /// 即使当前比例已过阈值也不进入衰老叙事。
+        /// 由 03 的 LTMarriageNarrative 上移至此，供 03 与 04 共用（04 的实施约定）。
+        /// </summary>
+        public static bool IsAging(Pawn pawn)
+        {
+            if (pawn?.ageTracker == null)
+                return false;
+
+            // 覆盖不老基因、以及其它把生物年龄增长因子压到 0 的来源。
+            if (pawn.ageTracker.BiologicalTicksPerTick <= 0f)
+                return false;
+
+            float lifespan = EffectiveLifespan(pawn);
+            if (lifespan <= 0f)
+                return false;
+
+            return pawn.ageTracker.AgeBiologicalYearsFloat / lifespan >= LTConstants.AgingThresholdRatio;
+        }
+
         /// <summary>是否处于幼年阶段（Baby 或 Child）；该阶段一律不参与恋爱（D13）。</summary>
         public static bool IsJuvenile(Pawn pawn) => pawn.DevelopmentalStage.Juvenile();
     }

@@ -20,7 +20,7 @@ namespace LifespanTheory
 
         /// <summary>
         /// 寿命差婚礼触发阈值：夫妻双方有效寿命的绝对差（年）达到该值时，
-        /// 新婚双方追加「跨越寿命的婚礼」心情；默认 100 年。
+        /// 新婚双方追加「超越宿命的婚礼」心情；默认 100 年。
         /// </summary>
         public float weddingLifespanGapThreshold = LTConstants.DefaultWeddingLifespanGapThreshold;
 

@@ -3,22 +3,24 @@
   <!--
     跨寿命夫妻叙事（D23–D25），共 7 条：
     婚礼 2 条：寿命差达标时按长短分别发给夫妻双方，各 +10、30 天，与原版 GotMarried（+40）叠加。
-    衰老 3 条：三态互斥，共用 LTThought_Aging 动态计算数值，每人任何时刻最多 1 条。
-    丧偶 2 条：按「谁先走」发给存活方，各 -5、30 天，原版 -20 保留。
-    文案为占位符 TODO，由作者填写。
+    衰老 3 条：按配偶独立，共用 LTThought_Aging 动态计算数值；每个配偶最多 1 条，
+               多配偶下可同时持有多条（stackLimit=-1）。
+    丧偶 2 条：按「谁先走」发给每个存活配偶，各 -8、30 天，原版 -20 保留。
+    所有记忆 stackLimit 均为 -1：不同对象的记忆互不顶替，多配偶文化必需。
+    文案：英文内嵌于此，中文见 Languages/ChineseSimplified/DefInjected/ThoughtDef。
   -->
   <ThoughtDef>
     <defName>LT_GotMarried_Wedding_ShortLived</defName>
     <durationDays>30.0</durationDays>
-    <stackLimit>1</stackLimit>
+    <stackLimit>-1</stackLimit>
     <developmentalStageFilter>Adult</developmentalStageFilter>
     <nullifyingHediffs>
       <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
     </nullifyingHediffs>
     <stages>
       <li>
-        <label>TODO: wedding (short-lived side)</label>
-        <description>TODO: wedding description (short-lived side).</description>
+        <label>A wedding beyond time with {0}</label>
+        <description>I am sorry I cannot walk with you to the end of your days, but I am honored to spend my life walking through this time with you.</description>
         <baseMoodEffect>10</baseMoodEffect>
       </li>
     </stages>
@@ -27,15 +29,15 @@
   <ThoughtDef>
     <defName>LT_GotMarried_Wedding_LongLived</defName>
     <durationDays>30.0</durationDays>
-    <stackLimit>1</stackLimit>
+    <stackLimit>-1</stackLimit>
     <developmentalStageFilter>Adult</developmentalStageFilter>
     <nullifyingHediffs>
       <li MayRequire="Ludeon.RimWorld.Anomaly">Inhumanized</li>
     </nullifyingHediffs>
     <stages>
       <li>
-        <label>TODO: wedding (long-lived side)</label>
-        <description>TODO: wedding description (long-lived side).</description>
+        <label>A wedding beyond time with {0}</label>
+        <description>Even as I dread the future that must come, I do not regret this present with you.</description>
         <baseMoodEffect>10</baseMoodEffect>
       </li>
     </stages>
@@ -44,12 +46,12 @@
   <ThoughtDef>
     <defName>LT_Aging_Self</defName>
     <thoughtClass>LifespanTheory.LTThought_Aging</thoughtClass>
-    <stackLimit>1</stackLimit>
+    <stackLimit>-1</stackLimit>
     <developmentalStageFilter>Adult</developmentalStageFilter>
     <stages>
       <li>
-        <label>TODO: aging (self)</label>
-        <description>TODO: aging description (self).</description>
+        <label>I am fading</label>
+        <description>I feel my body withering away. I hope {OTHERPAWN} will not worry about me.</description>
         <baseMoodEffect>0</baseMoodEffect>
       </li>
     </stages>
@@ -58,12 +60,12 @@
   <ThoughtDef>
     <defName>LT_Aging_Partner</defName>
     <thoughtClass>LifespanTheory.LTThought_Aging</thoughtClass>
-    <stackLimit>1</stackLimit>
+    <stackLimit>-1</stackLimit>
     <developmentalStageFilter>Adult</developmentalStageFilter>
     <stages>
       <li>
-        <label>TODO: aging (partner)</label>
-        <description>TODO: aging description (partner).</description>
+        <label>{0} is aging</label>
+        <description>I knew this day would come, yet I cannot hold back my sorrow.</description>
         <baseMoodEffect>0</baseMoodEffect>
       </li>
     </stages>
@@ -72,12 +74,12 @@
   <ThoughtDef>
     <defName>LT_Aging_Both</defName>
     <thoughtClass>LifespanTheory.LTThought_Aging</thoughtClass>
-    <stackLimit>1</stackLimit>
+    <stackLimit>-1</stackLimit>
     <developmentalStageFilter>Adult</developmentalStageFilter>
     <stages>
       <li>
-        <label>TODO: aging (both)</label>
-        <description>TODO: aging description (both).</description>
+        <label>Growing old with {0}</label>
+        <description>I never imagined we would weather the tide of time and still be at each other's side at the end.</description>
         <baseMoodEffect>1</baseMoodEffect>
       </li>
     </stages>
@@ -86,13 +88,13 @@
   <ThoughtDef>
     <defName>LT_Died_ShortLived</defName>
     <durationDays>30.0</durationDays>
-    <stackLimit>1</stackLimit>
+    <stackLimit>-1</stackLimit>
     <developmentalStageFilter>Adult</developmentalStageFilter>
     <stages>
       <li>
-        <label>TODO: widowed (short-lived partner died)</label>
-        <description>TODO: widowed description (short-lived partner died).</description>
-        <baseMoodEffect>-5</baseMoodEffect>
+        <label>{0} has passed away</label>
+        <description>I never thought the rest of my life could feel so long...</description>
+        <baseMoodEffect>-8</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
@@ -100,13 +102,13 @@
   <ThoughtDef>
     <defName>LT_Died_LongLived</defName>
     <durationDays>30.0</durationDays>
-    <stackLimit>1</stackLimit>
+    <stackLimit>-1</stackLimit>
     <developmentalStageFilter>Adult</developmentalStageFilter>
     <stages>
       <li>
-        <label>TODO: widowed (long-lived partner died)</label>
-        <description>TODO: widowed description (long-lived partner died).</description>
-        <baseMoodEffect>-5</baseMoodEffect>
+        <label>{0} has passed away</label>
+        <description>You should have had so much more life than I. Why must the world be so fickle?</description>
+        <baseMoodEffect>-8</baseMoodEffect>
       </li>
     </stages>
   </ThoughtDef>
