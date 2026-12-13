@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    善终死因（D26 / D51）：LTNaturalDeath.KillNow 先把它挂到 pawn 身上，再以它为 exactCulprit 调用 Pawn.Kill，
+    与原版 lethal hediff 的死法一致。不设 stages（挂载本身不致死）、不可治疗、不可用物品移除。
+    对玩家隐藏（LTNaturalDeathHediff 覆写 Visible），死因由独立 Letter 告知；复活时移除（D59）。
+    文案：英文内嵌于此，中文见 Languages/ChineseSimplified/DefInjected/HediffDef。
+  -->
+  <HediffDef>
+    <defName>LT_NaturalDeath</defName>
+    <label>natural death</label>
+    <description>This person passed away peacefully of old age.</description>
+    <hediffClass>LifespanTheory.LTNaturalDeathHediff</hediffClass>
+    <initialSeverity>1</initialSeverity>
+    <isBad>true</isBad>
+    <tendable>false</tendable>
+    <everCurableByItem>false</everCurableByItem>
+  </HediffDef>
+</Defs>

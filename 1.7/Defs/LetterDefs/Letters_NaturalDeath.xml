@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    善终提示（D26）：中性语气，配色/闪烁/音效对齐原版 NeutralEvent。
+    注意：原版 NeutralEvent 节点只声明了 defName、未声明 Name 属性，而 XML
+    继承的 ParentName 匹配的是 Name（非 defName），故无法 ParentName 继承；
+    此处直接内联其字段，避免启动时 "Could not find parent node NeutralEvent"。
+    label 与正文由代码传入（Keyed 键 LT.Letter.NaturalDeath.*），此处不写文案。
+  -->
+  <LetterDef>
+    <defName>LT_Letter_NaturalDeath</defName>
+    <color>(175, 176, 185)</color>
+    <flashColor>(160, 170, 180)</flashColor>
+    <flashInterval>90</flashInterval>
+    <arriveSound>LetterArrive</arriveSound>
+  </LetterDef>
+</Defs>

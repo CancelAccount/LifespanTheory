@@ -14,5 +14,8 @@ namespace LifespanTheory
 
         /// <summary>设置项与彩蛋（放行未成年、闪电风暴）。</summary>
         public const string Options = "Options";
+
+        /// <summary>善终机制（判定、挂起、触发、心情替换）。</summary>
+        public const string NaturalDeath = "NaturalDeath";
     }
 }

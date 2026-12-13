@@ -28,6 +28,12 @@ namespace LifespanTheory
         public bool verboseLogging;
 
         /// <summary>
+        /// 是否启用善终机制（D47）：独立开关，不跟随折算总开关；
+        /// 关闭后不再掷骰、已挂起的判定也不触发。
+        /// </summary>
+        public bool naturalDeathEnabled = true;
+
+        /// <summary>
         /// 上次触发闪电风暴彩蛋的 UTC 时间刻度（<see cref="DateTime.Ticks"/>）；
         /// 0 表示从未触发。用于真实时间冷却，跨暂停、存档、重启均有效。
         /// </summary>
@@ -42,6 +48,7 @@ namespace LifespanTheory
             Scribe_Values.Look(ref crossSpeciesFactor, "crossSpeciesFactor", LTConstants.DefaultCrossSpeciesFactor);
             Scribe_Values.Look(ref weddingLifespanGapThreshold, "weddingLifespanGapThreshold", LTConstants.DefaultWeddingLifespanGapThreshold);
             Scribe_Values.Look(ref verboseLogging, "verboseLogging", false);
+            Scribe_Values.Look(ref naturalDeathEnabled, "naturalDeathEnabled", true);
             Scribe_Values.Look(ref lastStormUtcTicks, "lastStormUtcTicks", 0L);
         }
     }

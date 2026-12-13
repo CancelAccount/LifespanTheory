@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 善终两档心情。label 的 {0} 为死者短名；description 中死者用 {OTHERPAWN}，人称代词用 {OTHERPAWN_pronoun} / {OTHERPAWN_objective} / {OTHERPAWN_possessive}。 -->
+  <LT_NaturalDeath_Friend.stages.0.label>{0}寿终正寝</LT_NaturalDeath_Friend.stages.0.label>
+  <LT_NaturalDeath_Friend.stages.0.description>{OTHERPAWN}被时光无情地带走了，我的人生又少了一名同行者。</LT_NaturalDeath_Friend.stages.0.description>
+  <LT_NaturalDeath_Kin.stages.0.label>{0}走了</LT_NaturalDeath_Kin.stages.0.label>
+  <LT_NaturalDeath_Kin.stages.0.description>{OTHERPAWN}平静地离开了这个世界，希望{OTHERPAWN_pronoun}的灵魂得到安息。</LT_NaturalDeath_Kin.stages.0.description>
+</LanguageData>
