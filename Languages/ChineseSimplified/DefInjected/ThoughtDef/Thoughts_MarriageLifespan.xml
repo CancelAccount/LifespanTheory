@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- 跨寿命夫妻叙事 7 条记忆，文案为占位符 TODO，由作者填写。 -->
-  <LT_GotMarried_Wedding_ShortLived.stages.0.label>TODO：婚礼（短寿方）</LT_GotMarried_Wedding_ShortLived.stages.0.label>
-  <LT_GotMarried_Wedding_ShortLived.stages.0.description>TODO：婚礼描述（短寿方）。</LT_GotMarried_Wedding_ShortLived.stages.0.description>
-  <LT_GotMarried_Wedding_LongLived.stages.0.label>TODO：婚礼（长寿方）</LT_GotMarried_Wedding_LongLived.stages.0.label>
-  <LT_GotMarried_Wedding_LongLived.stages.0.description>TODO：婚礼描述（长寿方）。</LT_GotMarried_Wedding_LongLived.stages.0.description>
-  <LT_Aging_Self.stages.0.label>TODO：衰老（自己）</LT_Aging_Self.stages.0.label>
-  <LT_Aging_Self.stages.0.description>TODO：衰老描述（自己）。</LT_Aging_Self.stages.0.description>
-  <LT_Aging_Partner.stages.0.label>TODO：衰老（伴侣）</LT_Aging_Partner.stages.0.label>
-  <LT_Aging_Partner.stages.0.description>TODO：衰老描述（伴侣）。</LT_Aging_Partner.stages.0.description>
-  <LT_Aging_Both.stages.0.label>TODO：衰老（双方）</LT_Aging_Both.stages.0.label>
-  <LT_Aging_Both.stages.0.description>TODO：衰老描述（双方）。</LT_Aging_Both.stages.0.description>
-  <LT_Died_ShortLived.stages.0.label>TODO：丧偶（短寿方先走）</LT_Died_ShortLived.stages.0.label>
-  <LT_Died_ShortLived.stages.0.description>TODO：丧偶描述（短寿方先走）。</LT_Died_ShortLived.stages.0.description>
-  <LT_Died_LongLived.stages.0.label>TODO：丧偶（长寿方先走）</LT_Died_LongLived.stages.0.label>
-  <LT_Died_LongLived.stages.0.description>TODO：丧偶描述（长寿方先走）。</LT_Died_LongLived.stages.0.description>
+  <!-- 跨寿命夫妻叙事 7 条记忆。label 的 {0} 为伴侣短名；description 中伴侣需用 {OTHERPAWN}。 -->
+  <LT_GotMarried_Wedding_ShortLived.stages.0.label>和{0}超越宿命的婚礼</LT_GotMarried_Wedding_ShortLived.stages.0.label>
+  <LT_GotMarried_Wedding_ShortLived.stages.0.description>很抱歉我不能陪你行至生命尽头，但我很荣幸用一生与你走过这段时光。</LT_GotMarried_Wedding_ShortLived.stages.0.description>
+  <LT_GotMarried_Wedding_LongLived.stages.0.label>和{0}超越宿命的婚礼</LT_GotMarried_Wedding_LongLived.stages.0.label>
+  <LT_GotMarried_Wedding_LongLived.stages.0.description>即使我恐惧着那个命中注定的未来，我也不后悔与你在一起的当下。</LT_GotMarried_Wedding_LongLived.stages.0.description>
+  <LT_Aging_Self.stages.0.label>我日渐憔悴</LT_Aging_Self.stages.0.label>
+  <LT_Aging_Self.stages.0.description>我感觉自己的身体正在走向衰朽，希望{OTHERPAWN}不要为我担忧。</LT_Aging_Self.stages.0.description>
+  <LT_Aging_Partner.stages.0.label>{0}正在衰老</LT_Aging_Partner.stages.0.label>
+  <LT_Aging_Partner.stages.0.description>虽然我知道这一天迟早会有，却依然抑制不住自己的哀愁。</LT_Aging_Partner.stages.0.description>
+  <LT_Aging_Both.stages.0.label>与{0}共同走向暮年</LT_Aging_Both.stages.0.label>
+  <LT_Aging_Both.stages.0.description>难以想象我们竟能挺过时间的冲刷，互相陪伴到生命尽头。</LT_Aging_Both.stages.0.description>
+  <LT_Died_ShortLived.stages.0.label>{0}离世了</LT_Died_ShortLived.stages.0.label>
+  <LT_Died_ShortLived.stages.0.description>我从未感到我的余生会变得如此漫长……</LT_Died_ShortLived.stages.0.description>
+  <LT_Died_LongLived.stages.0.label>{0}离世了</LT_Died_LongLived.stages.0.label>
+  <LT_Died_LongLived.stages.0.description>你本应享受比我长得多的人生，为何世事如此无常？</LT_Died_LongLived.stages.0.description>
 </LanguageData>

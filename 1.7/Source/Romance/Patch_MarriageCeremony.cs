@@ -29,12 +29,15 @@ namespace LifespanTheory
     [HarmonyPatch(typeof(SpouseRelationUtility), nameof(SpouseRelationUtility.RemoveGotMarriedThoughts))]
     public static class Patch_SpouseRelationUtility_RemoveGotMarriedThoughts
     {
-        /// <summary>移除双方身上针对彼此的婚礼记忆，以及全部衰老记忆。</summary>
+        /// <summary>
+        /// 移除双方身上针对彼此的婚礼记忆，并重算衰老记忆。
+        /// 只处理这一对，多配偶下不会影响与其它配偶的叙事。
+        /// </summary>
         public static void Postfix(Pawn initiator, Pawn recipient)
         {
             LTMarriageNarrative.RemoveWeddingThoughts(initiator, recipient);
-            LTMarriageNarrative.RemoveAllAgingThoughts(initiator);
-            LTMarriageNarrative.RemoveAllAgingThoughts(recipient);
+            LTMarriageNarrative.ReconcileAgingThoughts(initiator);
+            LTMarriageNarrative.ReconcileAgingThoughts(recipient);
         }
     }
 }

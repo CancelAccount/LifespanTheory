@@ -11,11 +11,20 @@
   <LT.Settings.CrossSpeciesFactor>跨种族求偶系数</LT.Settings.CrossSpeciesFactor>
   <LT.Settings.CrossSpeciesFactorTip>不同类人种族之间求偶的额外系数；默认 100%，调低可让跨种族相恋更稀有。</LT.Settings.CrossSpeciesFactorTip>
   <LT.Settings.WeddingGapThreshold>寿命差婚礼触发阈值</LT.Settings.WeddingGapThreshold>
-  <LT.Settings.WeddingGapThresholdTip>夫妻双方有效寿命的绝对差达到该值时，新婚双方额外获得「跨越寿命的婚礼」心情（+10，持续 30 天）；默认 100 年。</LT.Settings.WeddingGapThresholdTip>
+  <LT.Settings.WeddingGapThresholdTip>夫妻双方寿命的绝对差达到该值时，新婚双方额外获得「超越宿命的婚礼」心情（+10，持续 30 天）；默认 100 年。</LT.Settings.WeddingGapThresholdTip>
   <LT.Settings.WeddingGapValue>{0} 年</LT.Settings.WeddingGapValue>
-  <LT.CharacterTab.EquivalentAge>等效年龄：{0} 岁（实际 {1} 岁 / 有效寿命 {2} 年）</LT.CharacterTab.EquivalentAge>
-  <LT.RimTalk.EquivalentAge>等效年龄 {0} 岁（实际 {1} 岁 / 有效寿命 {2} 年）</LT.RimTalk.EquivalentAge>
+  <LT.CharacterTab.EquivalentAge>等效年龄：{0} 岁（实际 {1} 岁 / 寿命 {2} 年）</LT.CharacterTab.EquivalentAge>
+  <LT.RimTalk.EquivalentAge>等效年龄 {0} 岁（实际 {1} 岁 / 寿命 {2} 年）</LT.RimTalk.EquivalentAge>
   <LT.RomanceFactors.EquivalentAge>相对生命周期：{0} {1} 岁 / {2} {3} 岁（差距 {4} 岁）</LT.RomanceFactors.EquivalentAge>
+  <LT.Aging.Self.Description>我正在感觉自己的身体走向衰朽，希望{0}不要为我担忧。</LT.Aging.Self.Description>
+  <LT.Aging.Self.Separator>、</LT.Aging.Self.Separator>
+  <LT.Debug.Category>边缘寿命论</LT.Debug.Category>
+  <LT.Debug.Propose>强制求婚</LT.Debug.Propose>
+  <LT.Debug.Divorce>强制离婚</LT.Debug.Divorce>
+  <LT.Debug.NoTarget>地图上没有可选的目标</LT.Debug.NoTarget>
+  <LT.Debug.NoLover>双方不是恋人，已忽略</LT.Debug.NoLover>
+  <LT.Debug.AlreadyPartner>双方已订婚或已婚</LT.Debug.AlreadyPartner>
+  <LT.Debug.NoSpouse>双方不是配偶，已忽略</LT.Debug.NoSpouse>
   <LT.Letter.LoliconPunishment.Label>电！</LT.Letter.LoliconPunishment.Label>
   <LT.Letter.LoliconPunishment.Text>踏马的萝莉控我电似你！</LT.Letter.LoliconPunishment.Text>
 </LanguageData>
