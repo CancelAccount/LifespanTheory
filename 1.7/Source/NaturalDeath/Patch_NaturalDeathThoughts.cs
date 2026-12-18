@@ -87,8 +87,7 @@ namespace LifespanTheory
             // 判定与 03 的 GiveSpouseDiedThought 完全一致（折算总开关 + TryGetLifespanGap），避免两边都不发。
             if (recipient.relations.DirectRelationExists(PawnRelationDefOf.Spouse, victim))
             {
-                bool spouseThoughtByMarriage = LTMod.Settings != null
-                    && LTMod.Settings.enabled
+                bool spouseThoughtByMarriage = LTMod.ScaleEnabled
                     && LTMarriageNarrative.TryGetLifespanGap(victim, recipient, out _);
                 return spouseThoughtByMarriage ? null : kinDef;
             }

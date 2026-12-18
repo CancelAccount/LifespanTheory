@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 using RimWorld;
 using Verse;
 
@@ -41,8 +42,23 @@ namespace LifespanTheory
             LTConstants.AgingBothThoughtDefName
         };
 
+        /// <summary>
+        /// 衰老与丧偶 ThoughtDef 静态缓存：Def 在运行期不变，避免周期对账反复查 DefDatabase。
+        /// </summary>
+        private static ThoughtDef? agingSelfDef;
+        private static ThoughtDef? agingPartnerDef;
+        private static ThoughtDef? agingBothDef;
+        private static ThoughtDef? widowShortDef;
+        private static ThoughtDef? widowLongDef;
+
+        /// <summary>按需解析并缓存一个 ThoughtDef；Def 缺失时每次重试（返回 null）。</summary>
+        private static ThoughtDef? ResolveDef(ref ThoughtDef? cache, string defName)
+        {
+            return cache ??= DefDatabase<ThoughtDef>.GetNamedSilentFail(defName);
+        }
+
         /// <summary>本 mod 是否启用（设置实例在 mod 构造后必然存在，此处仅做防御性判断）。</summary>
-        private static bool Enabled => LTMod.Settings != null && LTMod.Settings.enabled;
+        private static bool Enabled => LTMod.ScaleEnabled;
 
         #endregion
 
@@ -72,10 +88,26 @@ namespace LifespanTheory
         }
 
         /// <summary>
+        /// 判断一条直接关系是否指向仍健在的配偶；过滤 Destroyed 且先于 Dead，
+        /// 避免被第三方 mod 销毁的配偶（原版 Spouse 关系不带 removeOnDeath）被误当成存活。
+        /// </summary>
+        private static bool IsLiveSpouse(DirectPawnRelation relation, out Pawn? spouse)
+        {
+            spouse = null;
+            if (relation.def != PawnRelationDefOf.Spouse)
+                return false;
+
+            Pawn? other = relation.otherPawn;
+            if (other == null || other.Destroyed || other.Dead)
+                return false;
+
+            spouse = other;
+            return true;
+        }
+
+        /// <summary>
         /// 取全部存活配偶（多配偶文化下可能有多人）。
-        /// 原版 Spouse 关系不带 removeOnDeath，Pawn.Destroy 后幸存方仍会持有已销毁对象的引用，
-        /// 因此先查 Destroyed（且先于 Dead，避免 health 被清空后访问出错）。
-        /// 每次返回新列表：调用方可能在遍历期间触发记忆增删。
+        /// 每次返回新列表：调用方可能在遍历期间触发记忆增删。周期对账等高频路径直接遍历 DirectRelations，不走本方法。
         /// </summary>
         public static List<Pawn> GetSpouses(Pawn? pawn)
         {
@@ -86,15 +118,8 @@ namespace LifespanTheory
             List<DirectPawnRelation> relations = pawn.relations.DirectRelations;
             for (int i = 0; i < relations.Count; i++)
             {
-                DirectPawnRelation relation = relations[i];
-                if (relation.def != PawnRelationDefOf.Spouse)
-                    continue;
-
-                Pawn? other = relation.otherPawn;
-                if (other == null || other.Destroyed || other.Dead)
-                    continue;
-
-                result.Add(other);
+                if (IsLiveSpouse(relations[i], out Pawn? other) && other != null)
+                    result.Add(other);
             }
             return result;
         }
@@ -119,11 +144,19 @@ namespace LifespanTheory
             if (pawn.relations == null
                 || !pawn.relations.DirectRelationExists(PawnRelationDefOf.Spouse, spouse))
                 return LTAgingState.None;
-            if (!TryGetLifespanGap(pawn, spouse, out _))
+            if (!LTAgeScaleUtility.IsSupported(spouse))
                 return LTAgingState.None;
 
-            bool selfAging = LTAgeScaleUtility.IsAging(pawn);
-            bool spouseAging = LTAgeScaleUtility.IsAging(spouse);
+            // 与 TryGetLifespanGap 同口径，但有效寿命只取一次并复用于 IsAging，减少重复 GetStatValue。
+            float pawnLifespan = LTAgeScaleUtility.EffectiveLifespan(pawn);
+            float spouseLifespan = LTAgeScaleUtility.EffectiveLifespan(spouse);
+            if (pawnLifespan <= 0f || spouseLifespan <= 0f)
+                return LTAgingState.None;
+            if (!(Math.Abs(pawnLifespan - spouseLifespan) >= LTMod.Settings.weddingLifespanGapThreshold))
+                return LTAgingState.None;
+
+            bool selfAging = LTAgeScaleUtility.IsAging(pawn, pawnLifespan);
+            bool spouseAging = LTAgeScaleUtility.IsAging(spouse, spouseLifespan);
             if (selfAging && spouseAging)
                 return LTAgingState.BothAging;
             if (selfAging)
@@ -133,25 +166,20 @@ namespace LifespanTheory
             return LTAgingState.None;
         }
 
-        /// <summary>把衰老状态映射为 ThoughtDef；None 返回 null。</summary>
+        /// <summary>把衰老状态映射为 ThoughtDef；None 返回 null。Def 解析结果静态缓存。</summary>
         public static ThoughtDef? ThoughtDefFor(LTAgingState state)
         {
-            string defName;
             switch (state)
             {
                 case LTAgingState.SelfAging:
-                    defName = LTConstants.AgingSelfThoughtDefName;
-                    break;
+                    return ResolveDef(ref agingSelfDef, LTConstants.AgingSelfThoughtDefName);
                 case LTAgingState.PartnerAging:
-                    defName = LTConstants.AgingPartnerThoughtDefName;
-                    break;
+                    return ResolveDef(ref agingPartnerDef, LTConstants.AgingPartnerThoughtDefName);
                 case LTAgingState.BothAging:
-                    defName = LTConstants.AgingBothThoughtDefName;
-                    break;
+                    return ResolveDef(ref agingBothDef, LTConstants.AgingBothThoughtDefName);
                 default:
                     return null;
             }
-            return DefDatabase<ThoughtDef>.GetNamedSilentFail(defName);
         }
 
         /// <summary>把 ThoughtDef 反查为衰老状态；非衰老 Def 返回 None。</summary>
@@ -182,20 +210,29 @@ namespace LifespanTheory
             if (memories == null)
                 return;
 
-            List<Pawn> spouses = GetSpouses(pawn);
+            // 直接遍历 DirectRelations，避免每轮为 GetSpouses 分配新列表（周期对账每 150 tick 调用）。
+            List<DirectPawnRelation>? relations = pawn.relations?.DirectRelations;
+            bool enabled = Enabled;
 
             // Self 锚点：第一个处于「自己老、对方未老」状态的配偶。
             Pawn? selfAnchor = null;
-            for (int i = 0; i < spouses.Count; i++)
+            if (enabled && relations != null)
             {
-                if (ComputeAgingState(pawn, spouses[i]) == LTAgingState.SelfAging)
+                for (int i = 0; i < relations.Count; i++)
                 {
-                    selfAnchor = spouses[i];
-                    break;
+                    if (!IsLiveSpouse(relations[i], out Pawn? spouse) || spouse == null)
+                        continue;
+
+                    if (ComputeAgingState(pawn, spouse) == LTAgingState.SelfAging)
+                    {
+                        selfAnchor = spouse;
+                        break;
+                    }
                 }
             }
 
             // 1) 清理：对象失效、状态不符；Self 只保留锚定那一条。
+            // 关闭折算时 enabled=false、selfAnchor 为 null，已有衰老记忆会被一并清理。
             List<Thought_Memory> all = memories.Memories;
             for (int i = all.Count - 1; i >= 0; i--)
             {
@@ -218,6 +255,9 @@ namespace LifespanTheory
                     memories.RemoveMemory(memory);
             }
 
+            if (!enabled || relations == null)
+                return;
+
             // 2) 补发 Self（单条）。
             if (selfAnchor != null)
             {
@@ -227,9 +267,11 @@ namespace LifespanTheory
             }
 
             // 3) 补发 Partner / Both（逐配偶）。
-            for (int i = 0; i < spouses.Count; i++)
+            for (int i = 0; i < relations.Count; i++)
             {
-                Pawn spouse = spouses[i];
+                if (!IsLiveSpouse(relations[i], out Pawn? spouse) || spouse == null)
+                    continue;
+
                 LTAgingState state = ComputeAgingState(pawn, spouse);
                 if (state != LTAgingState.PartnerAging && state != LTAgingState.BothAging)
                     continue;
@@ -240,31 +282,53 @@ namespace LifespanTheory
             }
         }
 
-        /// <summary>是否存在至少一个未老配偶（即 Self 记忆应存在）。</summary>
+        /// <summary>是否存在至少一个未老配偶（即 Self 记忆应存在）。直接遍历 DirectRelations，零列表分配。</summary>
         public static bool HasAgingSelf(Pawn? pawn)
         {
-            List<Pawn> spouses = GetSpouses(pawn);
-            for (int i = 0; i < spouses.Count; i++)
+            if (pawn?.relations == null)
+                return false;
+
+            List<DirectPawnRelation> relations = pawn.relations.DirectRelations;
+            for (int i = 0; i < relations.Count; i++)
             {
-                if (ComputeAgingState(pawn, spouses[i]) == LTAgingState.SelfAging)
+                if (!IsLiveSpouse(relations[i], out Pawn? spouse) || spouse == null)
+                    continue;
+
+                if (ComputeAgingState(pawn, spouse) == LTAgingState.SelfAging)
                     return true;
             }
             return false;
         }
 
-        /// <summary>拼接全部未老配偶的短名，供 Self 描述使用；无对象时返回空串。</summary>
+        /// <summary>拼接全部未老配偶的短名，供 Self 描述使用；无对象时返回空串。仅在确有未老配偶时分配。</summary>
         public static string BuildUnagedSpouseNames(Pawn? pawn)
         {
-            List<Pawn> spouses = GetSpouses(pawn);
-            var names = new List<string>();
-            for (int i = 0; i < spouses.Count; i++)
+            if (pawn?.relations == null)
+                return string.Empty;
+
+            List<DirectPawnRelation> relations = pawn.relations.DirectRelations;
+            StringBuilder? builder = null;
+            string? separator = null;
+            for (int i = 0; i < relations.Count; i++)
             {
-                if (ComputeAgingState(pawn, spouses[i]) == LTAgingState.SelfAging)
-                    names.Add(spouses[i].LabelShort);
+                if (!IsLiveSpouse(relations[i], out Pawn? spouse) || spouse == null)
+                    continue;
+
+                if (ComputeAgingState(pawn, spouse) != LTAgingState.SelfAging)
+                    continue;
+
+                if (builder == null)
+                {
+                    builder = new StringBuilder();
+                    separator = "LT.Aging.Self.Separator".Translate().Resolve();
+                }
+                else
+                {
+                    builder.Append(separator);
+                }
+                builder.Append(spouse.LabelShort);
             }
-            return names.Count == 0
-                ? string.Empty
-                : string.Join("LT.Aging.Self.Separator".Translate().Resolve(), names);
+            return builder == null ? string.Empty : builder.ToString();
         }
 
         /// <summary>同步一对夫妻的衰老记忆（婚礼等双方同时刻变化的场景）。</summary>
@@ -423,10 +487,8 @@ namespace LifespanTheory
             if (memories == null)
                 return;
 
-            ThoughtDef? shortDef = DefDatabase<ThoughtDef>.GetNamedSilentFail(
-                LTConstants.SpouseDiedShortLivedThoughtDefName);
-            ThoughtDef? longDef = DefDatabase<ThoughtDef>.GetNamedSilentFail(
-                LTConstants.SpouseDiedLongLivedThoughtDefName);
+            ThoughtDef? shortDef = ResolveDef(ref widowShortDef, LTConstants.SpouseDiedShortLivedThoughtDefName);
+            ThoughtDef? longDef = ResolveDef(ref widowLongDef, LTConstants.SpouseDiedLongLivedThoughtDefName);
             if (shortDef == null && longDef == null)
                 return;
 

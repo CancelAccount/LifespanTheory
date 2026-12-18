@@ -14,9 +14,10 @@ namespace LifespanTheory
     public static class Patch_LovinAgeFactor
     {
         /// <summary>用等效年龄替换绝对年龄后，按原版公式重算年龄因子。</summary>
+        [HarmonyPriority(Priority.Last)]
         public static void Postfix(Pawn_RelationsTracker __instance, Pawn otherPawn, ref float __result)
         {
-            if (!LTMod.Settings.enabled)
+            if (!LTMod.ScaleEnabled)
                 return;
 
             Pawn self = LTPawnAccess.Owner(__instance);

@@ -13,6 +13,12 @@ namespace LifespanTheory
         public static LTSettings Settings = null!;
 
         /// <summary>
+        /// 折算总开关（设置项 <c>enabled</c>）是否开启；含设置实例尚未初始化时的判空，供各补丁统一使用。
+        /// 不包含善终机制的独立开关（见 <c>LTNaturalDeath.Enabled</c>）。
+        /// </summary>
+        public static bool ScaleEnabled => Settings != null && Settings.enabled;
+
+        /// <summary>
         /// 构造函数：从 ModContentPack 加载（或创建）持久化设置。
         /// </summary>
         /// <param name="content">本 mod 的内容包，由游戏注入。</param>

@@ -19,7 +19,7 @@ namespace LifespanTheory
         [HarmonyPriority(Priority.Last)]
         public static void Postfix(Pawn_RelationsTracker __instance, Pawn otherPawn, ref float __result)
         {
-            if (!LTMod.Settings.enabled || __result > 0f)
+            if (!LTMod.ScaleEnabled || __result > 0f)
                 return;
 
             Pawn self = LTPawnAccess.Owner(__instance);

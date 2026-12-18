@@ -138,6 +138,18 @@ namespace LifespanTheory
             }
 
             pawn.Kill(null, culprit);
+
+            // 其它模组可能拦截 Pawn.Kill 使其未真正死亡：此时不投递善终 Letter，
+            // 并回滚死因 Hediff，避免存活 pawn 身上残留死因、导致后续死亡被误判为善终。
+            if (!pawn.Dead)
+            {
+                LTLogger.Warn(LTLogModule.NaturalDeath,
+                    "善终 Kill 未生效（可能被其它模组拦截），已回滚死因 Hediff 并中止：" + label);
+                if (pawn.health != null && pawn.health.hediffSet.hediffs.Contains(culprit))
+                    pawn.health.RemoveHediff(culprit);
+                return;
+            }
+
             SendLetter(pawn);
 
             LTLogger.Debug(LTLogModule.NaturalDeath,

@@ -20,6 +20,9 @@ namespace LifespanTheory
         /// <summary>Self 状态下缓存的未老配偶名单；null 表示尚未计算。</summary>
         private string? cachedUnagedNames;
 
+        /// <summary>Self 状态下缓存的完整描述文案；随 ThoughtInterval 刷新，面板每帧读取零分配。</summary>
+        private string? cachedSelfDescription;
+
         /// <summary>当前 def 是否仍应存在；Self 只看是否存在未老配偶，Partner/Both 看具体对象。</summary>
         public override bool ShouldDiscard
         {
@@ -46,7 +49,10 @@ namespace LifespanTheory
             base.ThoughtInterval();
             cachedIllnessCount = CountIllnessesForCurrentState();
             if (LTMarriageNarrative.StateFor(def) == LTAgingState.SelfAging)
+            {
                 cachedUnagedNames = LTMarriageNarrative.BuildUnagedSpouseNames(pawn);
+                cachedSelfDescription = BuildSelfDescription();
+            }
         }
 
         /// <summary>
@@ -71,6 +77,7 @@ namespace LifespanTheory
 
         /// <summary>
         /// Self 状态下用拼接后的全部未老配偶名替换占位符；其余状态沿用原版格式化。
+        /// 文案随 ThoughtInterval 缓存，面板每帧读取不再重建翻译字符串。
         /// </summary>
         public override string Description
         {
@@ -79,13 +86,22 @@ namespace LifespanTheory
                 if (LTMarriageNarrative.StateFor(def) != LTAgingState.SelfAging || pawn == null)
                     return base.Description;
 
-                if (cachedUnagedNames == null)
-                    cachedUnagedNames = LTMarriageNarrative.BuildUnagedSpouseNames(pawn);
+                if (cachedSelfDescription == null)
+                {
+                    cachedUnagedNames ??= LTMarriageNarrative.BuildUnagedSpouseNames(pawn);
+                    cachedSelfDescription = BuildSelfDescription();
+                }
 
-                return string.IsNullOrEmpty(cachedUnagedNames)
-                    ? base.Description
-                    : "LT.Aging.Self.Description".Translate(cachedUnagedNames).Resolve();
+                return cachedSelfDescription ?? base.Description;
             }
+        }
+
+        /// <summary>按当前未老配偶名单构建 Self 描述；名单为空时返回 null，由调用方回落到原版描述。</summary>
+        private string? BuildSelfDescription()
+        {
+            return string.IsNullOrEmpty(cachedUnagedNames)
+                ? null
+                : "LT.Aging.Self.Description".Translate(cachedUnagedNames).Resolve();
         }
 
         /// <summary>

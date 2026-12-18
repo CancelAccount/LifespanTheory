@@ -16,7 +16,7 @@ namespace LifespanTheory
         /// <summary>追加「两人等效年龄 + 差距」一行；仅在本 mod 生效且双方均受支持时显示。</summary>
         public static void Postfix(Pawn romancer, Pawn romanceTarget, ref string __result)
         {
-            if (!LTMod.Settings.enabled || __result == null)
+            if (!LTMod.ScaleEnabled || __result == null)
                 return;
 
             if (romancer == null || romanceTarget == null)

@@ -22,7 +22,7 @@ namespace LifespanTheory
                 return;
             if (Current.ProgramState != ProgramState.Playing)
                 return;
-            if (PawnGenerator.IsBeingGenerated(victim))
+            if (PawnGenerator.IsBeingGenerated(victim) || victim.wasLeftBehindStartingPawn)
                 return;
 
             List<Pawn> spouses = LTMarriageNarrative.GetSpouses(victim);

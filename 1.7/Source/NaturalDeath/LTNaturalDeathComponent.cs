@@ -78,10 +78,17 @@ namespace LifespanTheory
                 if (pawn == null || pawn.Dead || pawn.Destroyed)
                     continue;
 
+                // 预处理：候选只能是类人（殖民者 / 囚犯 / 奴隶 / 任务客人）；动物、机械、野敌等
+                // 先做廉价跳过，避免进入 IsEligible 的任务 / 种族查询。带 guest 跟踪器的非类人仍交给 IsEligible 判定。
+                if (!pawn.RaceProps.Humanlike && pawn.guest == null)
+                {
+                    ClearTrackedState(pawn);
+                    continue;
+                }
+
                 if (!LTNaturalDeath.IsEligible(pawn))
                 {
-                    ForgetSleepState(pawn);
-                    nextRollTick.Remove(pawn);
+                    ClearTrackedState(pawn);
                     continue;
                 }
 
@@ -159,6 +166,14 @@ namespace LifespanTheory
                 sleepRollAt.Remove(pawn);
             if (rolledThisSleep.Count > 0)
                 rolledThisSleep.Remove(pawn);
+        }
+
+        /// <summary>清理该 pawn 的睡眠计时与无睡眠冷却；字典为空时不做无谓查找。</summary>
+        private void ClearTrackedState(Pawn pawn)
+        {
+            ForgetSleepState(pawn);
+            if (nextRollTick.Count > 0)
+                nextRollTick.Remove(pawn);
         }
 
         private static int DelayTicks() =>

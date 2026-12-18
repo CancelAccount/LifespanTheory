@@ -170,6 +170,14 @@ namespace LifespanTheory
         /// </summary>
         public static bool IsAging(Pawn pawn)
         {
+            return IsAging(pawn, EffectiveLifespan(pawn));
+        }
+
+        /// <summary>
+        /// 使用已算好的有效寿命判定衰老状态；供一次对账中复用同一结果、避免重复 GetStatValue。
+        /// </summary>
+        public static bool IsAging(Pawn pawn, float lifespan)
+        {
             if (pawn?.ageTracker == null)
                 return false;
 
@@ -177,7 +185,6 @@ namespace LifespanTheory
             if (pawn.ageTracker.BiologicalTicksPerTick <= 0f)
                 return false;
 
-            float lifespan = EffectiveLifespan(pawn);
             if (lifespan <= 0f)
                 return false;
 
