@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 入口规则仅转引随机池；词池正文见 DefInjected/RulePackDef/Rules_Retirement.xml。 -->
+  <LT_Retirement.questNameRules.rulesStrings>
+    <li>questName->[ltret_name_title]</li>
+  </LT_Retirement.questNameRules.rulesStrings>
+  <LT_Retirement.questDescriptionRules.rulesStrings>
+    <li>questDescription->[ltret_scene]</li>
+  </LT_Retirement.questDescriptionRules.rulesStrings>
+</LanguageData>

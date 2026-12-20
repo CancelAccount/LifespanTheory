@@ -35,4 +35,25 @@
   <LT.Debug.NaturalDeath.NotEligible>This pawn is not eligible for natural death.</LT.Debug.NaturalDeath.NotEligible>
   <LT.Debug.NaturalDeath.Chance>Show natural death chance</LT.Debug.NaturalDeath.Chance>
   <LT.Debug.NaturalDeath.ChanceResult>Natural death chance: {0}</LT.Debug.NaturalDeath.ChanceResult>
+  <LT.Retirement.Letter.Arrived.Label>Elderly guest: {0}</LT.Retirement.Letter.Arrived.Label>
+  <LT.Retirement.Letter.Arrived.Text>{0} ({1}) asks to stay with the colony for a while. Please provide a bed, food, suitable warmth and some company for their final days.</LT.Retirement.Letter.Arrived.Text>
+  <LT.Retirement.Letter.Completed.Label>Retirement quest completed</LT.Retirement.Letter.Completed.Label>
+  <LT.Retirement.Letter.Completed.Text>{0} spent their final days in the colony. The kindness shown by you was returned with gratitude from {1}.</LT.Retirement.Letter.Completed.Text>
+  <LT.Retirement.Letter.Failed.Label>Retirement quest failed</LT.Retirement.Letter.Failed.Label>
+  <LT.Retirement.Letter.Failed.Text>The retirement quest could not be completed: {0}. The guests from {1} will leave on their own.</LT.Retirement.Letter.Failed.Text>
+  <LT.Retirement.Letter.Neutral.Label>Retirement quest ended</LT.Retirement.Letter.Neutral.Label>
+  <LT.Retirement.Letter.Neutral.Text>{0} was recruited. The retirement quest ended neutrally and no goodwill is settled.</LT.Retirement.Letter.Neutral.Text>
+  <LT.Retirement.Message.CannotRecruit>{0} is a guest of the retirement quest and cannot be recruited.</LT.Retirement.Message.CannotRecruit>
+  <LT.Retirement.Message.GateBlocked>Hostile non-dormant enemies remain on the map; {0} is waiting to leave safely.</LT.Retirement.Message.GateBlocked>
+  <LT.Retirement.Message.Trapped>The guests are trapped and will try to dig their way out.</LT.Retirement.Message.Trapped>
+  <LT.Retirement.Marker.Inspect>Retirement guest: leaving in {0}</LT.Retirement.Marker.Inspect>
+  <LT.Retirement.Marker.Leaving>Leaving soon</LT.Retirement.Marker.Leaving>
+  <LT.Retirement.Pronoun.Neutral>they</LT.Retirement.Pronoun.Neutral>
+  <LT.Retirement.Possessive.Neutral>their</LT.Retirement.Possessive.Neutral>
+  <LT.Debug.Retirement.ForceStart>Force start retirement quest</LT.Debug.Retirement.ForceStart>
+  <LT.Debug.Retirement.ForceStay>Force stay completion</LT.Debug.Retirement.ForceStay>
+  <LT.Debug.Retirement.ShowStatus>Show retirement quest status</LT.Debug.Retirement.ShowStatus>
+  <LT.Debug.Retirement.ShowGate>Show safety gate status</LT.Debug.Retirement.ShowGate>
+  <LT.Debug.Retirement.NoTask>There is no active retirement quest.</LT.Debug.Retirement.NoTask>
+  <LT.Debug.Retirement.CannotForce>Cannot force start now: {0}</LT.Debug.Retirement.CannotForce>
 </LanguageData>

@@ -35,4 +35,25 @@
   <LT.Debug.NaturalDeath.NotEligible>该 pawn 不在善终判定范围内</LT.Debug.NaturalDeath.NotEligible>
   <LT.Debug.NaturalDeath.Chance>善终概率（显示）</LT.Debug.NaturalDeath.Chance>
   <LT.Debug.NaturalDeath.ChanceResult>善终概率 {0}</LT.Debug.NaturalDeath.ChanceResult>
+  <LT.Retirement.Letter.Arrived.Label>养老客人来访：{0}</LT.Retirement.Letter.Arrived.Label>
+  <LT.Retirement.Letter.Arrived.Text>{0}（{1}）愿意在殖民地暂住一段时间。请提供床、食物、适宜的温度与一些娱乐，让老人安度晚年。</LT.Retirement.Letter.Arrived.Text>
+  <LT.Retirement.Letter.Completed.Label>养老任务完成</LT.Retirement.Letter.Completed.Label>
+  <LT.Retirement.Letter.Completed.Text>{0}在殖民地走完了最后的日子，来自{1}的善意得到了回应。</LT.Retirement.Letter.Completed.Text>
+  <LT.Retirement.Letter.Failed.Label>养老任务失败</LT.Retirement.Letter.Failed.Label>
+  <LT.Retirement.Letter.Failed.Text>养老任务未能完成：{0}。来自{1}的客人将自行离开。</LT.Retirement.Letter.Failed.Text>
+  <LT.Retirement.Letter.Neutral.Label>养老任务结束</LT.Retirement.Letter.Neutral.Label>
+  <LT.Retirement.Letter.Neutral.Text>老人{0}被招募，养老任务以中性方式结束，不再结算好感。</LT.Retirement.Letter.Neutral.Text>
+  <LT.Retirement.Message.CannotRecruit>{0}是养老任务的客人，不能被招募。</LT.Retirement.Message.CannotRecruit>
+  <LT.Retirement.Message.GateBlocked>地图上仍有非休眠敌人，{0}正在等待安全离开。</LT.Retirement.Message.GateBlocked>
+  <LT.Retirement.Message.Trapped>客人被围困，正在尝试拆墙离开。</LT.Retirement.Message.Trapped>
+  <LT.Retirement.Marker.Inspect>养老任务：{0}后离开</LT.Retirement.Marker.Inspect>
+  <LT.Retirement.Marker.Leaving>即将离开</LT.Retirement.Marker.Leaving>
+  <LT.Retirement.Pronoun.Neutral>其</LT.Retirement.Pronoun.Neutral>
+  <LT.Retirement.Possessive.Neutral>其</LT.Retirement.Possessive.Neutral>
+  <LT.Debug.Retirement.ForceStart>强制发放养老任务</LT.Debug.Retirement.ForceStart>
+  <LT.Debug.Retirement.ForceStay>强制住满</LT.Debug.Retirement.ForceStay>
+  <LT.Debug.Retirement.ShowStatus>显示养老任务状态</LT.Debug.Retirement.ShowStatus>
+  <LT.Debug.Retirement.ShowGate>显示安全门控状态</LT.Debug.Retirement.ShowGate>
+  <LT.Debug.Retirement.NoTask>当前没有进行中的养老任务</LT.Debug.Retirement.NoTask>
+  <LT.Debug.Retirement.CannotForce>当前无法强制发放：{0}</LT.Debug.Retirement.CannotForce>
 </LanguageData>

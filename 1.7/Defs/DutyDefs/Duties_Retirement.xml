@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 养老任务离图 duty：使用安全出口筛选 JobGiver（避开休眠敌人 R 格与房间触发器）。 -->
+  <DutyDef>
+    <defName>LT_RetirementExit</defName>
+    <thinkNode Class="LifespanTheory.JobGiver_LTRetirementExitBest">
+      <defaultLocomotion>Walk</defaultLocomotion>
+      <canFlyOutOfMap>false</canFlyOutOfMap>
+      <canBash>true</canBash>
+    </thinkNode>
+  </DutyDef>
+
+  <!-- 养老任务送葬 duty：满足基本需求，优先执行送葬 Job，其余时间在墓地附近闲逛。 -->
+  <DutyDef>
+    <defName>LT_RetirementBurial</defName>
+    <thinkNode Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="JobGiver_GetFood">
+          <minCategory>UrgentlyHungry</minCategory>
+        </li>
+        <li Class="JobGiver_GetRest">
+          <minCategory>VeryTired</minCategory>
+        </li>
+        <li Class="LifespanTheory.JobGiver_LTRetirementBurial" />
+        <li Class="JobGiver_WanderNearDutyLocation">
+          <wanderRadius>4</wanderRadius>
+        </li>
+      </subNodes>
+    </thinkNode>
+  </DutyDef>
+</Defs>

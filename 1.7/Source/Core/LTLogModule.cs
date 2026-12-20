@@ -17,5 +17,8 @@ namespace LifespanTheory
 
         /// <summary>善终机制（判定、挂起、触发、心情替换）。</summary>
         public const string NaturalDeath = "NaturalDeath";
+
+        /// <summary>养老任务（发放、客人生成、门控、送葬、奖励）。</summary>
+        public const string Retirement = "Retirement";
     }
 }

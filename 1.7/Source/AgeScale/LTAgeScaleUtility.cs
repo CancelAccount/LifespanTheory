@@ -30,14 +30,32 @@ namespace LifespanTheory
         /// </summary>
         public static bool IsSupported(Pawn pawn)
         {
-            if (pawn == null)
+            return pawn != null && IsSupportedRace(pawn.def);
+        }
+
+        /// <summary>按种族 def 判断是否受支持；供任务种族池过滤复用，避免先造 pawn 再校验。</summary>
+        public static bool IsSupportedRace(ThingDef def)
+        {
+            if (def?.race == null)
                 return false;
 
-            RaceProperties race = pawn.RaceProps;
+            RaceProperties race = def.race;
             if (race.IsMechanoid || !race.IsFlesh)
                 return false;
 
-            return !pawn.def.defName.StartsWith(LTConstants.MilianDefPrefix, StringComparison.Ordinal);
+            return !def.defName.StartsWith(LTConstants.MilianDefPrefix, StringComparison.Ordinal);
+        }
+
+        /// <summary>反射读取 HAR 的布尔开关；用于 D95 保留 immuneToAge 等原版/HAR 行为。</summary>
+        public static bool HasAlienRaceFlag(ThingDef def, string memberName)
+        {
+            object? alienRace = ReadMember(def, "alienRace");
+            if (alienRace == null)
+                return false;
+
+            object? generalSettings = ReadMember(alienRace, "generalSettings");
+            object? value = ReadMember(generalSettings, memberName) ?? ReadMember(alienRace, memberName);
+            return value is bool flag && flag;
         }
 
         /// <summary>

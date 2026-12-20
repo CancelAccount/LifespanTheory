@@ -132,6 +132,67 @@ namespace LifespanTheory
         public const string NaturalDeathThoughtFriendDefName = "LT_NaturalDeath_Friend";
         public const string NaturalDeathThoughtKinDefName = "LT_NaturalDeath_Kin";
 
+        // ==== 05 养老任务（M16） ====
+
+        /// <summary>养老任务 QuestScriptDef / QuestNode 根节点类型与相关 defName。</summary>
+        public const string RetirementQuestScriptDefName = "LT_Retirement";
+        public const string RetirementExitDutyDefName = "LT_RetirementExit";
+        public const string RetirementBurialDutyDefName = "LT_RetirementBurial";
+        public const string RetirementMemberQuestTag = "LT_RetirementMember";
+
+        /// <summary>养老期持续天数（含两端随机）与基础冷却天数。</summary>
+        public const int RetirementMinStayDays = 10;
+        public const int RetirementMaxStayDays = 25;
+        public const int RetirementCooldownBaseDays = 5;
+
+        /// <summary>离开门控超时（D76）、安葬放弃时限（审查默认值）。</summary>
+        public const int RetirementGateTimeoutDays = 3;
+        public const int RetirementBurialTimeoutTicks = 60000;
+
+        /// <summary>老人 / 子女相对年龄区间（D91）。</summary>
+        public const float RetirementElderMinRelativeAge = 0.8f;
+        public const float RetirementElderMaxRelativeAge = 1.1f;
+        public const float RetirementChildMinRelativeAge = 0.3f;
+        public const float RetirementChildMaxRelativeAge = 0.5f;
+
+        /// <summary>子女数量上限（D27）与生成重试上限。</summary>
+        public const int RetirementMaxChildren = 2;
+        public const int RetirementMaxGenerationAttempts = 20;
+
+        /// <summary>门控半径下限（D75）。</summary>
+        public const float RetirementMinGateRadius = 6f;
+
+        /// <summary>心情采样 / 奖励换算常量（D73）：delta = Round((-5 + 20 * avg))。</summary>
+        public const float RetirementRewardBase = -5f;
+        public const float RetirementRewardScale = 20f;
+        public const float RetirementRewardDefaultAverage = 0.5f;
+
+        /// <summary>相对年龄老年伤生成的等效人类基准（D95）。</summary>
+        public const float RetirementEquivalentHumanLifeExpectancy = HumanLifeExpectancy;
+        public const float RetirementOldAgeInjuryChance = 0.15f;
+        public const float RetirementAmputationChance = 0.3f;
+        public const float RetirementPermanentInjuryCurveStartAge = 13f;
+        public const float RetirementPermanentInjuryCurveEndAge = 25f;
+        public const int RetirementPermanentInjuryMinSeverity = 2;
+        public const int RetirementPermanentInjuryMaxSeverity = 6;
+
+        /// <summary>调试 / 提示文案 Keyed。</summary>
+        public const string RetirementLetterArrivedLabelKey = "LT.Retirement.Letter.Arrived.Label";
+        public const string RetirementLetterArrivedTextKey = "LT.Retirement.Letter.Arrived.Text";
+        public const string RetirementLetterCompletedLabelKey = "LT.Retirement.Letter.Completed.Label";
+        public const string RetirementLetterCompletedTextKey = "LT.Retirement.Letter.Completed.Text";
+        public const string RetirementLetterFailedLabelKey = "LT.Retirement.Letter.Failed.Label";
+        public const string RetirementLetterFailedTextKey = "LT.Retirement.Letter.Failed.Text";
+        public const string RetirementLetterNeutralLabelKey = "LT.Retirement.Letter.Neutral.Label";
+        public const string RetirementLetterNeutralTextKey = "LT.Retirement.Letter.Neutral.Text";
+        public const string RetirementCannotRecruitMessageKey = "LT.Retirement.Message.CannotRecruit";
+        public const string RetirementGateBlockedMessageKey = "LT.Retirement.Message.GateBlocked";
+        public const string RetirementTrappedMessageKey = "LT.Retirement.Message.Trapped";
+        /// <summary>选中养老任务成员时的离开倒计时标记（{0}=剩余时间，D107）。</summary>
+        public const string RetirementMarkerInspectKey = "LT.Retirement.Marker.Inspect";
+        /// <summary>已住满 / 获准离开后的“即将离开”标记（D107）。</summary>
+        public const string RetirementMarkerLeavingKey = "LT.Retirement.Marker.Leaving";
+
         /// <summary>
         /// Humans Alien Races 的程序集名前缀（AlienRace.dll）。
         /// 它同样改写 LovinAgeFactor / SecondaryLovinChanceFactor，属预期同点 patch，兼容检查不告警。

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    05 养老任务（M16）：根节点由 C# QuestNode_Root_LTRetirement 负责生成待接收报价、冷却与派系/种族池过滤。
+    任务名与介绍走随机池：入口规则从 LifespanTheory_RetirementShared 抽取模板与子词池，中文见
+    Languages/ChineseSimplified/DefInjected/QuestScriptDef 与 DefInjected/RulePackDef。
+  -->
+  <QuestScriptDef>
+    <defName>LT_Retirement</defName>
+    <rootSelectionWeight>0.5</rootSelectionWeight>
+    <rootMinPoints>0</rootMinPoints>
+    <!-- 待接收报价的有效期（天）：与皇权招待任务一致，超过期限未接受则报价过期，不生成 pawn、不计冷却。 -->
+    <expireDaysRange>4~8</expireDaysRange>
+    <autoAccept>false</autoAccept>
+    <hideInvolvedFactionsInfo>false</hideInvolvedFactionsInfo>
+    <affectedByPoints>false</affectedByPoints>
+    <questNameRules>
+      <include>
+        <li>LifespanTheory_RetirementShared</li>
+      </include>
+      <rulesStrings>
+        <li>questName->[ltret_name_title]</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <include>
+        <li>LifespanTheory_RetirementShared</li>
+      </include>
+      <rulesStrings>
+        <li>questDescription->[ltret_scene]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="LifespanTheory.QuestNode_Root_LTRetirement" />
+  </QuestScriptDef>
+</Defs>

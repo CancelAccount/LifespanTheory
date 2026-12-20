@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    养老任务随机文案池（参考 NewThreeKingdomsArt 的 RulePack + 子词池范式，仿照皇权 DLC 任务在名称与介绍中引用老人名）：
+    [elderName] 为报价阶段预摇的老人短名，[elderPronoun] / [elderPossessive] 为按预摇性别生成的人称代词 / 物主代词
+    （均为 slate 字符串变量）；入口规则随机抽模板，模板再抽子池。
+    中文见 Languages/ChineseSimplified/DefInjected/RulePackDef/Rules_Retirement.xml。
+  -->
+  <RulePackDef>
+    <defName>LifespanTheory_RetirementShared</defName>
+    <rulePack>
+      <rulesStrings>
+        <!-- ===== 任务名称池（均引用老人名） ===== -->
+        <li>ltret_name_title->Sheltering [elderName]</li>
+        <li>ltret_name_title->[elderName]'s Last Years</li>
+        <li>ltret_name_title->A Place for [elderName]</li>
+        <li>ltret_name_title->[elderName]'s Quiet Evening</li>
+        <li>ltret_name_title->An Evening Request from [elderName]</li>
+        <li>ltret_name_title->[elderName]'s Peaceful Stay</li>
+        <li>ltret_name_title->[elderName] of [faction_name]</li>
+        <li>ltret_name_title->A Haven for [elderName]</li>
+
+        <!-- ===== 共享子词池 ===== -->
+        <li>ltret_elder_epithet->weathered</li>
+        <li>ltret_elder_epithet->white-haired</li>
+        <li>ltret_elder_epithet->slow-stepping</li>
+        <li>ltret_elder_epithet->soft-spoken</li>
+        <li>ltret_elder_epithet->kindly</li>
+        <li>ltret_elder_epithet->stubborn but gentle</li>
+        <li>ltret_elder_epithet->tired</li>
+        <li>ltret_elder_epithet->battle-worn</li>
+
+        <li>ltret_origin->hailing from [faction_name]</li>
+        <li>ltret_origin->who traveled a long way from [faction_name]</li>
+        <li>ltret_origin->who left [faction_name] and asked along the road until reaching you</li>
+        <li>ltret_origin->who came all the way from a settlement of [faction_name]</li>
+
+        <li>ltret_reason->wants to spend their remaining years somewhere quiet</li>
+        <li>ltret_reason->does not wish to grow old alone in their homeland</li>
+        <li>ltret_reason->hopes someone will stay by their side for the last stretch of the road</li>
+        <li>ltret_reason->wants to watch the sunset somewhere new</li>
+        <li>ltret_reason->believes the people here will treat an old soul kindly</li>
+        <li>ltret_reason->only seeks a quiet corner to sit in the sun</li>
+
+        <li>ltret_request->asks to stay at [map_definite] for [questDurationTicks_duration]</li>
+        <li>ltret_request->requests shelter at [map_definite] for [questDurationTicks_duration]</li>
+        <li>ltret_request->would like to trouble [map_definite] for [questDurationTicks_duration]</li>
+        <li>ltret_request->plans to rest at [map_definite] for [questDurationTicks_duration]</li>
+
+        <li>ltret_tone->The messenger says the elder spoke earnestly</li>
+        <li>ltret_tone->The elder speaks slowly, but every word is sincere</li>
+        <li>ltret_tone->The request sent along is written in a calm hand</li>
+        <li>ltret_tone->The elder only smiles and says they will not be much trouble</li>
+
+        <li>ltret_promise->All they ask for is a bed, three meals and a little company</li>
+        <li>ltret_promise->They promise to stay out of the colony's daily routine as much as they can</li>
+        <li>ltret_promise->They are willing to help with small chores within their strength</li>
+        <li>ltret_promise->They assure you they will not bring much trouble</li>
+
+        <li>ltret_ending(childrenCount==0)->[elderName] knows their time is short. If they one day fall asleep and never wake, [elderPossessive] will leaves part of the estate to [map_definite] for burial.</li>
+        <li>ltret_ending(childrenCount>=1)->If the elder passes peacefully in [map_definite], their children will handle the funeral arrangements and pay a reward after returning to [faction_name].</li>
+
+        <!-- ===== 子女说明（按计划子女数） ===== -->
+        <li>ltret_childrenText(childrenCount==1)->They will be accompanied by one adult child.</li>
+        <li>ltret_childrenText(childrenCount>=2)->They will be accompanied by [childrenCount] adult children.</li>
+        <li>ltret_childrenText(childrenCount==0)->They will travel alone.</li>
+
+        <!-- ===== 介绍引子与模板（均引用老人名） ===== -->
+        <li>ltret_intro->[elderName], an elderly [faction_pawnSingular] [ltret_origin]</li>
+        <li>ltret_intro->[elderName], a [ltret_elder_epithet] elder [ltret_origin]</li>
+        <li>ltret_intro->[elderName] of [faction_name], a [ltret_elder_epithet] elder</li>
+
+        <li>ltret_scene->[ltret_intro]. They [ltret_reason], and [ltret_request]. [ltret_childrenText]\n\n[ltret_promise]. [ltret_ending]</li>
+        <li>ltret_scene->[ltret_tone]. [ltret_intro]. They [ltret_reason], and [ltret_request]. [ltret_childrenText]\n\n[ltret_promise]. [ltret_ending]</li>
+        <li>ltret_scene->[ltret_request] — such is the request brought by [elderName]. [ltret_childrenText]\n\n[ltret_tone], and [ltret_promise]. [ltret_ending]</li>
+        <li>ltret_scene->Word has come from [elderName] of [faction_name]: they [ltret_reason], and [ltret_request]. [ltret_childrenText]\n\n[ltret_promise]. [ltret_ending]</li>
+        <li>ltret_scene->[elderName] has asked to stay. They [ltret_reason], and [ltret_request]. [ltret_childrenText]\n\n[ltret_tone]. [ltret_promise]. [ltret_ending]</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+</Defs>
