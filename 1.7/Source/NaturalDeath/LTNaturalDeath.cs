@@ -14,12 +14,16 @@ namespace LifespanTheory
         public static bool Enabled => LTMod.Settings != null && LTMod.Settings.naturalDeathEnabled;
 
         /// <summary>
-        /// 判定对象（D26）：殖民者 / 囚犯 / 奴隶且非 Quest Lodger；养老客人由任务侧标记放行（D49）。
+        /// 判定对象（D26）：Humanlike 的殖民者 / 囚犯 / 奴隶且非 Quest Lodger；养老客人由任务侧标记放行（D49）。
         /// 同时要求受支持、已达成年锚、生物年龄仍在增长（不老豁免）。
         /// </summary>
         public static bool IsEligible(Pawn? pawn)
         {
             if (pawn == null || pawn.Dead || pawn.Destroyed || pawn.ageTracker == null)
+                return false;
+
+            // 2026-12-20 拍板：善终只处理人形（与 05 养老任务口径统一）。
+            if (!pawn.RaceProps.Humanlike)
                 return false;
 
             bool allowed = pawn.IsQuestLodger()
@@ -55,7 +59,14 @@ namespace LifespanTheory
                 List<QuestPart> parts = quest.PartsListForReading;
                 for (int j = 0; j < parts.Count; j++)
                 {
-                    if (parts[j] is ILTNaturalDeathAllowed marker && marker.AllowsNaturalDeath(pawn))
+                    QuestPart part = parts[j];
+
+                    // 可激活的 part 必须处于启用状态；其余契约（只放行老人、首次死亡后失效等）
+                    // 由 ILTNaturalDeathAllowed 的实现方自行保证。
+                    if (part is QuestPartActivable activable && activable.State != QuestPartState.Enabled)
+                        continue;
+
+                    if (part is ILTNaturalDeathAllowed marker && marker.AllowsNaturalDeath(pawn))
                         return true;
                 }
             }

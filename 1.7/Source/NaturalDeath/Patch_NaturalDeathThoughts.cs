@@ -20,16 +20,23 @@ namespace LifespanTheory
             "Parent", "Child", "Sibling", "HalfSibling", "Grandparent", "Grandchild"
         };
 
-        /// <summary>善终时要清掉的原版死亡心情 defName（个体通道之外，个别 mod 可能走全体通道）。</summary>
+        /// <summary>
+        /// 善终时要过滤掉的原版死亡心情 defName（个体通道与全体通道共用）。
+        /// GetThoughts 的个体通道除目击 / 亲属条目外，还会产出血亲仇杀 / 击杀儿童 / 击败敌方领袖 /
+        /// 朋友与仇人去世等原版死亡记忆，需一并列出（D63：不发放任何原版死亡心情）。
+        /// </summary>
         private static readonly string[] VanillaDeathThoughtDefNames =
         {
             "KnowColonistDied", "KnowPrisonerDiedInnocent",
             "WitnessedDeathAlly", "WitnessedDeathNonAlly", "WitnessedDeathFamily", "WitnessedDeathBloodlust",
+            "PawnWithGoodOpinionDied", "PawnWithBadOpinionDied",
+            "KilledHumanlikeBloodlust", "DefeatedHostileFactionLeader", "KilledChild",
+            "BondedAnimalDied",
             "MySonDied", "MyDaughterDied", "MyHusbandDied", "MyWifeDied",
             "MyFianceDied", "MyFianceeDied", "MyLoverDied", "MyBrotherDied", "MySisterDied",
             "MyGrandchildDied", "MyFatherDied", "MyMotherDied", "MyNieceDied", "MyNephewDied",
             "MyHalfSiblingDied", "MyAuntDied", "MyUncleDied", "MyGrandparentDied",
-            "MyCousinDied", "MyKinDied"
+            "MyCousinDied", "MyKinDied", "MyBirthMotherDied"
         };
 
         /// <summary>朋友档的好感阈值，沿用原版 KilledMyFriend 的口径。</summary>
@@ -52,8 +59,9 @@ namespace LifespanTheory
 
             EnsureDefs();
 
-            // 善终无凶手，原版个体列表里只有死亡相关条目：整体清空，不再区分目击 / 未目击。
-            outIndividualThoughts.Clear();
+            // 不再整体清空个体列表（避免误删其他 mod 追加的非死亡条目），
+            // 只按原版死亡条目过滤；随后按社交关系主动发放本 mod 的心情。
+            RemoveVanillaDeathThoughts(outIndividualThoughts);
             RemoveVanillaDeathThoughts(outAllColonistsThoughts);
 
             // 按社交关系主动发放：血亲 > 远亲 / 朋友 > 其余不发。
@@ -99,6 +107,20 @@ namespace LifespanTheory
             return recipient.relations.OpinionOf(victim) >= FriendOpinionThreshold ? friendDef : null;
         }
 
+        /// <summary>个体通道：按 def 过滤原版死亡心情，保留其他来源追加的非死亡条目。</summary>
+        private static void RemoveVanillaDeathThoughts(List<IndividualThoughtToAdd> list)
+        {
+            if (list == null || list.Count == 0 || vanillaDeathThoughts == null)
+                return;
+
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                if (list[i].thought != null && vanillaDeathThoughts.Contains(list[i].thought.def))
+                    list.RemoveAt(i);
+            }
+        }
+
+        /// <summary>全体殖民者通道：按 def 过滤原版死亡心情。</summary>
         private static void RemoveVanillaDeathThoughts(List<ThoughtToAddToAll> list)
         {
             if (list == null || list.Count == 0 || vanillaDeathThoughts == null)
