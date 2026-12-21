@@ -2,8 +2,8 @@
 <LanguageData>
   <LifespanTheory_RetirementShared.rulePack.rulesStrings>
     <!-- ===== 任务名称池 ===== -->
-    <li>ltret_name_title->收留[elderName]</li>
-    <li>ltret_name_title->[elderName]的晚年</li>
+    <li>ltret_name_title->[elderName]的暮年旅行</li>
+    <li>ltret_name_title->照料长者[elderName]</li>
     <li>ltret_name_title->给[elderName]的一席之地</li>
     <li>ltret_name_title->[elderName]的安歇之所</li>
     <li>ltret_name_title->一份关于[elderName]的托付</li>
@@ -16,33 +16,27 @@
     <li>ltret_elder_epithet->步履蹒跚的</li>
     <li>ltret_elder_epithet->久经风霜的</li>
     <li>ltret_elder_epithet->沉默寡言的</li>
-    <li>ltret_elder_epithet->温和慈祥的</li>
     <li>ltret_elder_epithet->饱经沧桑的</li>
 
     <li>ltret_origin->来自[faction_name]</li>
     <li>ltret_origin->自[faction_name]远道而来</li>
     <li>ltret_origin->从[faction_name]的定居点辗转至此</li>
-    <li>ltret_origin->离开[faction_name]后一路打听而来</li>
+    <li>ltret_origin->离开[faction_name]后一路漂泊</li>
 
     <li>ltret_reason->[elderPronoun]想离开故居的喧嚣，寻觅一个平静的地方</li>
     <li>ltret_reason->[elderPronoun]不愿直到垂暮也未曾离开家乡</li>
-    <li>ltret_reason->[elderPronoun]想在新的地方看看日落</li>
+    <li>ltret_reason->[elderPronoun]希望在新的地方看看日落</li>
     <li>ltret_reason->[elderPronoun]在晚年旅行中寻求一个歇脚处</li>
     <li>ltret_reason->[elderPronoun]只想找一个能安静晒太阳的角落</li>
 
-    <li>ltret_request->希望在[map_definite]暂住[questDurationTicks_duration]</li>
+    <li>ltret_request->希望在[map_definite]暂居[questDurationTicks_duration]</li>
     <li>ltret_request->请求在[map_definite]借住[questDurationTicks_duration]</li>
-    <li>ltret_request->愿在[map_definite]叨扰[questDurationTicks_duration]</li>
+    <li>ltret_request->想在[map_definite]休息[questDurationTicks_duration]</li>
     <li>ltret_request->打算在[map_definite]歇脚[questDurationTicks_duration]</li>
 
-    <li>ltret_tone->信使说，老人言辞恳切</li>
-    <li>ltret_tone->老人说话很慢，却句句诚恳</li>
-    <li>ltret_tone->随信送来的请求写得很平静</li>
-    <li>ltret_tone->老人表明自己不会添太多麻烦</li>
-
-    <li>ltret_promise->老人只求一张床、一日三餐和些许陪伴</li>
+    <li>ltret_promise->老人只求一张舒适的床、一日三餐和些许陪伴</li>
     <li>ltret_promise->老人说会尽量不打扰殖民地的日常</li>
-    <li>ltret_promise->老人保证不会给殖民地添太多麻烦</li>
+    <li>ltret_promise->[elderName]表明自己无法胜任什么工作了，但不会添什么麻烦</li>
 
     <li>ltret_ending(childrenCount==0)->[elderName]知道自己时日无多，若哪一天睡着后再没有醒来，[elderPossessive]遗嘱会留一部分财产给[map_definite]用于安葬。</li>
     <li>ltret_ending(childrenCount>=1)->若老人在[map_definite]善终，子女会帮忙处理后事并在回到[faction_name]后支付报酬。</li>
@@ -54,14 +48,14 @@
 
     <!-- ===== 介绍引子与模板（均引用老人名） ===== -->
     <li>ltret_intro->[elderName]，一位[ltret_elder_epithet][faction_pawnSingular]，[ltret_origin]</li>
-    <li>ltret_intro->[elderName]，一位[ltret_elder_epithet]老人，[ltret_origin]</li>
+    <li>ltret_intro->[elderName]，一位[ltret_elder_epithet]长者，[ltret_origin]</li>
     <li>ltret_intro->[faction_name]的[elderName]是一位[ltret_elder_epithet]老人</li>
     <li>ltret_intro->[faction_name]的[elderName]是一位[ltret_elder_epithet][faction_pawnSingular]</li>
 
     <li>ltret_scene->[ltret_intro]。[ltret_reason]，[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
-    <li>ltret_scene->[ltret_tone]。[ltret_intro]，[ltret_reason]，[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
-    <li>ltret_scene->[ltret_request]——这是[elderName]托人带来的请求。[ltret_childrenText]\n\n[ltret_tone]，[ltret_promise]。[ltret_ending]</li>
-    <li>ltret_scene->[elderName]发来一封通讯：一位[ltret_elder_epithet]老人[ltret_origin]，其[ltret_reason]，[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
-    <li>ltret_scene->[elderName]捎来消息——这位[ltret_elder_epithet]老人[ltret_origin]。其[ltret_reason]，并[ltret_request]。[ltret_childrenText]\n\n[ltret_tone]。[ltret_promise]。[ltret_ending]</li>
+    <li>ltret_scene->[ltret_intro]，[ltret_reason]，[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
+    <li>ltret_scene->你收到来自[elderName]的消息。[ltret_request]，[ltret_reason]，[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
+    <li>ltret_scene->[elderName]发来一封通讯：一位[ltret_elder_epithet]老人[ltret_origin]，[ltret_reason]，[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
+    <li>ltret_scene->[elderName]寄来了一封信件——这位[ltret_elder_epithet]老人[ltret_origin]。[ltret_reason]，并[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
   </LifespanTheory_RetirementShared.rulePack.rulesStrings>
 </LanguageData>

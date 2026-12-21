@@ -14,6 +14,11 @@
     <autoAccept>false</autoAccept>
     <hideInvolvedFactionsInfo>false</hideInvolvedFactionsInfo>
     <affectedByPoints>false</affectedByPoints>
+    <!-- D111：文化 DLC 激活时视为慈善任务（对齐原版招待难民 Hospitality_Refugee）；
+         历史事件字段带 MayRequire，文化未激活时不解析；quest.charity 的 UI / 消息使用点均受 ModsConfig.IdeologyActive 门控。 -->
+    <defaultCharity>true</defaultCharity>
+    <successHistoryEvent MayRequire="Ludeon.RimWorld.Ideology">CharityFulfilled_HospitalityRefugees</successHistoryEvent>
+    <failedOrExpiredHistoryEvent MayRequire="Ludeon.RimWorld.Ideology">CharityRefused_HospitalityRefugees</failedOrExpiredHistoryEvent>
     <questNameRules>
       <include>
         <li>LifespanTheory_RetirementShared</li>

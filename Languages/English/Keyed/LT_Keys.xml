@@ -46,7 +46,7 @@
   <LT.Retirement.Message.CannotRecruit>{0} is a guest of the retirement quest and cannot be recruited.</LT.Retirement.Message.CannotRecruit>
   <LT.Retirement.Message.GateBlocked>Hostile non-dormant enemies remain on the map; {0} is waiting to leave safely.</LT.Retirement.Message.GateBlocked>
   <LT.Retirement.Message.Trapped>The guests are trapped and will try to dig their way out.</LT.Retirement.Message.Trapped>
-  <LT.Retirement.Marker.Inspect>Retirement guest: leaving in {0}</LT.Retirement.Marker.Inspect>
+  <LT.Retirement.Marker.Inspect>{0}: leaving in {1}</LT.Retirement.Marker.Inspect>
   <LT.Retirement.Marker.Leaving>Leaving soon</LT.Retirement.Marker.Leaving>
   <LT.Retirement.Pronoun.Neutral>they</LT.Retirement.Pronoun.Neutral>
   <LT.Retirement.Possessive.Neutral>their</LT.Retirement.Possessive.Neutral>

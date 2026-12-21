@@ -46,7 +46,7 @@
   <LT.Retirement.Message.CannotRecruit>{0}是养老任务的客人，不能被招募。</LT.Retirement.Message.CannotRecruit>
   <LT.Retirement.Message.GateBlocked>地图上仍有非休眠敌人，{0}正在等待安全离开。</LT.Retirement.Message.GateBlocked>
   <LT.Retirement.Message.Trapped>客人被围困，正在尝试拆墙离开。</LT.Retirement.Message.Trapped>
-  <LT.Retirement.Marker.Inspect>养老任务：{0}后离开</LT.Retirement.Marker.Inspect>
+  <LT.Retirement.Marker.Inspect>{0}：{1}后离开</LT.Retirement.Marker.Inspect>
   <LT.Retirement.Marker.Leaving>即将离开</LT.Retirement.Marker.Leaving>
   <LT.Retirement.Pronoun.Neutral>其</LT.Retirement.Pronoun.Neutral>
   <LT.Retirement.Possessive.Neutral>其</LT.Retirement.Possessive.Neutral>

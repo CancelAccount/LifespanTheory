@@ -5,7 +5,7 @@ namespace LifespanTheory
 {
     /// <summary>
     /// 养老任务标记 part（D107）：任务接受并到达后，在任务面板显示“宾客将于 X 后离开”，
-    /// 在选中老人 / 子女时显示“养老任务：X 后离开”；进入离开流程后切换为“即将离开”。
+    /// 在选中老人 / 子女时显示“{任务名}：X 后离开”；进入离开流程后切换为“即将离开”。
     /// 只读取核心 LTRetirementQuestPart 的计时与状态，不参与任务计时和结算。
     /// </summary>
     public class QuestPart_LTRetirementMarker : QuestPartActivable
@@ -85,7 +85,7 @@ namespace LifespanTheory
             }
         }
 
-        /// <summary>选中老人 / 子女时显示的“养老任务：X 后离开”标记。</summary>
+        /// <summary>选中老人 / 子女时显示的“{具体任务名}：X 后离开”标记。</summary>
         public override string ExtraInspectString(ISelectable target)
         {
             if (!(target is Pawn pawn))
@@ -103,7 +103,7 @@ namespace LifespanTheory
                     ? LTConstants.RetirementMarkerLeavingKey.Translate().Resolve()
                     : string.Empty;
             }
-            return LTConstants.RetirementMarkerInspectKey.Translate(timeText).Resolve();
+            return LTConstants.RetirementMarkerInspectKey.Translate(quest.name, timeText).Resolve();
         }
     }
 }
