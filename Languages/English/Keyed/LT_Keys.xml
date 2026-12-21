@@ -44,8 +44,6 @@
   <LT.Retirement.Letter.Neutral.Label>Retirement quest ended</LT.Retirement.Letter.Neutral.Label>
   <LT.Retirement.Letter.Neutral.Text>{0} was recruited. The retirement quest ended neutrally and no goodwill is settled.</LT.Retirement.Letter.Neutral.Text>
   <LT.Retirement.Message.CannotRecruit>{0} is a guest of the retirement quest and cannot be recruited.</LT.Retirement.Message.CannotRecruit>
-  <LT.Retirement.Message.GateBlocked>Hostile non-dormant enemies remain on the map; {0} is waiting to leave safely.</LT.Retirement.Message.GateBlocked>
-  <LT.Retirement.Message.Trapped>The guests are trapped and will try to dig their way out.</LT.Retirement.Message.Trapped>
   <LT.Retirement.Marker.Inspect>{0}: leaving in {1}</LT.Retirement.Marker.Inspect>
   <LT.Retirement.Marker.Leaving>Leaving soon</LT.Retirement.Marker.Leaving>
   <LT.Retirement.Pronoun.Neutral>they</LT.Retirement.Pronoun.Neutral>
@@ -53,7 +51,6 @@
   <LT.Debug.Retirement.ForceStart>Force start retirement quest</LT.Debug.Retirement.ForceStart>
   <LT.Debug.Retirement.ForceStay>Force stay completion</LT.Debug.Retirement.ForceStay>
   <LT.Debug.Retirement.ShowStatus>Show retirement quest status</LT.Debug.Retirement.ShowStatus>
-  <LT.Debug.Retirement.ShowGate>Show safety gate status</LT.Debug.Retirement.ShowGate>
   <LT.Debug.Retirement.NoTask>There is no active retirement quest.</LT.Debug.Retirement.NoTask>
   <LT.Debug.Retirement.CannotForce>Cannot force start now: {0}</LT.Debug.Retirement.CannotForce>
 </LanguageData>

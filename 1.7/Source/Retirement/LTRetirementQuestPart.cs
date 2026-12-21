@@ -11,9 +11,10 @@ using Verse.AI.Group;
 namespace LifespanTheory
 {
     /// <summary>
-    /// 养老任务核心 QuestPart：成员状态、住满计时、完成/失败、心情采样与好感结算、门控与送葬协调。
-    /// D107：老人与子女到达后是玩家派系的临时殖民者（Quest Lodger）；逗留期不归任务 Lord 控制，
-    /// 仅送葬 / 离图阶段创建任务 Lord。由 LTRetirementComponent 每 250 tick 调用 Poll；信号与死亡回调用于即时结算。
+    /// 养老任务核心 QuestPart：成员状态、住满计时、完成/失败、心情采样与好感结算、送葬协调。
+    /// D107 / D113：老人与子女到达后是玩家派系的临时殖民者（Quest Lodger）；逗留期不归任务 Lord 控制，
+    /// 仅送葬阶段创建任务 Lord；离图改用原版 LeaveQuestPartUtility（安全门控与离图已拆分至 SafeQuestExit）。
+    /// 由 LTRetirementComponent 每 250 tick 调用 Poll；信号与死亡回调用于即时结算。
     /// </summary>
     public class LTRetirementQuestPart : QuestPart, ILTNaturalDeathAllowed
     {
@@ -54,10 +55,8 @@ namespace LifespanTheory
 
         public HashSet<Pawn> leftSafely = new HashSet<Pawn>();
         public HashSet<Pawn> recruited = new HashSet<Pawn>();
+        public HashSet<Pawn> leaveDispatched = new HashSet<Pawn>();
 
-        public int gateBlockedSinceTick = -1;
-        public bool gateWaitNotified;
-        public bool digMessageSent;
         public bool cooldownRecorded;
         public bool rewardSettled;
 
@@ -67,8 +66,6 @@ namespace LifespanTheory
         // ===== 非持久化瞬态 =====
         private HediffDef? pendingDeathCulpritDef;
         private int pendingDeathCulpritTick = -1;
-        private int lastPollTick = -1;
-        private bool lastGateBlocked;
 
         public override IEnumerable<Faction> InvolvedFactions
         {
@@ -220,9 +217,7 @@ namespace LifespanTheory
             Scribe_References.Look(ref elderCorpse, "ltRetElderCorpse");
             Scribe_Collections.Look(ref leftSafely, "ltRetLeftSafely", LookMode.Reference);
             Scribe_Collections.Look(ref recruited, "ltRetRecruited", LookMode.Reference);
-            Scribe_Values.Look(ref gateBlockedSinceTick, "ltRetGateBlockedSinceTick", -1);
-            Scribe_Values.Look(ref gateWaitNotified, "ltRetGateWaitNotified", false);
-            Scribe_Values.Look(ref digMessageSent, "ltRetDigMessageSent", false);
+            Scribe_Collections.Look(ref leaveDispatched, "ltRetLeaveDispatched", LookMode.Reference);
             Scribe_Values.Look(ref cooldownRecorded, "ltRetCooldownRecorded", false);
             Scribe_Values.Look(ref rewardSettled, "ltRetRewardSettled", false);
             Scribe_Values.Look(ref moodSum, "ltRetMoodSum", 0f);
@@ -236,9 +231,12 @@ namespace LifespanTheory
                     leftSafely = new HashSet<Pawn>();
                 if (recruited == null)
                     recruited = new HashSet<Pawn>();
+                if (leaveDispatched == null)
+                    leaveDispatched = new HashSet<Pawn>();
                 children.RemoveAll(p => p == null);
                 leftSafely.RemoveWhere(p => p == null);
                 recruited.RemoveWhere(p => p == null);
+                leaveDispatched.RemoveWhere(p => p == null);
             }
         }
 
@@ -321,7 +319,6 @@ namespace LifespanTheory
             }
             if (!arrived)
                 return;
-            lastPollTick = now;
 
             if (faction == null || faction.defeated || faction.Hidden || faction.HostileTo(Faction.OfPlayer))
             {
@@ -357,97 +354,17 @@ namespace LifespanTheory
 
             UpdateBurialState(now, map);
 
-            bool needGate = leaveAuthorized || burialPending;
-            LTRetirementUtility.GateState gate = needGate
-                ? LTRetirementUtility.ScanGate(map)
-                : new LTRetirementUtility.GateState();
-            lastGateBlocked = gate.blocked;
-
-            if (needGate)
-            {
-                if (gate.blocked)
-                {
-                    if (gateBlockedSinceTick < 0)
-                        gateBlockedSinceTick = now;
-
-                    int timeoutTicks = LTConstants.RetirementGateTimeoutDays * GenDate.TicksPerDay;
-                    if (now - gateBlockedSinceTick >= timeoutTicks)
-                    {
-                        if (burialPending)
-                        {
-                            LTLogger.Msg(LTLogModule.Retirement, "离开门控超时，终止安葬流程。");
-                            AbortBurial("门控超时强制离开");
-                        }
-                        else if (!gateWaitNotified)
-                        {
-                            gateWaitNotified = true;
-                            SendGateBlockedMessage();
-                        }
-                    }
-                    else if (!gateWaitNotified)
-                    {
-                        gateWaitNotified = true;
-                        SendGateBlockedMessage();
-                    }
-                }
-                else
-                {
-                    gateBlockedSinceTick = -1;
-                    gateWaitNotified = false;
-                }
-            }
-
             if (burialPending)
             {
-                if (gate.blocked && !TimedOut(now))
-                {
-                    ReleaseLord();
-                    return;
-                }
+                // D113：送葬仍由养老 Lord 接管；安全门控与离图已拆分至独立 mod SafeQuestExit。
                 SetLordPhase(LTRetirementLordPhase.Burial);
                 return;
             }
 
             if (leaveAuthorized)
             {
-                if (gate.blocked && !TimedOut(now))
-                {
-                    ReleaseLord();
-                    return;
-                }
-
-                bool anySpawned = false;
-                bool anyCannotReach = false;
-                List<Pawn> members = ActiveMembers();
-                for (int i = 0; i < members.Count; i++)
-                {
-                    Pawn p = members[i];
-                    if (!p.Spawned || p.Map != map)
-                        continue;
-                    anySpawned = true;
-                    if (!p.CanReachMapEdge())
-                        anyCannotReach = true;
-                }
-
-                if (anySpawned)
-                {
-                    if (anyCannotReach)
-                    {
-                        if (!digMessageSent)
-                        {
-                            digMessageSent = true;
-                            Messages.Message(LTConstants.RetirementTrappedMessageKey.Translate(),
-                                new LookTargets(elder), MessageTypeDefOf.NeutralEvent, false);
-                        }
-                        SetLordPhase(LTRetirementLordPhase.Dig);
-                    }
-                    else
-                    {
-                        digMessageSent = false;
-                        SetLordPhase(LTRetirementLordPhase.Leave);
-                    }
-                }
-
+                // D113：离图走原版 LeaveQuestPartUtility + LordJob_ExitMapBest，不再由本 mod 门控或改写路径。
+                DispatchMembersLeave(map);
                 CheckCompletion();
                 return;
             }
@@ -456,10 +373,37 @@ namespace LifespanTheory
             ReleaseLord();
         }
 
-        private bool TimedOut(int now)
+        /// <summary>
+        /// D113：住满或老人寿终后，用原版 LeaveQuestPartUtility.MakePawnsLeave 让成员恢复来源派系并离图；
+        /// 倒地成员不强制离图（D80），恢复行动能力后再派发；每个成员只派发一次。
+        /// </summary>
+        private void DispatchMembersLeave(Map map)
         {
-            return gateBlockedSinceTick >= 0
-                && now - gateBlockedSinceTick >= LTConstants.RetirementGateTimeoutDays * GenDate.TicksPerDay;
+            List<Pawn> leaving = new List<Pawn>();
+            List<Pawn> members = ActiveMembers();
+            for (int i = 0; i < members.Count; i++)
+            {
+                Pawn pawn = members[i];
+                if (pawn == null || pawn.Dead || pawn.Destroyed)
+                    continue;
+                if (leaveDispatched.Contains(pawn))
+                    continue;
+                if (!pawn.Spawned || pawn.Map != map || pawn.Downed)
+                    continue;
+                leaving.Add(pawn);
+            }
+            if (leaving.Count == 0)
+                return;
+
+            ReleaseLord();
+            if (quest != null)
+                LeaveQuestPartUtility.MakePawnsLeave(leaving, false, quest, true);
+            for (int i = 0; i < leaving.Count; i++)
+            {
+                leaveDispatched.Add(leaving[i]);
+                RemoveFromExtraFaction(leaving[i]);
+            }
+            LTLogger.Msg(LTLogModule.Retirement, $"已派发 {leaving.Count} 名成员按原版方式离图。");
         }
 
         /// <summary>刷新成员状态，兜底信号漏接、囚禁、非任务离图等。</summary>
@@ -854,7 +798,7 @@ namespace LifespanTheory
         /// <summary>安葬 Duty 的 JobGiver 调用：按当前坟墓阶段返回建造/搬运 Job。</summary>
         public Job? TryGetBurialJob(Pawn pawn)
         {
-            if (settled || !burialPending || lastGateBlocked || pawn == null || pawn.Dead || pawn.Downed)
+            if (settled || !burialPending || pawn == null || pawn.Dead || pawn.Downed)
                 return null;
 
             Map? map = mapParent?.Map;
@@ -938,8 +882,7 @@ namespace LifespanTheory
                 }
             }
 
-            LTRetirementUtility.GateState gate = LTRetirementUtility.ScanGate(map);
-            if (!LTRetirementUtility.TryFindGraveCell(map, gate, out IntVec3 cell))
+            if (!LTRetirementUtility.TryFindGraveCell(map, out IntVec3 cell))
                 return false;
 
             graveCell = cell;
@@ -1195,12 +1138,6 @@ namespace LifespanTheory
                 elder != null ? new LookTargets(elder) : new LookTargets());
         }
 
-        private void SendGateBlockedMessage()
-        {
-            Messages.Message(LTConstants.RetirementGateBlockedMessageKey.Translate(LabelOf(elder)),
-                new LookTargets(elder), MessageTypeDefOf.NegativeEvent, false);
-        }
-
         private static string LabelOf(Pawn? pawn)
         {
             return pawn != null ? pawn.LabelShort : "?";
@@ -1218,8 +1155,6 @@ namespace LifespanTheory
             arrivedTick = now - stayTicks;
             if (!elderDead)
                 leaveAuthorized = true;
-            gateBlockedSinceTick = -1;
-            gateWaitNotified = false;
             LTLogger.Msg(LTLogModule.Retirement, "调试：强制住满，进入待离开。");
         }
 
@@ -1247,7 +1182,7 @@ namespace LifespanTheory
             return $"任务状态={quest?.State} 已到达={arrived} 老人={elderLabel} 子女={children.Count} "
                 + $"已住/总天数={days:0.##}/{totalDays:0.##} 待离开={leaveAuthorized} 住满={stayComplete} "
                 + $"老人已死={elderDead} 首次寿终已用={elderDeathCounted} 安葬中={burialPending} "
-                + $"已离图={leftSafely.Count} 已招募={recruited.Count} 失败={failed} 冷却={next}";
+                + $"已派发离图={leaveDispatched.Count} 已离图={leftSafely.Count} 已招募={recruited.Count} 失败={failed} 冷却={next}";
         }
     }
 }

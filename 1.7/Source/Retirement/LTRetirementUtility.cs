@@ -638,173 +638,6 @@ namespace LifespanTheory
             }
         }
 
-        // ================= 安全门控（D74 / D75 / D85） =================
-
-        /// <summary>门控扫描结果。</summary>
-        public sealed class GateState
-        {
-            public bool blocked;
-            public float radius = LTConstants.RetirementMinGateRadius;
-            public readonly List<Thing> dormantEnemies = new List<Thing>();
-            public readonly List<Room> triggerRooms = new List<Room>();
-            public readonly List<Thing> activeEnemies = new List<Thing>();
-        }
-
-        /// <summary>扫描指定地图：非休眠敌人是否阻断、休眠敌人、接近触发器半径与房间触发器。</summary>
-        public static GateState ScanGate(Map? map)
-        {
-            GateState state = new GateState();
-            if (map == null)
-                return state;
-
-            Faction player = Faction.OfPlayer;
-
-            // 敌对 pawn：仅敌对派系成员/敌对生物，排除野生与狂暴动物、倒地敌人。
-            IReadOnlyList<Pawn> spawned = map.mapPawns.AllPawnsSpawned;
-            for (int i = 0; i < spawned.Count; i++)
-            {
-                Pawn pawn = spawned[i];
-                if (pawn == null || pawn.Dead || pawn.Destroyed)
-                    continue;
-                if (pawn.RaceProps.Animal)
-                    continue;
-                if (pawn.Downed)
-                    continue;
-
-                bool hostile = pawn.HostileTo(player)
-                    || (pawn.Faction != null && pawn.Faction.HostileTo(player))
-                    || pawn.kindDef.hostileToAll;
-                if (!hostile)
-                    continue;
-
-                if (IsPawnDormant(pawn))
-                    state.dormantEnemies.Add(pawn);
-                else
-                {
-                    state.blocked = true;
-                    state.activeEnemies.Add(pawn);
-                }
-            }
-
-            // 敌对建筑（含休眠集群建筑：休眠的不阻断，但纳入 R 计算）。
-            List<Building> buildings = map.listerBuildings.allBuildingsNonColonist;
-            for (int i = 0; i < buildings.Count; i++)
-            {
-                Building building = buildings[i];
-                if (building == null || building.Destroyed)
-                    continue;
-                bool hostile = building.HostileTo(player)
-                    || (building.Faction != null && building.Faction.HostileTo(player));
-                if (!hostile)
-                    continue;
-
-                CompCanBeDormant? comp = building.TryGetComp<CompCanBeDormant>();
-                if (comp != null && !comp.Awake)
-                {
-                    state.dormantEnemies.Add(building);
-                }
-                else
-                {
-                    state.blocked = true;
-                    state.activeEnemies.Add(building);
-                }
-            }
-
-            // R：所有未触发的接近触发器最大 radius（不低于下限），并收集房间级触发器房间。
-            List<Thing> allThings = map.listerThings.AllThings;
-            for (int i = 0; i < allThings.Count; i++)
-            {
-                Thing thing = allThings[i];
-                if (thing == null || thing.Destroyed)
-                    continue;
-                CompSendSignalOnMotion? motion = thing.TryGetComp<CompSendSignalOnMotion>();
-                if (motion == null || motion.Sent)
-                    continue;
-
-                if (motion.Props.triggerOnPawnInRoom)
-                {
-                    Room room = thing.GetRoom(RegionType.Set_All);
-                    if (room != null)
-                        state.triggerRooms.Add(room);
-                }
-                if (motion.Props.radius > state.radius)
-                    state.radius = motion.Props.radius;
-            }
-
-            if (state.radius < LTConstants.RetirementMinGateRadius)
-                state.radius = LTConstants.RetirementMinGateRadius;
-            return state;
-        }
-
-        /// <summary>休眠判定：CompCanBeDormant 未醒，或 RestUtility.Awake 为 false（睡着、昏迷、停机）。</summary>
-        public static bool IsPawnDormant(Pawn pawn)
-        {
-            if (pawn == null)
-                return false;
-            if (pawn.canBeDormant != null && !pawn.canBeDormant.Awake)
-                return true;
-            return !pawn.Awake();
-        }
-
-        /// <summary>指定格是否落在休眠敌人 R 格或房间级触发器禁区内。</summary>
-        public static bool IsForbiddenByDormant(IntVec3 cell, Map map, GateState state)
-        {
-            if (state == null)
-                return false;
-
-            for (int i = 0; i < state.dormantEnemies.Count; i++)
-            {
-                Thing thing = state.dormantEnemies[i];
-                if (thing != null && !thing.Destroyed && thing.Spawned
-                    && cell.DistanceTo(thing.Position) <= state.radius)
-                    return true;
-            }
-
-            for (int i = 0; i < state.triggerRooms.Count; i++)
-            {
-                Room room = state.triggerRooms[i];
-                if (room == null)
-                    continue;
-                if (room.ContainsCell(cell))
-                    return true;
-                foreach (IntVec3 border in room.BorderCells)
-                {
-                    if (border == cell)
-                        return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>安全出口：先找避开休眠敌人 R 格与房间触发器的地图边缘；全部危险则回退原版出口。</summary>
-        public static bool TryFindSafeExitSpot(Pawn pawn, bool canDig, bool canBash, out IntVec3 spot)
-        {
-            spot = IntVec3.Invalid;
-            Map map = pawn.MapHeld;
-            if (map == null)
-                return false;
-
-            GateState state = ScanGate(map);
-            TraverseMode mode = canDig ? TraverseMode.PassAllDestroyableThings : TraverseMode.ByPawn;
-            if (state.dormantEnemies.Count == 0 && state.triggerRooms.Count == 0)
-                return RCellFinder.TryFindBestExitSpot(pawn, out spot, mode, canBash);
-
-            bool found = RCellFinder.TryFindRandomPawnEntryCell(
-                out spot,
-                map,
-                0f,
-                true,
-                (IntVec3 c) =>
-                    c.Standable(map)
-                    && !IsForbiddenByDormant(c, map, state)
-                    && pawn.CanReach(c, PathEndMode.OnCell, Danger.Deadly, canBash, false, mode));
-            if (found)
-                return true;
-
-            return RCellFinder.TryFindBestExitSpot(pawn, out spot, mode, canBash);
-        }
-
         // ================= 集合点与安葬地点 =================
 
         /// <summary>取一个殖民地内的集合点，供客人在逗留期靠近殖民地活动。</summary>
@@ -816,8 +649,8 @@ namespace LifespanTheory
             return new IntVec3(map.Size.x / 2, 0, map.Size.z / 2);
         }
 
-        /// <summary>在 Home 区域外、不压殖民地建筑且避开休眠敌人禁区的可用格放置坟墓蓝图位置候选。</summary>
-        public static bool TryFindGraveCell(Map map, GateState gate, out IntVec3 cell)
+        /// <summary>在 Home 区域外、不压殖民地建筑的可用格放置坟墓蓝图位置候选。</summary>
+        public static bool TryFindGraveCell(Map map, out IntVec3 cell)
         {
             cell = IntVec3.Invalid;
             if (map == null)
@@ -828,8 +661,6 @@ namespace LifespanTheory
                 if (map.areaManager.Home[c])
                     return false;
                 if (!c.Standable(map))
-                    return false;
-                if (IsForbiddenByDormant(c, map, gate))
                     return false;
                 if (c.GetEdifice(map) != null)
                     return false;

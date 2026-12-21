@@ -79,21 +79,4 @@ namespace LifespanTheory
         }
     }
 
-    /// <summary>
-    /// D107：任务成员进入离图阶段后仍是玩家派系的临时殖民者（IsColonist）。
-    /// 原版 JobDriver_Goto 到边缘调用 ExitMap(true, ...) 时会为玩家殖民者创建远行队；
-    /// 这里对已获准离开的养老成员关闭该分支，让其直接 ExitMap 离图，不生成远行队。
-    /// </summary>
-    [HarmonyPatch(typeof(CaravanExitMapUtility), nameof(CaravanExitMapUtility.CanExitMapAndJoinOrCreateCaravanNow))]
-    public static class Patch_LTRetirementExitNoCaravan
-    {
-        public static void Postfix(Pawn pawn, ref bool __result)
-        {
-            if (!__result || pawn == null)
-                return;
-            LTRetirementQuestPart? part = LTRetirementUtility.FindActivePartForPawn(pawn);
-            if (part != null && !part.settled && part.leaveAuthorized)
-                __result = false;
-        }
-    }
 }

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 using LudeonTK;
 using RimWorld;
 using RimWorld.QuestGen;
@@ -8,7 +7,7 @@ using Verse;
 
 namespace LifespanTheory
 {
-    /// <summary>养老任务调试入口（开发者菜单「边缘寿命论」）：强制发放、强制住满、状态与门控显示。</summary>
+    /// <summary>养老任务调试入口（开发者菜单「边缘寿命论」）：强制发放、强制住满与状态显示。</summary>
     public static class LTDebugActions_Retirement
     {
         private const int CategoryOrder = 550;
@@ -24,8 +23,7 @@ namespace LifespanTheory
             {
                 MakeActionNode(category, "LT.Debug.Retirement.ForceStart", "Force start retirement quest", ForceStart),
                 MakeActionNode(category, "LT.Debug.Retirement.ForceStay", "Force stay completion", ForceStayComplete),
-                MakeActionNode(category, "LT.Debug.Retirement.ShowStatus", "Show retirement status", ShowStatus),
-                MakeActionNode(category, "LT.Debug.Retirement.ShowGate", "Show safety gate", ShowGate)
+                MakeActionNode(category, "LT.Debug.Retirement.ShowStatus", "Show retirement status", ShowStatus)
             };
         }
 
@@ -116,34 +114,6 @@ namespace LifespanTheory
             }
 
             Messages.Message(part.DebugStatusString(), MessageTypeDefOf.NeutralEvent, false);
-        }
-
-        /// <summary>显示当前地图安全门控：活跃敌人、休眠敌人、触发器半径。</summary>
-        private static void ShowGate()
-        {
-            Map? map = Find.CurrentMap;
-            if (map == null)
-                return;
-
-            LTRetirementUtility.GateState gate = LTRetirementUtility.ScanGate(map);
-            StringBuilder sb = new StringBuilder();
-            sb.Append("门控：");
-            sb.Append(gate.blocked ? "阻断" : "放行");
-            sb.Append("；活跃敌人 ").Append(gate.activeEnemies.Count);
-            sb.Append("；休眠敌人 ").Append(gate.dormantEnemies.Count);
-            sb.Append("；接近触发器半径 R=").Append(gate.radius.ToString("0.##"));
-            sb.Append("；房间触发器 ").Append(gate.triggerRooms.Count);
-            if (gate.activeEnemies.Count > 0)
-            {
-                sb.Append("；敌人：");
-                for (int i = 0; i < gate.activeEnemies.Count && i < 10; i++)
-                {
-                    if (i > 0)
-                        sb.Append("、");
-                    sb.Append(gate.activeEnemies[i].LabelShort);
-                }
-            }
-            Messages.Message(sb.ToString(), MessageTypeDefOf.NeutralEvent, false);
         }
     }
 }
