@@ -72,7 +72,14 @@ namespace LifespanTheory
         {
             if (settled)
                 return;
+            int now = Find.TickManager.TicksGame;
+            float normAvg = NormalizedAverageMood();
             SettleReward();
+            // M17（D119–D123 / D125）：所有成功结算都调度隐藏后续任务——
+            // 延迟物资奖励（「遗产/安葬费」空投）与子女加入请求；失败 / 中性结束不调用 Complete。
+            float baseValue = ComputeRewardBaseValue(normAvg, now);
+            ScheduleDelayedReward(baseValue);
+            ScheduleJoinOffer(normAvg, baseValue);
             SendLetter(LTConstants.RetirementLetterCompletedLabelKey,
                 LTConstants.RetirementLetterCompletedTextKey, LetterDefOf.PositiveEvent);
             LTLogger.Msg(LTLogModule.Retirement, "养老任务完成。");
@@ -204,10 +211,13 @@ namespace LifespanTheory
             if (comp != null)
                 next = comp.DebugCooldownText(now);
             string elderLabel = elder != null ? LabelOf(elder) : (elderName.NullOrEmpty() ? "待生成" : elderName);
+            float normAvg = NormalizedAverageMood();
+            float baseValue = ComputeRewardBaseValue(normAvg, now);
             return $"任务状态={quest?.State} 已到达={arrived} 老人={elderLabel} 子女={children.Count} "
                 + $"已住/总天数={days:0.##}/{totalDays:0.##} 待离开={leaveAuthorized} 住满={stayComplete} "
                 + $"老人已死={elderDead} 首次寿终已用={elderDeathCounted} 安葬中={burialPending} "
-                + $"已派发离图={leaveDispatched.Count} 已离图={leftSafely.Count} 已招募={recruited.Count} 失败={failed} 冷却={next}";
+                + $"已派发离图={leaveDispatched.Count} 已离图={leftSafely.Count} 已招募={recruited.Count} 失败={failed} "
+                + $"平均心情={normAvg:0.###}(样本{moodCount}) 奖励基准={baseValue:0.#} 强制加入={debugForceJoinOffer} 冷却={next}";
         }
     }
 }

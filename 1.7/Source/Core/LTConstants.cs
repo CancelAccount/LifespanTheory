@@ -140,8 +140,8 @@ namespace LifespanTheory
         public const string RetirementMemberQuestTag = "LT_RetirementMember";
 
         /// <summary>养老期持续天数（含两端随机）与基础冷却天数。</summary>
-        public const int RetirementMinStayDays = 10;
-        public const int RetirementMaxStayDays = 25;
+        public const int RetirementMinStayDays = 7;
+        public const int RetirementMaxStayDays = 21;
         public const int RetirementCooldownBaseDays = 5;
 
         /// <summary>安葬放弃时限：半天（30000 tick）；D113 起离开门控与超时已拆分至 SafeQuestExit。</summary>
@@ -188,6 +188,47 @@ namespace LifespanTheory
         public const string RetirementMarkerInspectKey = "LT.Retirement.Marker.Inspect";
         /// <summary>已住满 / 获准离开后的“即将离开”标记（D107）。</summary>
         public const string RetirementMarkerLeavingKey = "LT.Retirement.Marker.Leaving";
+
+        // ==== 05 养老任务奖励与子女加入（M17：D119–D123 / D125） ====
+
+        /// <summary>延迟奖励与子女加入隐藏后续任务的 QuestScriptDef 名（均 defaultHidden，不进入任务面板）。</summary>
+        public const string RetirementDelayedRewardQuestDefName = "LT_RetirementDelayedReward";
+        public const string RetirementJoinOfferQuestDefName = "LT_RetirementJoinOffer";
+
+        /// <summary>子女加入请求自定义 ChoiceLetter 的 LetterDef 名（D125 信件形式）。</summary>
+        public const string RetirementJoinOfferLetterDefName = "LT_Letter_RetirementJoinOffer";
+
+        /// <summary>奖励价值公式（D120 草案）：base = actualDays × BasePerDay × (MoodMinFactor + normAvg) × 难度系数。</summary>
+        public const float RetirementRewardBasePerDay = 55f;
+        public const float RetirementRewardMoodMinFactor = 0.5f;
+        public const float RetirementRewardMinDaysForReward = 1f;
+        public const float RetirementRewardRandomMinFactor = 0.7f;
+        public const float RetirementRewardRandomMaxFactor = 1.3f;
+
+        /// <summary>延迟奖励等待天数（含两端，对齐原版难民 5–20 天）与子女加入决定窗口（天，D121）。</summary>
+        public const int RetirementDelayedRewardMinDays = 5;
+        public const int RetirementDelayedRewardMaxDays = 20;
+        public const int RetirementJoinOfferWindowDays = 3;
+
+        /// <summary>接受子女加入时额外带入财产占奖励基准价值的比例（D122 草案）。</summary>
+        public const float RetirementJoinPropertyRatio = 0.5f;
+
+        /// <summary>奖励与子女加入相关文案 Keyed。</summary>
+        public const string RetirementRewardInheritanceKey = "LT.Retirement.Reward.InheritanceOrBurialFee";
+        public const string RetirementLetterDelayedRewardLabelKey = "LT.Retirement.Letter.DelayedReward.Label";
+        public const string RetirementLetterDelayedRewardTextKey = "LT.Retirement.Letter.DelayedReward.Text";
+        public const string RetirementLetterJoinOfferLabelKey = "LT.Retirement.Letter.JoinOffer.Label";
+        public const string RetirementLetterJoinOfferTextKey = "LT.Retirement.Letter.JoinOffer.Text";
+        public const string RetirementJoinOfferViewPawnKey = "LT.Retirement.JoinOffer.ViewPawn";
+        public const string RetirementLetterJoinAcceptedLabelKey = "LT.Retirement.Letter.JoinAccepted.Label";
+        public const string RetirementLetterJoinAcceptedTextKey = "LT.Retirement.Letter.JoinAccepted.Text";
+
+        /// <summary>调试动作文案 Keyed（延迟奖励立即触发 / 强制子女加入请求）。</summary>
+        public const string RetirementDebugTriggerDelayedRewardKey = "LT.Debug.Retirement.TriggerDelayedReward";
+        public const string RetirementDebugNoDelayedRewardKey = "LT.Debug.Retirement.NoDelayedReward";
+        public const string RetirementDebugDelayedRewardTriggeredKey = "LT.Debug.Retirement.DelayedRewardTriggered";
+        public const string RetirementDebugForceJoinOfferKey = "LT.Debug.Retirement.ForceJoinOffer";
+        public const string RetirementDebugForceJoinOfferMarkedKey = "LT.Debug.Retirement.ForceJoinOfferMarked";
 
         /// <summary>
         /// Humans Alien Races 的程序集名前缀（AlienRace.dll）。

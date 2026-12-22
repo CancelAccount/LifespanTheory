@@ -53,4 +53,17 @@
   <LT.Debug.Retirement.ShowStatus>显示养老任务状态</LT.Debug.Retirement.ShowStatus>
   <LT.Debug.Retirement.NoTask>当前没有进行中的养老任务</LT.Debug.Retirement.NoTask>
   <LT.Debug.Retirement.CannotForce>当前无法强制发放：{0}</LT.Debug.Retirement.CannotForce>
+  <LT.Retirement.Reward.InheritanceOrBurialFee>遗产/安葬费</LT.Retirement.Reward.InheritanceOrBurialFee>
+  <LT.Retirement.Letter.DelayedReward.Label>来自{0}的遗产/安葬费</LT.Retirement.Letter.DelayedReward.Label>
+  <LT.Retirement.Letter.DelayedReward.Text>{0}送来了一批物资，感谢殖民地对{1}的照料，作为遗产/安葬费：\n\n{2}</LT.Retirement.Letter.DelayedReward.Text>
+  <LT.Retirement.Letter.JoinOffer.Label>{0}请求加入殖民地</LT.Retirement.Letter.JoinOffer.Label>
+  <LT.Retirement.Letter.JoinOffer.Text>作为{1}的子女，{0}在离开殖民地后决定前来投奔，希望能加入你们，并会带来一部分财产。\n\n是否接纳？</LT.Retirement.Letter.JoinOffer.Text>
+  <LT.Retirement.JoinOffer.ViewPawn>查看{0}的角色面板</LT.Retirement.JoinOffer.ViewPawn>
+  <LT.Retirement.Letter.JoinAccepted.Label>{0}加入了殖民地</LT.Retirement.Letter.JoinAccepted.Label>
+  <LT.Retirement.Letter.JoinAccepted.Text>{0}正式成为了殖民者，并带来了一些财产。欢迎加入。</LT.Retirement.Letter.JoinAccepted.Text>
+  <LT.Debug.Retirement.TriggerDelayedReward>立即触发延迟奖励</LT.Debug.Retirement.TriggerDelayedReward>
+  <LT.Debug.Retirement.NoDelayedReward>当前没有等待发放的延迟奖励</LT.Debug.Retirement.NoDelayedReward>
+  <LT.Debug.Retirement.DelayedRewardTriggered>已触发 {0} 个延迟奖励</LT.Debug.Retirement.DelayedRewardTriggered>
+  <LT.Debug.Retirement.ForceJoinOffer>强制子女加入请求（下次结算）</LT.Debug.Retirement.ForceJoinOffer>
+  <LT.Debug.Retirement.ForceJoinOfferMarked>已标记：下次成功结算时所有存活离图子女都会请求加入</LT.Debug.Retirement.ForceJoinOfferMarked>
 </LanguageData>

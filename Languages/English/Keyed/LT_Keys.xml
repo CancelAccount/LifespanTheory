@@ -53,4 +53,17 @@
   <LT.Debug.Retirement.ShowStatus>Show retirement quest status</LT.Debug.Retirement.ShowStatus>
   <LT.Debug.Retirement.NoTask>There is no active retirement quest.</LT.Debug.Retirement.NoTask>
   <LT.Debug.Retirement.CannotForce>Cannot force start now: {0}</LT.Debug.Retirement.CannotForce>
+  <LT.Retirement.Reward.InheritanceOrBurialFee>Inheritance or burial fee</LT.Retirement.Reward.InheritanceOrBurialFee>
+  <LT.Retirement.Letter.DelayedReward.Label>Inheritance or burial fee from {0}</LT.Retirement.Letter.DelayedReward.Label>
+  <LT.Retirement.Letter.DelayedReward.Text>{0} has sent a shipment in gratitude for the care given to {1}, as an inheritance or burial fee:\n\n{2}</LT.Retirement.Letter.DelayedReward.Text>
+  <LT.Retirement.Letter.JoinOffer.Label>{0} asks to join the colony</LT.Retirement.Letter.JoinOffer.Label>
+  <LT.Retirement.Letter.JoinOffer.Text>As the child of {1}, {0} has decided to come back after leaving the colony and hopes to join you. They will bring some property with them.\n\nWill you accept?</LT.Retirement.Letter.JoinOffer.Text>
+  <LT.Retirement.JoinOffer.ViewPawn>View {0}'s character panel</LT.Retirement.JoinOffer.ViewPawn>
+  <LT.Retirement.Letter.JoinAccepted.Label>{0} joined the colony</LT.Retirement.Letter.JoinAccepted.Label>
+  <LT.Retirement.Letter.JoinAccepted.Text>{0} has become a colonist and brought some property along. Welcome!</LT.Retirement.Letter.JoinAccepted.Text>
+  <LT.Debug.Retirement.TriggerDelayedReward>Trigger delayed reward now</LT.Debug.Retirement.TriggerDelayedReward>
+  <LT.Debug.Retirement.NoDelayedReward>No pending delayed reward.</LT.Debug.Retirement.NoDelayedReward>
+  <LT.Debug.Retirement.DelayedRewardTriggered>Triggered {0} delayed reward(s).</LT.Debug.Retirement.DelayedRewardTriggered>
+  <LT.Debug.Retirement.ForceJoinOffer>Force child join offer (next settlement)</LT.Debug.Retirement.ForceJoinOffer>
+  <LT.Debug.Retirement.ForceJoinOfferMarked>Marked: all eligible children will request to join at the next successful settlement.</LT.Debug.Retirement.ForceJoinOfferMarked>
 </LanguageData>

@@ -37,4 +37,44 @@
     </questDescriptionRules>
     <root Class="LifespanTheory.QuestNode_Root_LTRetirement" />
   </QuestScriptDef>
+
+  <!--
+    M17（D119 / D120）：延迟物资奖励隐藏后续任务，对齐原版 RefugeeDelayedReward（defaultHidden + 自定义根节点）。
+    不设 rootSelectionWeight / decreeSelectionWeight，不参与叙事者随机抽取；主任务 Complete 时生成并 Accept。
+  -->
+  <QuestScriptDef>
+    <defName>LT_RetirementDelayedReward</defName>
+    <defaultHidden>true</defaultHidden>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Retirement delayed reward</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->a delayed inheritance or burial fee for a retirement quest</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="LifespanTheory.QuestNode_Root_LTRetirementDelayedReward" />
+  </QuestScriptDef>
+
+  <!--
+    M17（D121 / D123 / D125）：子女加入请求隐藏任务，承载 QuestPart_LTRetirementJoinOffer 的世界 pawn 保留与窗口超时。
+    不进入任务面板，玩家交互只通过自定义 ChoiceLetter（LT_Letter_RetirementJoinOffer）完成。
+  -->
+  <QuestScriptDef>
+    <defName>LT_RetirementJoinOffer</defName>
+    <defaultHidden>true</defaultHidden>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Retirement child join offer</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->hidden carrier for a retirement child join offer</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="LifespanTheory.QuestNode_Root_LTRetirementJoinOffer" />
+  </QuestScriptDef>
 </Defs>

@@ -23,7 +23,9 @@ namespace LifespanTheory
             {
                 MakeActionNode(category, "LT.Debug.Retirement.ForceStart", "Force start retirement quest", ForceStart),
                 MakeActionNode(category, "LT.Debug.Retirement.ForceStay", "Force stay completion", ForceStayComplete),
-                MakeActionNode(category, "LT.Debug.Retirement.ShowStatus", "Show retirement status", ShowStatus)
+                MakeActionNode(category, "LT.Debug.Retirement.ShowStatus", "Show retirement status", ShowStatus),
+                MakeActionNode(category, LTConstants.RetirementDebugTriggerDelayedRewardKey, "Trigger delayed reward now", TriggerDelayedReward),
+                MakeActionNode(category, LTConstants.RetirementDebugForceJoinOfferKey, "Force child join offer", ForceJoinOffer)
             };
         }
 
@@ -114,6 +116,59 @@ namespace LifespanTheory
             }
 
             Messages.Message(part.DebugStatusString(), MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        /// <summary>
+        /// 调试：立即触发所有等待中的延迟奖励隐藏任务——把对应 QuestPart_Delay 的 delayTicks 压到 1，
+        /// 下一次任务 tick 即完成延迟并发起空投（用于免等 5–20 天验证奖励数值与 Letter）。
+        /// </summary>
+        private static void TriggerDelayedReward()
+        {
+            int count = 0;
+            List<Quest> quests = Find.QuestManager.ActiveQuestsListForReading;
+            for (int i = 0; i < quests.Count; i++)
+            {
+                Quest quest = quests[i];
+                if (quest == null || quest.State != QuestState.Ongoing)
+                    continue;
+                if (quest.root == null || quest.root.defName != LTConstants.RetirementDelayedRewardQuestDefName)
+                    continue;
+
+                List<QuestPart> parts = quest.PartsListForReading;
+                for (int j = 0; j < parts.Count; j++)
+                {
+                    if (parts[j] is QuestPart_Delay { State: QuestPartState.Enabled } delay)
+                    {
+                        delay.delayTicks = 1;
+                        count++;
+                    }
+                }
+            }
+
+            if (count > 0)
+            {
+                Messages.Message(LTConstants.RetirementDebugDelayedRewardTriggeredKey.Translate(count),
+                    MessageTypeDefOf.NeutralEvent, false);
+            }
+            else
+            {
+                Messages.Message(LTConstants.RetirementDebugNoDelayedRewardKey.Translate(),
+                    MessageTypeDefOf.RejectInput, false);
+            }
+        }
+
+        /// <summary>调试：置位当前养老任务的强制加入请求标记，下次成功结算时所有存活离图子女都会请求加入。</summary>
+        private static void ForceJoinOffer()
+        {
+            LTRetirementQuestPart? part = LTRetirementUtility.FindActivePart();
+            if (part == null)
+            {
+                Messages.Message("LT.Debug.Retirement.NoTask".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            part.DebugForceJoinOffer();
+            Messages.Message(LTConstants.RetirementDebugForceJoinOfferMarkedKey.Translate(),
+                MessageTypeDefOf.NeutralEvent, false);
         }
     }
 }

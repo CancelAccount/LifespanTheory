@@ -46,6 +46,9 @@ namespace LifespanTheory
             LTRetirementQuestPart? part = LTRetirementUtility.FindActivePart();
             if (part != null)
                 part.Poll(now);
+
+            // M17（D121 / D123）：驱动隐藏子女加入任务（questPart 本身无 tick），检查窗口超时与失效引用。
+            LTRetirementUtility.PollJoinOffers(now);
         }
 
         /// <summary>当前是否允许发放新养老任务：无进行中任务，且满足 5 天 + 上次实际持续时间冷却。</summary>

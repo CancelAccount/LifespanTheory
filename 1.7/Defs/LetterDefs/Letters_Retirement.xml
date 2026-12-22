@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    05 养老任务（M17 / D125）：子女加入请求自定义 ChoiceLetter（信件形式，不占任务面板）。
+    字段对齐原版 CustomChoiceLetters.xml 的 CustomChoiceLetterBase（该节点是 Name 不是 defName，
+    无法跨包 ParentName 继承），故此处直接内联 color / flashInterval。
+    文案由代码传入（Keyed 键 LT.Retirement.Letter.JoinOffer.*），此处不写文案。
+  -->
+  <LetterDef>
+    <defName>LT_Letter_RetirementJoinOffer</defName>
+    <letterClass>LifespanTheory.ChoiceLetter_LTRetirementJoinOffer</letterClass>
+    <color>(95, 151, 191)</color>
+    <flashInterval>-1</flashInterval>
+  </LetterDef>
+</Defs>
