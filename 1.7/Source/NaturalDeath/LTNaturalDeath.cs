@@ -168,11 +168,27 @@ namespace LifespanTheory
                 + " / 有效寿命 " + lifespan.ToString("0.##"));
         }
 
+        /// <summary>
+        /// 任务客人善终时由任务侧调用（D117）：投递与 04 同款的中性善终 Letter；
+        /// 04 自动善终路径仍对 Quest Lodger 跳过，避免重复。
+        /// </summary>
+        public static void SendLetterForQuestGuest(Pawn pawn)
+        {
+            if (pawn == null)
+                return;
+            SendLetterInternal(pawn);
+        }
+
         /// <summary>独立 Letter（D26）：中性提示。任务客人由任务侧投递专属 Letter，此处不重复发。</summary>
         private static void SendLetter(Pawn pawn)
         {
             if (pawn.IsQuestLodger())
                 return;
+            SendLetterInternal(pawn);
+        }
+
+        private static void SendLetterInternal(Pawn pawn)
+        {
             if (!PawnUtility.ShouldSendNotificationAbout(pawn))
                 return;
 

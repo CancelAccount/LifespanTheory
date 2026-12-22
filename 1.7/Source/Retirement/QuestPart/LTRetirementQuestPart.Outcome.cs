@@ -1,0 +1,213 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using RimWorld.Planet;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+using Verse.AI.Group;
+
+namespace LifespanTheory
+{
+    /// <summary>养老任务核心 QuestPart（partial）：心情采样、好感结算、完成 / 失败 / 中性结束与调试辅助。</summary>
+    public partial class LTRetirementQuestPart : QuestPart, ILTNaturalDeathAllowed
+    {
+        // ================= 心情采样与结算（D73） =================
+
+        private void SampleMood()
+        {
+            List<Pawn> members = ActiveMembers();
+            for (int i = 0; i < members.Count; i++)
+            {
+                Pawn p = members[i];
+                if (!p.Spawned || p.needs?.mood == null)
+                    continue;
+                moodSum += p.needs.mood.CurLevelPercentage;
+                moodCount++;
+            }
+        }
+
+        private void SettleReward()
+        {
+            if (rewardSettled || faction == null)
+                return;
+            rewardSettled = true;
+            if (faction.defeated || faction.Hidden)
+                return;
+
+            float avg = moodCount > 0
+                ? moodSum / moodCount
+                : LTConstants.RetirementRewardDefaultAverage;
+            int delta = Mathf.RoundToInt(LTConstants.RetirementRewardBase + LTConstants.RetirementRewardScale * avg);
+            bool affected = faction.TryAffectGoodwillWith(Faction.OfPlayer, delta);
+            LTLogger.Msg(LTLogModule.Retirement,
+                $"养老任务奖励结算：样本 {moodCount}，均值 {avg:0.###}，派系好感 {delta:+#;-#;0}（结束={affected}）。");
+        }
+
+        // ================= 完成 / 失败 / 中性结束 =================
+
+        private void CheckCompletion()
+        {
+            if (settled)
+                return;
+
+            // 老人已寿终：全部存活子女离图（或已被招募脱离名单）即完成。
+            if (elderDead)
+            {
+                if (ActiveMembers().Count == 0)
+                    Complete();
+                return;
+            }
+
+            // 老人仍存活（含复活后）：住满/获准离开后，所有仍在场成员安全离图才完成。
+            if (stayComplete || leaveAuthorized)
+            {
+                if (ActiveMembers().Count == 0)
+                    Complete();
+            }
+        }
+
+        private void Complete()
+        {
+            if (settled)
+                return;
+            SettleReward();
+            SendLetter(LTConstants.RetirementLetterCompletedLabelKey,
+                LTConstants.RetirementLetterCompletedTextKey, LetterDefOf.PositiveEvent);
+            LTLogger.Msg(LTLogModule.Retirement, "养老任务完成。");
+            Finish(QuestEndOutcome.Success);
+        }
+
+        private void Fail(string reason)
+        {
+            if (settled)
+                return;
+            failed = true;
+            LTLogger.Warn(LTLogModule.Retirement, "养老任务失败：" + reason);
+            PrepareRemainingMembersLeave();
+            SendLetter(LTConstants.RetirementLetterFailedLabelKey,
+                LTConstants.RetirementLetterFailedTextKey, LetterDefOf.NegativeEvent);
+            Finish(QuestEndOutcome.Fail);
+        }
+
+        private void EndNeutral()
+        {
+            if (settled)
+                return;
+            PrepareRemainingMembersLeave();
+            SendLetter(LTConstants.RetirementLetterNeutralLabelKey,
+                LTConstants.RetirementLetterNeutralTextKey, LetterDefOf.NeutralEvent);
+            Finish(QuestEndOutcome.Unknown);
+        }
+
+        /// <summary>
+        /// D98 / D107：失败、中性结束或调试强制结束时，让剩余成员从玩家临时殖民者恢复为来源派系并安全离图；
+        /// 走原版 LeaveQuestPartUtility.MakePawnsLeave（恢复派系、清理囚禁携带状态、建立 ExitMapBest Lord），
+        /// 随后清理 ExtraFaction 记录；questTags 由随后的 Finish 统一清理。
+        /// </summary>
+        private void PrepareRemainingMembersLeave()
+        {
+            leaveAuthorized = true;
+            burialPending = false;
+            Map? map = mapParent?.Map;
+            if (map == null)
+                return;
+
+            ReleaseLord();
+
+            List<Pawn> leaving = new List<Pawn>();
+            List<Pawn> members = ActiveMembers();
+            for (int i = 0; i < members.Count; i++)
+            {
+                Pawn pawn = members[i];
+                if (pawn == null || pawn.Dead || pawn.Destroyed)
+                    continue;
+                leaving.Add(pawn);
+            }
+            if (leaving.Count == 0)
+                return;
+
+            // D原版 MakePawnsLeave 只给非倒地成员建 ExitMapBest Lord；倒地成员仅执行 MakePawnLeave
+            // 恢复来源派系（清 Guest / 任务 Lodger 记录），不强制离图、不传送。
+            if (quest != null)
+                LeaveQuestPartUtility.MakePawnsLeave(leaving, false, quest, true);
+
+            for (int i = 0; i < leaving.Count; i++)
+                RemoveFromExtraFaction(leaving[i]);
+        }
+
+        private void Finish(QuestEndOutcome outcome)
+        {
+            if (settled)
+                return;
+            settled = true;
+
+            if (!cooldownRecorded)
+            {
+                cooldownRecorded = true;
+                if (accepted)
+                    LTRetirementComponent.Instance?.NotifyEnded(startTick, Find.TickManager.TicksGame);
+            }
+
+            RemoveAllQuestTags();
+            if (quest != null)
+                quest.End(outcome, false, false);
+        }
+
+        private void SendLetter(string labelKey, string textKey, LetterDef letterDef)
+        {
+            string label = labelKey.Translate(LabelOf(elder), faction?.Name ?? string.Empty);
+            string text = textKey.Translate(LabelOf(elder), faction?.Name ?? string.Empty);
+            Find.LetterStack.ReceiveLetter(label, text, letterDef,
+                elder != null ? new LookTargets(elder) : new LookTargets());
+        }
+
+        private static string LabelOf(Pawn? pawn)
+        {
+            return pawn != null ? pawn.LabelShort : "?";
+        }
+
+        // ================= 调试辅助 =================
+
+        /// <summary>调试：把已住时间推到上限，触发待离开流程。</summary>
+        public void DebugForceStayComplete()
+        {
+            if (settled || !arrived)
+                return;
+            int now = Find.TickManager.TicksGame;
+            stayComplete = true;
+            arrivedTick = now - stayTicks;
+            if (!elderDead)
+                leaveAuthorized = true;
+            LTLogger.Msg(LTLogModule.Retirement, "调试：强制住满，进入待离开。");
+        }
+
+        /// <summary>调试：强制结束当前任务（不结算奖励），用于重新强制发放。</summary>
+        public void DebugForceEndPrevious()
+        {
+            if (settled)
+                return;
+            LTLogger.Msg(LTLogModule.Retirement, "调试：结束上一个养老任务。");
+            PrepareRemainingMembersLeave();
+            Finish(QuestEndOutcome.Unknown);
+        }
+
+        /// <summary>调试：构造状态摘要。</summary>
+        public string DebugStatusString()
+        {
+            int now = Find.TickManager.TicksGame;
+            float days = arrived ? (now - arrivedTick) / (float)GenDate.TicksPerDay : 0f;
+            float totalDays = stayTicks / (float)GenDate.TicksPerDay;
+            string next = "无";
+            LTRetirementComponent? comp = LTRetirementComponent.Instance;
+            if (comp != null)
+                next = comp.DebugCooldownText(now);
+            string elderLabel = elder != null ? LabelOf(elder) : (elderName.NullOrEmpty() ? "待生成" : elderName);
+            return $"任务状态={quest?.State} 已到达={arrived} 老人={elderLabel} 子女={children.Count} "
+                + $"已住/总天数={days:0.##}/{totalDays:0.##} 待离开={leaveAuthorized} 住满={stayComplete} "
+                + $"老人已死={elderDead} 首次寿终已用={elderDeathCounted} 安葬中={burialPending} "
+                + $"已派发离图={leaveDispatched.Count} 已离图={leftSafely.Count} 已招募={recruited.Count} 失败={failed} 冷却={next}";
+        }
+    }
+}

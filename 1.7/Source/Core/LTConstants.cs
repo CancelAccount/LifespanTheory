@@ -144,8 +144,11 @@ namespace LifespanTheory
         public const int RetirementMaxStayDays = 25;
         public const int RetirementCooldownBaseDays = 5;
 
-        /// <summary>安葬放弃时限（审查默认值；D113 起离开门控与超时已拆分至 SafeQuestExit）。</summary>
-        public const int RetirementBurialTimeoutTicks = 60000;
+        /// <summary>安葬放弃时限：半天（30000 tick）；D113 起离开门控与超时已拆分至 SafeQuestExit。</summary>
+        public const int RetirementBurialTimeoutTicks = 30000;
+
+        /// <summary>送葬轻量门控墓地避让休眠敌人的半径下限（D114，沿用 D75）。</summary>
+        public const float RetirementMinGateRadius = 6f;
 
         /// <summary>老人 / 子女相对年龄区间（D91）。</summary>
         public const float RetirementElderMinRelativeAge = 0.8f;
