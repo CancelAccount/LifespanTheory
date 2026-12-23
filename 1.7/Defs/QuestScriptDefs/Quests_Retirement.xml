@@ -32,7 +32,7 @@
         <li>LifespanTheory_RetirementShared</li>
       </include>
       <rulesStrings>
-        <li>questDescription->[ltret_scene]</li>
+        <li>questDescription->[ltret_scene]\n\n[ltret_footerNotice]</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="LifespanTheory.QuestNode_Root_LTRetirement" />

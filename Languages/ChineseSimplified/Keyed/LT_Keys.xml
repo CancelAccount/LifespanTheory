@@ -39,8 +39,10 @@
   <LT.Retirement.Letter.Arrived.Text>{0}（{1}）愿意在殖民地暂住一段时间。请提供床、食物、适宜的温度与一些娱乐，让老人安度晚年。</LT.Retirement.Letter.Arrived.Text>
   <LT.Retirement.Letter.Completed.Label>养老任务完成</LT.Retirement.Letter.Completed.Label>
   <LT.Retirement.Letter.Completed.Text>{0}在殖民地走完了最后的日子，来自{1}的善意得到了回应。</LT.Retirement.Letter.Completed.Text>
-  <LT.Retirement.Letter.Failed.Label>养老任务失败</LT.Retirement.Letter.Failed.Label>
-  <LT.Retirement.Letter.Failed.Text>养老任务未能完成：{0}。来自{1}的客人将自行离开。</LT.Retirement.Letter.Failed.Text>
+  <LT.Retirement.Letter.Failed.Label>任务失败</LT.Retirement.Letter.Failed.Label>
+  <LT.Retirement.Letter.Failed.Text>任务未完成：{0}。来自{1}的客人将自行离开。</LT.Retirement.Letter.Failed.Text>
+  <LT.Retirement.Letter.LowMoodFailed.Label>任务失败：{0}提前离开</LT.Retirement.Letter.LowMoodFailed.Label>
+  <LT.Retirement.Letter.LowMoodFailed.Text>{0}在居住期间并不开心，决定提前离开。临走前，{0}在殖民地留下了价值约 {2} 白银的财产作为住宿费。</LT.Retirement.Letter.LowMoodFailed.Text>
   <LT.Retirement.Letter.Neutral.Label>养老任务结束</LT.Retirement.Letter.Neutral.Label>
   <LT.Retirement.Letter.Neutral.Text>老人{0}被招募，养老任务以中性方式结束，不再结算好感。</LT.Retirement.Letter.Neutral.Text>
   <LT.Retirement.Message.CannotRecruit>{0}是养老任务的客人，不能被招募。</LT.Retirement.Message.CannotRecruit>
@@ -53,17 +55,21 @@
   <LT.Debug.Retirement.ShowStatus>显示养老任务状态</LT.Debug.Retirement.ShowStatus>
   <LT.Debug.Retirement.NoTask>当前没有进行中的养老任务</LT.Debug.Retirement.NoTask>
   <LT.Debug.Retirement.CannotForce>当前无法强制发放：{0}</LT.Debug.Retirement.CannotForce>
-  <LT.Retirement.Reward.InheritanceOrBurialFee>遗产/安葬费</LT.Retirement.Reward.InheritanceOrBurialFee>
-  <LT.Retirement.Letter.DelayedReward.Label>来自{0}的遗产/安葬费</LT.Retirement.Letter.DelayedReward.Label>
-  <LT.Retirement.Letter.DelayedReward.Text>{0}送来了一批物资，感谢殖民地对{1}的照料，作为遗产/安葬费：\n\n{2}</LT.Retirement.Letter.DelayedReward.Text>
+  <LT.Retirement.Letter.DelayedRewardThanks.Label>来自{0}的谢礼</LT.Retirement.Letter.DelayedRewardThanks.Label>
+  <LT.Retirement.Letter.DelayedRewardThanks.Text>{0}送来了一批物资，附有感谢殖民地对{1}照料的留言以及物资清单：\n\n{2}</LT.Retirement.Letter.DelayedRewardThanks.Text>
+  <LT.Retirement.Letter.DelayedRewardInheritance.Label>来自{0}的遗产</LT.Retirement.Letter.DelayedRewardInheritance.Label>
+  <LT.Retirement.Letter.DelayedRewardInheritance.Text>{0}送来了{1}留下的遗产，作为安葬费与最后的心意：\n\n{2}</LT.Retirement.Letter.DelayedRewardInheritance.Text>
   <LT.Retirement.Letter.JoinOffer.Label>{0}请求加入殖民地</LT.Retirement.Letter.JoinOffer.Label>
-  <LT.Retirement.Letter.JoinOffer.Text>作为{1}的子女，{0}在离开殖民地后决定前来投奔，希望能加入你们，并会带来一部分财产。\n\n是否接纳？</LT.Retirement.Letter.JoinOffer.Text>
+  <LT.Retirement.Letter.JoinOffer.Text>{0}先前的暂住时光中对{1}印象很好，在安排完老人的后事后，希望加入{1}。\n\n是否接纳？</LT.Retirement.Letter.JoinOffer.Text>
   <LT.Retirement.JoinOffer.ViewPawn>查看{0}的角色面板</LT.Retirement.JoinOffer.ViewPawn>
-  <LT.Retirement.Letter.JoinAccepted.Label>{0}加入了殖民地</LT.Retirement.Letter.JoinAccepted.Label>
-  <LT.Retirement.Letter.JoinAccepted.Text>{0}正式成为了殖民者，并带来了一些财产。欢迎加入。</LT.Retirement.Letter.JoinAccepted.Text>
+  <LT.Retirement.Letter.JoinAccepted.Label>{0}加入</LT.Retirement.Letter.JoinAccepted.Label>
+  <LT.Retirement.Letter.JoinAccepted.Text>{0}带着自己的行李加入了{1}。</LT.Retirement.Letter.JoinAccepted.Text>
   <LT.Debug.Retirement.TriggerDelayedReward>立即触发延迟奖励</LT.Debug.Retirement.TriggerDelayedReward>
   <LT.Debug.Retirement.NoDelayedReward>当前没有等待发放的延迟奖励</LT.Debug.Retirement.NoDelayedReward>
   <LT.Debug.Retirement.DelayedRewardTriggered>已触发 {0} 个延迟奖励</LT.Debug.Retirement.DelayedRewardTriggered>
   <LT.Debug.Retirement.ForceJoinOffer>强制子女加入请求（下次结算）</LT.Debug.Retirement.ForceJoinOffer>
   <LT.Debug.Retirement.ForceJoinOfferMarked>已标记：下次成功结算时所有存活离图子女都会请求加入</LT.Debug.Retirement.ForceJoinOfferMarked>
+  <LT.Debug.Retirement.ForceLowMoodFailure>强制低心情失败</LT.Debug.Retirement.ForceLowMoodFailure>
+  <LT.Debug.Retirement.ForceLowMoodFailureDone>已触发低心情失败，并按已住天数留下住宿费</LT.Debug.Retirement.ForceLowMoodFailureDone>
+  <LT.Debug.Retirement.LowMoodNotReady>老人尚未到达，无法触发低心情失败</LT.Debug.Retirement.LowMoodNotReady>
 </LanguageData>

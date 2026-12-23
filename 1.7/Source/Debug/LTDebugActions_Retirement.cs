@@ -25,7 +25,8 @@ namespace LifespanTheory
                 MakeActionNode(category, "LT.Debug.Retirement.ForceStay", "Force stay completion", ForceStayComplete),
                 MakeActionNode(category, "LT.Debug.Retirement.ShowStatus", "Show retirement status", ShowStatus),
                 MakeActionNode(category, LTConstants.RetirementDebugTriggerDelayedRewardKey, "Trigger delayed reward now", TriggerDelayedReward),
-                MakeActionNode(category, LTConstants.RetirementDebugForceJoinOfferKey, "Force child join offer", ForceJoinOffer)
+                MakeActionNode(category, LTConstants.RetirementDebugForceJoinOfferKey, "Force child join offer", ForceJoinOffer),
+                MakeActionNode(category, LTConstants.RetirementDebugForceLowMoodFailureKey, "Force low-mood failure", ForceLowMoodFailure)
             };
         }
 
@@ -119,12 +120,13 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 调试：立即触发所有等待中的延迟奖励隐藏任务——把对应 QuestPart_Delay 的 delayTicks 压到 1，
-        /// 下一次任务 tick 即完成延迟并发起空投（用于免等 5–20 天验证奖励数值与 Letter）。
+        /// 调试：立即触发所有等待中的延迟奖励隐藏任务——把自定义低频计时 part 的 deadlineTick 清零并立即发送触发信号，
+        /// 由任务内 DropPods / QuestEnd 完成空投与结束（用于免等 5–20 天验证奖励数值与 Letter）。
         /// </summary>
         private static void TriggerDelayedReward()
         {
             int count = 0;
+            int now = Find.TickManager.TicksGame;
             List<Quest> quests = Find.QuestManager.ActiveQuestsListForReading;
             for (int i = 0; i < quests.Count; i++)
             {
@@ -137,10 +139,11 @@ namespace LifespanTheory
                 List<QuestPart> parts = quest.PartsListForReading;
                 for (int j = 0; j < parts.Count; j++)
                 {
-                    if (parts[j] is QuestPart_Delay { State: QuestPartState.Enabled } delay)
+                    if (parts[j] is QuestPart_LTRetirementDelayedReward delayed)
                     {
-                        delay.delayTicks = 1;
-                        count++;
+                        delayed.deadlineTick = 0;
+                        if (delayed.TryTrigger(now))
+                            count++;
                     }
                 }
             }
@@ -169,6 +172,27 @@ namespace LifespanTheory
             part.DebugForceJoinOffer();
             Messages.Message(LTConstants.RetirementDebugForceJoinOfferMarkedKey.Translate(),
                 MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        /// <summary>调试：立即按已住天数触发当前养老任务的低心情失败流程（验证住宿费、专属失败 Letter 与成员离图）。</summary>
+        private static void ForceLowMoodFailure()
+        {
+            LTRetirementQuestPart? part = LTRetirementUtility.FindActivePart();
+            if (part == null)
+            {
+                Messages.Message("LT.Debug.Retirement.NoTask".Translate(), MessageTypeDefOf.RejectInput, false);
+                return;
+            }
+            if (part.DebugForceLowMoodFailure())
+            {
+                Messages.Message(LTConstants.RetirementDebugForceLowMoodFailureDoneKey.Translate(),
+                    MessageTypeDefOf.NeutralEvent, false);
+            }
+            else
+            {
+                Messages.Message(LTConstants.RetirementDebugLowMoodNotReadyKey.Translate(),
+                    MessageTypeDefOf.RejectInput, false);
+            }
         }
     }
 }

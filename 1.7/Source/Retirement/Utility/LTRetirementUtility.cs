@@ -24,13 +24,13 @@ namespace LifespanTheory
 
         // ================= 任务与成员查找 =================
 
-        /// <summary>查找包含指定 pawn 的进行中养老任务 part。</summary>
+        /// <summary>查找包含指定 pawn 的进行中养老任务 part（只扫活跃任务，跳过历史任务）。</summary>
         public static LTRetirementQuestPart? FindActivePartForPawn(Pawn pawn)
         {
             if (pawn == null)
                 return null;
 
-            List<Quest> quests = Find.QuestManager.QuestsListForReading;
+            List<Quest> quests = Find.QuestManager.ActiveQuestsListForReading;
             for (int i = 0; i < quests.Count; i++)
             {
                 Quest quest = quests[i];
@@ -47,10 +47,10 @@ namespace LifespanTheory
             return null;
         }
 
-        /// <summary>查找当前进行中的养老任务 part（单实例，取第一个）。</summary>
+        /// <summary>查找当前进行中的养老任务 part（单实例，取第一个；只扫活跃任务，跳过历史任务）。</summary>
         public static LTRetirementQuestPart? FindActivePart()
         {
-            List<Quest> quests = Find.QuestManager.QuestsListForReading;
+            List<Quest> quests = Find.QuestManager.ActiveQuestsListForReading;
             for (int i = 0; i < quests.Count; i++)
             {
                 Quest quest = quests[i];

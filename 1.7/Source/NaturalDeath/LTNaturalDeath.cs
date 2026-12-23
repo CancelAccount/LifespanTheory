@@ -45,11 +45,11 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 任务放行（D49）：按原版范式遍历进行中任务的 QuestPart，找到实现标记接口且允许该 pawn 的 part。
+        /// 任务放行（D49）：遍历活跃任务（跳过历史任务）的 QuestPart，找到实现标记接口且允许该 pawn 的 part。
         /// </summary>
         public static bool IsQuestGuestAllowed(Pawn pawn)
         {
-            List<Quest> quests = Find.QuestManager.QuestsListForReading;
+            List<Quest> quests = Find.QuestManager.ActiveQuestsListForReading;
             for (int i = 0; i < quests.Count; i++)
             {
                 Quest quest = quests[i];

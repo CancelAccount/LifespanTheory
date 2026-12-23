@@ -17,6 +17,9 @@ namespace LifespanTheory
 
         private int nextCheckTick;
 
+        /// <summary>隐藏后续任务（子女加入 / 延迟奖励）的下次轮询 tick（降频到 TickLongInterval，不随主任务 250 tick 轮询）。</summary>
+        private int nextHiddenQuestPollTick;
+
         /// <summary>调试动作使用：本次生成绕过冷却与单实例检查（用完即复位）。</summary>
         public static bool DebugBypassOffer;
 
@@ -47,8 +50,16 @@ namespace LifespanTheory
             if (part != null)
                 part.Poll(now);
 
-            // M17（D121 / D123）：驱动隐藏子女加入任务（questPart 本身无 tick），检查窗口超时与失效引用。
-            LTRetirementUtility.PollJoinOffers(now);
+            // M17（D121 / D123 / D119）：驱动隐藏后续任务（子女加入请求、延迟奖励空投），
+            // 二者均不继承 QuestPartActivable、不依赖每 tick 的 QuestPartTick。
+            // 请求信按 disappearAtTick 准时隐藏，延迟空投允许最多滞后一个周期（5–20 天延迟无感知），
+            // 故统一降频到 TickLongInterval（2000 tick，约 0.8 游戏小时）；计时沿用 int（与 TicksGame 同类型）。
+            if (now >= nextHiddenQuestPollTick)
+            {
+                nextHiddenQuestPollTick = now + GenTicks.TickLongInterval;
+                LTRetirementUtility.PollJoinOffers(now);
+                LTRetirementUtility.PollDelayedRewards(now);
+            }
         }
 
         /// <summary>当前是否允许发放新养老任务：无进行中任务，且满足 5 天 + 上次实际持续时间冷却。</summary>

@@ -63,6 +63,11 @@ namespace LifespanTheory
         public float moodSum;
         public int moodCount;
 
+        // D126（M18）：低心情失败路径——到达时随机阈值，逗留期连续低于阈值累计时长。
+        public float lowMoodThreshold;
+        public int moodBelowTicks;
+        public int lastLowMoodCheckTick = -1;
+
         // ===== 非持久化瞬态 =====
         private HediffDef? pendingDeathCulpritDef;
         private int pendingDeathCulpritTick = -1;
@@ -224,6 +229,9 @@ namespace LifespanTheory
             Scribe_Values.Look(ref rewardSettled, "ltRetRewardSettled", false);
             Scribe_Values.Look(ref moodSum, "ltRetMoodSum", 0f);
             Scribe_Values.Look(ref moodCount, "ltRetMoodCount", 0);
+            Scribe_Values.Look(ref lowMoodThreshold, "ltRetLowMoodThreshold", 0f);
+            Scribe_Values.Look(ref moodBelowTicks, "ltRetMoodBelowTicks", 0);
+            Scribe_Values.Look(ref lastLowMoodCheckTick, "ltRetLastLowMoodCheckTick", -1);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
@@ -280,6 +288,10 @@ namespace LifespanTheory
             int now = Find.TickManager.TicksGame;
             arrived = true;
             arrivedTick = now;
+            // D126：到达时等概率抽取低心情失败阈值（25% / 30% / 35%），并重置连续计时基线。
+            lowMoodThreshold = LTConstants.RetirementLowMoodThresholds.RandomElement();
+            moodBelowTicks = 0;
+            lastLowMoodCheckTick = now;
             if (startTick <= 0)
                 startTick = now;
             Map? map = mapParent?.Map;
@@ -342,6 +354,11 @@ namespace LifespanTheory
 
             if (stayComplete && !elderDead && !leaveAuthorized)
                 leaveAuthorized = true;
+
+            // D126：低心情失败——仅在逗留期内累计老人连续低于阈值的时长，达到阈值时长即失败。
+            CheckLowMoodFailure(now);
+            if (settled)
+                return;
 
             // D83：首次自然/老年病死亡后复活 → 取消安葬、老人重新计入，后续再死亡按失败处理。
             if (elderDeathCounted && elder != null && !elder.Dead && !elder.Destroyed && !leftSafely.Contains(elder))

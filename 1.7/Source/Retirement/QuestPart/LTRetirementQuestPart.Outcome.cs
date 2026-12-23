@@ -86,15 +86,23 @@ namespace LifespanTheory
             Finish(QuestEndOutcome.Success);
         }
 
-        private void Fail(string reason)
+        /// <summary>
+        /// 任务失败（D57 / D126）：让剩余成员离图并结束为 Fail；默认发通用失败 Letter，
+        /// 低心情失败等特定路径可传入已翻译的自定义 Letter 文案（不结算好感、不调度延迟奖励与子女加入）。
+        /// </summary>
+        private void Fail(string reason, string? letterLabel = null, string? letterText = null)
         {
             if (settled)
                 return;
             failed = true;
             LTLogger.Warn(LTLogModule.Retirement, "养老任务失败：" + reason);
             PrepareRemainingMembersLeave();
-            SendLetter(LTConstants.RetirementLetterFailedLabelKey,
-                LTConstants.RetirementLetterFailedTextKey, LetterDefOf.NegativeEvent);
+            string elderLabel = LabelOf(elder);
+            string factionName = faction?.Name ?? string.Empty;
+            string label = letterLabel ?? LTConstants.RetirementLetterFailedLabelKey.Translate(elderLabel, factionName);
+            string text = letterText ?? LTConstants.RetirementLetterFailedTextKey.Translate(elderLabel, factionName);
+            Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.NegativeEvent,
+                elder != null ? new LookTargets(elder) : new LookTargets());
             Finish(QuestEndOutcome.Fail);
         }
 
@@ -217,7 +225,8 @@ namespace LifespanTheory
                 + $"已住/总天数={days:0.##}/{totalDays:0.##} 待离开={leaveAuthorized} 住满={stayComplete} "
                 + $"老人已死={elderDead} 首次寿终已用={elderDeathCounted} 安葬中={burialPending} "
                 + $"已派发离图={leaveDispatched.Count} 已离图={leftSafely.Count} 已招募={recruited.Count} 失败={failed} "
-                + $"平均心情={normAvg:0.###}(样本{moodCount}) 奖励基准={baseValue:0.#} 强制加入={debugForceJoinOffer} 冷却={next}";
+                + $"平均心情={normAvg:0.###}(样本{moodCount}) 奖励基准={baseValue:0.#} 强制加入={debugForceJoinOffer} "
+                + $"低心情={moodBelowTicks}/{LTConstants.RetirementLowMoodFailTicks} 低心情阈值={lowMoodThreshold:0.##} 冷却={next}";
         }
     }
 }

@@ -213,10 +213,11 @@ namespace LifespanTheory
         /// <summary>接受子女加入时额外带入财产占奖励基准价值的比例（D122 草案）。</summary>
         public const float RetirementJoinPropertyRatio = 0.5f;
 
-        /// <summary>奖励与子女加入相关文案 Keyed。</summary>
-        public const string RetirementRewardInheritanceKey = "LT.Retirement.Reward.InheritanceOrBurialFee";
-        public const string RetirementLetterDelayedRewardLabelKey = "LT.Retirement.Letter.DelayedReward.Label";
-        public const string RetirementLetterDelayedRewardTextKey = "LT.Retirement.Letter.DelayedReward.Text";
+        /// <summary>D127：延迟奖励抵达 Letter 按完成结局区分文案——老人活着离开用「感谢/谢礼」，老人身故用「遗产/安葬费」。</summary>
+        public const string RetirementLetterDelayedRewardThanksLabelKey = "LT.Retirement.Letter.DelayedRewardThanks.Label";
+        public const string RetirementLetterDelayedRewardThanksTextKey = "LT.Retirement.Letter.DelayedRewardThanks.Text";
+        public const string RetirementLetterDelayedRewardInheritanceLabelKey = "LT.Retirement.Letter.DelayedRewardInheritance.Label";
+        public const string RetirementLetterDelayedRewardInheritanceTextKey = "LT.Retirement.Letter.DelayedRewardInheritance.Text";
         public const string RetirementLetterJoinOfferLabelKey = "LT.Retirement.Letter.JoinOffer.Label";
         public const string RetirementLetterJoinOfferTextKey = "LT.Retirement.Letter.JoinOffer.Text";
         public const string RetirementJoinOfferViewPawnKey = "LT.Retirement.JoinOffer.ViewPawn";
@@ -229,6 +230,24 @@ namespace LifespanTheory
         public const string RetirementDebugDelayedRewardTriggeredKey = "LT.Debug.Retirement.DelayedRewardTriggered";
         public const string RetirementDebugForceJoinOfferKey = "LT.Debug.Retirement.ForceJoinOffer";
         public const string RetirementDebugForceJoinOfferMarkedKey = "LT.Debug.Retirement.ForceJoinOfferMarked";
+
+        // ==== 05 养老任务低心情失败路径（M18：D126，仿皇权招待任务心情阈值失败） ====
+
+        /// <summary>D126：老人连续心情低于阈值的候选阈值（25% / 30% / 35%，到达时等概率随机抽取）。</summary>
+        public static readonly float[] RetirementLowMoodThresholds = { 0.25f, 0.30f, 0.35f };
+
+        /// <summary>D126：老人连续低于阈值多久（tick）触发失败，对齐原版招待任务 40000 tick（约 16.7 小时）。</summary>
+        public const int RetirementLowMoodFailTicks = 40000;
+
+        /// <summary>D126：低心情失败时按已住天数留下的住宿费市场价值（每天，草案待实测调优）。</summary>
+        public const float RetirementLowMoodLodgingFeePerDay = 10f;
+
+        /// <summary>D126：低心情失败 Letter 与调试动作文案 Keyed。</summary>
+        public const string RetirementLetterLowMoodFailedLabelKey = "LT.Retirement.Letter.LowMoodFailed.Label";
+        public const string RetirementLetterLowMoodFailedTextKey = "LT.Retirement.Letter.LowMoodFailed.Text";
+        public const string RetirementDebugForceLowMoodFailureKey = "LT.Debug.Retirement.ForceLowMoodFailure";
+        public const string RetirementDebugForceLowMoodFailureDoneKey = "LT.Debug.Retirement.ForceLowMoodFailureDone";
+        public const string RetirementDebugLowMoodNotReadyKey = "LT.Debug.Retirement.LowMoodNotReady";
 
         /// <summary>
         /// Humans Alien Races 的程序集名前缀（AlienRace.dll）。

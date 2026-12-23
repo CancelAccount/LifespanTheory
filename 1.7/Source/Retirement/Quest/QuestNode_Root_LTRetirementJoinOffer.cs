@@ -40,7 +40,7 @@ namespace LifespanTheory
                 windowTicks = windowTicks,
                 deadlineTick = Find.TickManager.TicksGame + windowTicks,
                 propertyValue = slate.Get<float>("propertyValue"),
-                elderName = slate.Get<string>("elderName", string.Empty)
+                colonyName = slate.Get<string>("colonyName", string.Empty)
             };
             quest.AddPart(part);
         }

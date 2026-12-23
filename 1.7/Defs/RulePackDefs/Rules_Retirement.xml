@@ -23,7 +23,7 @@
         <!-- ===== 共享子词池 ===== -->
         <li>ltret_elder_epithet->aged</li>
         <li>ltret_elder_epithet->white-haired</li>
-        <li>ltret_elder_epithet->slow-stepping</li>
+        <li>ltret_elder_epithet->very old</li>
         <li>ltret_elder_epithet->weathered</li>
         <li>ltret_elder_epithet->taciturn</li>
         <li>ltret_elder_epithet->world-weary</li>
@@ -44,16 +44,18 @@
         <li>ltret_request->want to rest at [map_definite] for [questDurationTicks_duration]</li>
         <li>ltret_request->plan to rest at [map_definite] for [questDurationTicks_duration]</li>
 
-        <li>ltret_promise->All they ask for is a comfortable bed, three meals a day and a little company</li>
-        <li>ltret_promise->They say they will stay out of the colony's daily routine as much as they can</li>
-        <li>ltret_promise->[elderName] makes it clear that they can no longer handle any work, but will not be much trouble</li>
+        <li>ltret_promise->[elderName] says all they ask for is a comfortable bed, three meals a day and a little company</li>
+        <li>ltret_promise->[elderName] says they will stay out of the colony's daily routine as much as they can</li>
 
-        <li>ltret_ending(childrenCount==0)->[elderName] knows their time is short. If one day they fall asleep and never wake again, [elderPossessive] will bequeaths part of the estate to [map_definite] for burial.</li>
+        <li>ltret_ending(childrenCount==0)->[elderName] knows their time is short. If one day they never wake again, [elderPossessive] will bequeaths part of the estate to [map_definite] for burial.</li>
         <li>ltret_ending(childrenCount>=1)->If the elder passes peacefully in [map_definite], their children will handle the funeral arrangements and pay a reward after returning to [faction_name].</li>
 
+        <!-- ===== 任务末尾声明（独立后缀占位符，由 questDescription 在 [ltret_scene] 后拼接；高心情好感提示仿皇权招待任务） ===== -->
+        <li>ltret_footerNotice->[elderName] will not do any work.\n\n[elderName] is grateful for good care: if you keep the elder happy during the stay, you will gain goodwill with [faction_name] as well as a thank-you gift from [elderName].</li>
+
         <!-- ===== 子女说明（按计划子女数） ===== -->
-        <li>ltret_childrenText(childrenCount==1)->One adult child will accompany them and offer what help they can.</li>
-        <li>ltret_childrenText(childrenCount>=2)->[childrenCount] adult children will accompany them and offer what help they can.</li>
+        <li>ltret_childrenText(childrenCount==1)->One child will accompany them and offer what help they can.</li>
+        <li>ltret_childrenText(childrenCount>=2)->[childrenCount] children will accompany them and offer what help they can.</li>
         <li>ltret_childrenText(childrenCount==0)->The elder will come alone.</li>
 
         <!-- ===== 介绍引子与模板（均引用老人名） ===== -->

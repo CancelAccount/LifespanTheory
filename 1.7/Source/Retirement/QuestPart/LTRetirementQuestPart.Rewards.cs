@@ -78,6 +78,8 @@ namespace LifespanTheory
             slate.Set("faction", faction);
             slate.Set("factionName", faction.Name);
             slate.Set("elderName", LabelOf(elder));
+            // D127：记录完成时老人是否已身故，决定抵达 Letter 用「遗产」还是「谢礼/感谢」文案。
+            slate.Set("elderPassedAway", elderDead);
 
             Quest? subQuest = QuestUtility.GenerateQuestAndMakeAvailable(def, slate);
             if (subQuest == null)
@@ -134,7 +136,8 @@ namespace LifespanTheory
             slate.Set("joinPawns", requesters);
             slate.Set("propertyValue", propertyValue);
             slate.Set("windowTicks", windowTicks);
-            slate.Set("elderName", LabelOf(elder));
+            // JoinOffer / JoinAccepted 文案中的 {1} 为接受子女的殖民地名称（地图据点名，回退玩家派系名）。
+            slate.Set("colonyName", mapParent?.Label ?? Faction.OfPlayer.Name);
 
             Quest? subQuest = QuestUtility.GenerateQuestAndMakeAvailable(def, slate);
             if (subQuest == null)

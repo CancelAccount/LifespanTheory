@@ -5,6 +5,6 @@
     <li>questName->[ltret_name_title]</li>
   </LT_Retirement.questNameRules.rulesStrings>
   <LT_Retirement.questDescriptionRules.rulesStrings>
-    <li>questDescription->[ltret_scene]</li>
+    <li>questDescription->[ltret_scene]\n\n[ltret_footerNotice]</li>
   </LT_Retirement.questDescriptionRules.rulesStrings>
 </LanguageData>

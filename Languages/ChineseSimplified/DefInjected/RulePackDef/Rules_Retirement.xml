@@ -13,7 +13,7 @@
     <!-- ===== 共享子词池 ===== -->
     <li>ltret_elder_epithet->年迈的</li>
     <li>ltret_elder_epithet->白发苍苍的</li>
-    <li>ltret_elder_epithet->步履蹒跚的</li>
+    <li>ltret_elder_epithet->垂垂老矣的</li>
     <li>ltret_elder_epithet->久经风霜的</li>
     <li>ltret_elder_epithet->沉默寡言的</li>
     <li>ltret_elder_epithet->饱经沧桑的</li>
@@ -21,7 +21,7 @@
     <li>ltret_origin->来自[faction_name]</li>
     <li>ltret_origin->自[faction_name]远道而来</li>
     <li>ltret_origin->从[faction_name]的定居点辗转至此</li>
-    <li>ltret_origin->离开[faction_name]后一路漂泊</li>
+    <li>ltret_origin->离开[faction_name]后一路旅行</li>
 
     <li>ltret_reason->[elderPronoun]想离开故居的喧嚣，寻觅一个平静的地方</li>
     <li>ltret_reason->[elderPronoun]不愿直到垂暮也未曾离开家乡</li>
@@ -34,16 +34,18 @@
     <li>ltret_request->想在[map_definite]休息[questDurationTicks_duration]</li>
     <li>ltret_request->打算在[map_definite]歇脚[questDurationTicks_duration]</li>
 
-    <li>ltret_promise->老人只求一张舒适的床、一日三餐和些许陪伴</li>
-    <li>ltret_promise->老人说会尽量不打扰殖民地的日常</li>
-    <li>ltret_promise->[elderName]表明自己无法胜任什么工作了，但不会添什么麻烦</li>
+    <li>ltret_promise->[elderName]说只求一张舒适的床、一日三餐和些许陪伴</li>
+    <li>ltret_promise->[elderName]说会尽量不打扰殖民地的日常</li>
 
-    <li>ltret_ending(childrenCount==0)->[elderName]知道自己时日无多，若哪一天睡着后再没有醒来，[elderPossessive]遗嘱会留一部分财产给[map_definite]用于安葬。</li>
+    <li>ltret_ending(childrenCount==0)->[elderName]知道自己时日无多，若某日再没有醒来，[elderPossessive]遗嘱会留一部分财产给[map_definite]用于安葬。</li>
     <li>ltret_ending(childrenCount>=1)->若老人在[map_definite]善终，子女会帮忙处理后事并在回到[faction_name]后支付报酬。</li>
 
+    <!-- ===== 任务末尾声明（独立后缀占位符，由 questDescription 在 [ltret_scene] 后拼接；高心情好感提示仿皇权招待任务） ===== -->
+    <li>ltret_footerNotice->[elderName]不会做任何工作。\n\n[elderName]感激良好的照料：若在任务期间保证老人幸福，可获得[faction_name]的好感，以及[elderName]的谢礼。</li>
+
     <!-- ===== 子女说明（按计划子女数） ===== -->
-    <li>ltret_childrenText(childrenCount==1)->届时将有一名成年子女随行，并可以提供力所能及的帮助。</li>
-    <li>ltret_childrenText(childrenCount>=2)->届时将有[childrenCount]名成年子女随行，并可以提供力所能及的帮助。</li>
+    <li>ltret_childrenText(childrenCount==1)->届时将有一名子女随行，并可以提供力所能及的帮助。</li>
+    <li>ltret_childrenText(childrenCount>=2)->届时将有[childrenCount]名子女随行，并可以提供力所能及的帮助。</li>
     <li>ltret_childrenText(childrenCount==0)->老人将独自前来。</li>
 
     <!-- ===== 介绍引子与模板（均引用老人名） ===== -->
@@ -57,5 +59,7 @@
     <li>ltret_scene->你收到来自[elderName]的消息。[ltret_request]，[ltret_reason]，[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
     <li>ltret_scene->[elderName]发来一封通讯：一位[ltret_elder_epithet]老人[ltret_origin]，[ltret_reason]，[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
     <li>ltret_scene->[elderName]寄来了一封信件——这位[ltret_elder_epithet]老人[ltret_origin]。[ltret_reason]，并[ltret_request]。[ltret_childrenText]\n\n[ltret_promise]。[ltret_ending]</li>
+
+    
   </LifespanTheory_RetirementShared.rulePack.rulesStrings>
 </LanguageData>

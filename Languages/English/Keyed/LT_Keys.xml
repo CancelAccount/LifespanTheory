@@ -39,8 +39,10 @@
   <LT.Retirement.Letter.Arrived.Text>{0} ({1}) asks to stay with the colony for a while. Please provide a bed, food, suitable warmth and some company for their final days.</LT.Retirement.Letter.Arrived.Text>
   <LT.Retirement.Letter.Completed.Label>Retirement quest completed</LT.Retirement.Letter.Completed.Label>
   <LT.Retirement.Letter.Completed.Text>{0} spent their final days in the colony. The kindness shown by you was returned with gratitude from {1}.</LT.Retirement.Letter.Completed.Text>
-  <LT.Retirement.Letter.Failed.Label>Retirement quest failed</LT.Retirement.Letter.Failed.Label>
-  <LT.Retirement.Letter.Failed.Text>The retirement quest could not be completed: {0}. The guests from {1} will leave on their own.</LT.Retirement.Letter.Failed.Text>
+  <LT.Retirement.Letter.Failed.Label>Quest failed</LT.Retirement.Letter.Failed.Label>
+  <LT.Retirement.Letter.Failed.Text>The quest could not be completed: {0}. The guests from {1} will leave on their own.</LT.Retirement.Letter.Failed.Text>
+  <LT.Retirement.Letter.LowMoodFailed.Label>Quest failed: {0} left early</LT.Retirement.Letter.LowMoodFailed.Label>
+  <LT.Retirement.Letter.LowMoodFailed.Text>{0} was unhappy during their stay and decided to leave early. Before leaving, {0} left property worth about {2} silver at the colony as a lodging fee.</LT.Retirement.Letter.LowMoodFailed.Text>
   <LT.Retirement.Letter.Neutral.Label>Retirement quest ended</LT.Retirement.Letter.Neutral.Label>
   <LT.Retirement.Letter.Neutral.Text>{0} was recruited. The retirement quest ended neutrally and no goodwill is settled.</LT.Retirement.Letter.Neutral.Text>
   <LT.Retirement.Message.CannotRecruit>{0} is a guest of the retirement quest and cannot be recruited.</LT.Retirement.Message.CannotRecruit>
@@ -53,17 +55,21 @@
   <LT.Debug.Retirement.ShowStatus>Show retirement quest status</LT.Debug.Retirement.ShowStatus>
   <LT.Debug.Retirement.NoTask>There is no active retirement quest.</LT.Debug.Retirement.NoTask>
   <LT.Debug.Retirement.CannotForce>Cannot force start now: {0}</LT.Debug.Retirement.CannotForce>
-  <LT.Retirement.Reward.InheritanceOrBurialFee>Inheritance or burial fee</LT.Retirement.Reward.InheritanceOrBurialFee>
-  <LT.Retirement.Letter.DelayedReward.Label>Inheritance or burial fee from {0}</LT.Retirement.Letter.DelayedReward.Label>
-  <LT.Retirement.Letter.DelayedReward.Text>{0} has sent a shipment in gratitude for the care given to {1}, as an inheritance or burial fee:\n\n{2}</LT.Retirement.Letter.DelayedReward.Text>
+  <LT.Retirement.Letter.DelayedRewardThanks.Label>Thank-you gift from {0}</LT.Retirement.Letter.DelayedRewardThanks.Label>
+  <LT.Retirement.Letter.DelayedRewardThanks.Text>{0} has sent a shipment of supplies in gratitude for the care given to {1}:\n\n{2}</LT.Retirement.Letter.DelayedRewardThanks.Text>
+  <LT.Retirement.Letter.DelayedRewardInheritance.Label>Inheritance from {0}</LT.Retirement.Letter.DelayedRewardInheritance.Label>
+  <LT.Retirement.Letter.DelayedRewardInheritance.Text>{0} has sent the inheritance {1} left behind, as a burial fee and a final token of gratitude:\n\n{2}</LT.Retirement.Letter.DelayedRewardInheritance.Text>
   <LT.Retirement.Letter.JoinOffer.Label>{0} asks to join the colony</LT.Retirement.Letter.JoinOffer.Label>
-  <LT.Retirement.Letter.JoinOffer.Text>As the child of {1}, {0} has decided to come back after leaving the colony and hopes to join you. They will bring some property with them.\n\nWill you accept?</LT.Retirement.Letter.JoinOffer.Text>
+  <LT.Retirement.Letter.JoinOffer.Text>During their stay, {0} was impressed by {1} and, after settling the elder's affairs, hopes to join {1}.\n\nWill you accept?</LT.Retirement.Letter.JoinOffer.Text>
   <LT.Retirement.JoinOffer.ViewPawn>View {0}'s character panel</LT.Retirement.JoinOffer.ViewPawn>
-  <LT.Retirement.Letter.JoinAccepted.Label>{0} joined the colony</LT.Retirement.Letter.JoinAccepted.Label>
-  <LT.Retirement.Letter.JoinAccepted.Text>{0} has become a colonist and brought some property along. Welcome!</LT.Retirement.Letter.JoinAccepted.Text>
+  <LT.Retirement.Letter.JoinAccepted.Label>{0} joined</LT.Retirement.Letter.JoinAccepted.Label>
+  <LT.Retirement.Letter.JoinAccepted.Text>{0} arrived with their belongings and joined {1}.</LT.Retirement.Letter.JoinAccepted.Text>
   <LT.Debug.Retirement.TriggerDelayedReward>Trigger delayed reward now</LT.Debug.Retirement.TriggerDelayedReward>
   <LT.Debug.Retirement.NoDelayedReward>No pending delayed reward.</LT.Debug.Retirement.NoDelayedReward>
   <LT.Debug.Retirement.DelayedRewardTriggered>Triggered {0} delayed reward(s).</LT.Debug.Retirement.DelayedRewardTriggered>
   <LT.Debug.Retirement.ForceJoinOffer>Force child join offer (next settlement)</LT.Debug.Retirement.ForceJoinOffer>
   <LT.Debug.Retirement.ForceJoinOfferMarked>Marked: all eligible children will request to join at the next successful settlement.</LT.Debug.Retirement.ForceJoinOfferMarked>
+  <LT.Debug.Retirement.ForceLowMoodFailure>Force low-mood failure</LT.Debug.Retirement.ForceLowMoodFailure>
+  <LT.Debug.Retirement.ForceLowMoodFailureDone>Low-mood failure triggered; a lodging fee was left based on days stayed.</LT.Debug.Retirement.ForceLowMoodFailureDone>
+  <LT.Debug.Retirement.LowMoodNotReady>The elder has not arrived yet; low-mood failure cannot be triggered.</LT.Debug.Retirement.LowMoodNotReady>
 </LanguageData>

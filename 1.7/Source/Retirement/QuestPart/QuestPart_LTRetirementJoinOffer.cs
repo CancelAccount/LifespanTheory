@@ -28,8 +28,8 @@ namespace LifespanTheory
         /// <summary>接受加入时额外带入的财产市场价值基准（D122：奖励基准 × 比例）。</summary>
         public float propertyValue;
 
-        /// <summary>老人短名，用于加入请求 Letter 文案。</summary>
-        public string elderName = string.Empty;
+        /// <summary>殖民地 / 据点名称（D127 起），用于加入请求与加入成功 Letter 文案中的 {1}。</summary>
+        public string colonyName = string.Empty;
 
         /// <summary>D123：隐藏任务 Ongoing 期间保留待处理子女，防止被 WorldPawnGC 回收。</summary>
         public override bool QuestPartReserves(Pawn p)
@@ -63,7 +63,7 @@ namespace LifespanTheory
                     continue;
 
                 string label = LTConstants.RetirementLetterJoinOfferLabelKey.Translate(pawn.LabelShort);
-                string text = LTConstants.RetirementLetterJoinOfferTextKey.Translate(pawn.LabelShort, elderName);
+                string text = LTConstants.RetirementLetterJoinOfferTextKey.Translate(pawn.LabelShort, colonyName);
                 ChoiceLetter_LTRetirementJoinOffer letter = (ChoiceLetter_LTRetirementJoinOffer)LetterMaker.MakeLetter(
                     label, text, letterDef, relatedFaction: null, quest: quest);
                 letter.pawn = pawn;
@@ -124,7 +124,7 @@ namespace LifespanTheory
             }
 
             string label = LTConstants.RetirementLetterJoinAcceptedLabelKey.Translate(pawn.LabelShort);
-            string text = LTConstants.RetirementLetterJoinAcceptedTextKey.Translate(pawn.LabelShort);
+            string text = LTConstants.RetirementLetterJoinAcceptedTextKey.Translate(pawn.LabelShort, colonyName);
             Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.PositiveEvent, new LookTargets(pawn), null, quest);
             LTLogger.Msg(LTLogModule.Retirement,
                 $"子女 {pawn.LabelShort} 接受加入请求：入场={arrived}，额外财产基准={propertyValue:0.#}。");
@@ -245,34 +245,12 @@ namespace LifespanTheory
             }
         }
 
-        /// <summary>
-        /// D122：按 propertyValue 生成 Reward_ItemsStandard 物品包，放在子女入场落点附近地面；
-        /// 生成结果为空时跳过不报错；物品堆叠 / 占位按原版 GenPlace 处理。
-        /// </summary>
+        /// <summary>D122：按 propertyValue 在子女入场落点附近生成 Reward_ItemsStandard 物品包（与 D126 住宿费共用工具）。</summary>
         private void SpawnJoinProperty(Pawn pawn)
         {
-            if (propertyValue <= 0f || pawn == null || !pawn.Spawned)
+            if (propertyValue <= 0f || pawn == null || !pawn.Spawned || pawn.Map == null)
                 return;
-
-            ThingSetMakerParams parms = new ThingSetMakerParams
-            {
-                totalMarketValueRange = new FloatRange(propertyValue, propertyValue),
-                qualityGenerator = QualityGenerator.Reward
-            };
-            List<Thing> items = ThingSetMakerDefOf.Reward_ItemsStandard.root.Generate(parms);
-            if (items == null || items.Count == 0)
-                return;
-
-            IntVec3 cell = pawn.Position;
-            Map map = pawn.Map;
-            for (int i = 0; i < items.Count; i++)
-            {
-                Thing item = items[i];
-                if (item == null || item.Destroyed)
-                    continue;
-                if (!GenPlace.TryPlaceThing(item, cell, map, ThingPlaceMode.Near) && !item.Destroyed)
-                    GenSpawn.Spawn(item, cell, map);
-            }
+            LTRetirementUtility.SpawnItemPackNear(pawn.Map, pawn.Position, propertyValue, "子女加入额外财产");
         }
 
         // ================= 存档 =================
@@ -285,7 +263,7 @@ namespace LifespanTheory
             Scribe_Values.Look(ref deadlineTick, "ltRetJoinDeadlineTick", 0);
             Scribe_Values.Look(ref windowTicks, "ltRetJoinWindowTicks", 0);
             Scribe_Values.Look(ref propertyValue, "ltRetJoinPropertyValue", 0f);
-            Scribe_Values.Look(ref elderName, "ltRetJoinElderName", string.Empty);
+            Scribe_Values.Look(ref colonyName, "ltRetJoinColonyName", string.Empty);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 if (pending == null)

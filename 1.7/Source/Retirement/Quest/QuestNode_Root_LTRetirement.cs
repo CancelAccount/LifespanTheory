@@ -60,11 +60,11 @@ namespace LifespanTheory
             slate.Set<Faction>("faction", pool.faction, false);
             slate.Set<Map>("map", map, false);
 
-            // D108 / D120：任务面板报酬区显示「遗产/安葬费」（自定义 Reward 替换原版 Reward_PossibleFutureReward），
-            // 实际发放由 LTRetirementQuestPart.Complete 调度的隐藏延迟奖励任务执行。
+            // D108 / D127：任务面板报酬区沿用原版 Reward_PossibleFutureReward 显示“未知报酬”（本地化由原版提供）；
+            // 实际发放由 LTRetirementQuestPart.Complete 调度的隐藏延迟奖励任务执行，抵达信按结局区分谢礼 / 遗产。
             QuestPart_Choice rewardChoice = quest.RewardChoice(null, null);
             QuestPart_Choice.Choice rewardEntry = new QuestPart_Choice.Choice();
-            rewardEntry.rewards.Add(new Reward_LTRetirementFutureReward());
+            rewardEntry.rewards.Add(new Reward_PossibleFutureReward());
             rewardChoice.choices.Add(rewardEntry);
 
             // 预先创建并加入缓存（QuestManager 在 Add 时缓存 ExtraFaction part）；

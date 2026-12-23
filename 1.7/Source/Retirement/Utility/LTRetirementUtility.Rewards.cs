@@ -34,6 +34,31 @@ namespace LifespanTheory
         }
 
         /// <summary>
+        /// 轮询进行中的隐藏延迟奖励任务（QuestPart_LTRetirementDelayedReward），
+        /// 由 LTRetirementComponent 每 TickLongInterval（2000 tick）调用：到期且存在玩家家园地图后
+        /// 发送触发信号，由任务内已有 QuestPart_DropPods 与 QuestPart_QuestEnd 完成空投与结束。
+        /// </summary>
+        public static void PollDelayedRewards(int now)
+        {
+            List<Quest> quests = Find.QuestManager.ActiveQuestsListForReading;
+            for (int i = quests.Count - 1; i >= 0; i--)
+            {
+                Quest quest = quests[i];
+                if (quest == null || quest.State != QuestState.Ongoing || quest.root == null)
+                    continue;
+                if (quest.root.defName != LTConstants.RetirementDelayedRewardQuestDefName)
+                    continue;
+
+                List<QuestPart> parts = quest.PartsListForReading;
+                for (int j = parts.Count - 1; j >= 0; j--)
+                {
+                    if (parts[j] is QuestPart_LTRetirementDelayedReward delayed)
+                        delayed.TryTrigger(now);
+                }
+            }
+        }
+
+        /// <summary>
         /// D122：接受加入的子女入场。优先按原版 EdgeWalkIn 从地图边缘步行入场，
         /// 失败时退回随机可行走边缘格 / 贸易落点；极端异常时把未入场的子女退回世界 pawn 避免丢失。
         /// </summary>
@@ -73,7 +98,7 @@ namespace LifespanTheory
             if (pawn.Spawned)
                 return;
 
-            IncidentParms parms = new IncidentParms
+            IncidentParms parms = new()
             {
                 target = map,
                 spawnCenter = IntVec3.Invalid
@@ -92,6 +117,35 @@ namespace LifespanTheory
                 ? edgeCell
                 : DropCellFinder.TradeDropSpot(map);
             GenSpawn.Spawn(pawn, cell, map);
+        }
+
+        /// <summary>
+        /// D122 / D126：按固定市场价值生成 Reward_ItemsStandard 物资包并散落到指定地图格附近地面；
+        /// 子女加入带入财产与低心情失败住宿费共用。生成结果为空时跳过不报错。
+        /// </summary>
+        public static void SpawnItemPackNear(Map map, IntVec3 cell, float marketValue, string logContext)
+        {
+            if (map == null || marketValue <= 0f)
+                return;
+
+            ThingSetMakerParams parms = new()
+            {
+                totalMarketValueRange = new FloatRange(marketValue, marketValue),
+                qualityGenerator = QualityGenerator.Reward
+            };
+            List<Thing> items = ThingSetMakerDefOf.Reward_ItemsStandard.root.Generate(parms);
+            if (items == null || items.Count == 0)
+                return;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                Thing item = items[i];
+                if (item == null || item.Destroyed)
+                    continue;
+                if (!GenPlace.TryPlaceThing(item, cell, map, ThingPlaceMode.Near) && !item.Destroyed)
+                    GenSpawn.Spawn(item, cell, map);
+            }
+            LTLogger.Msg(LTLogModule.Retirement, $"{logContext}：生成 {items.Count} 件物资（市场价值 {marketValue:0.#}）。");
         }
     }
 }
