@@ -55,11 +55,12 @@ namespace LifespanTheory
         /// <summary>
         /// 创建延迟奖励隐藏后续任务：来源派系已灭亡或隐藏时跳过（D119）；
         /// 价值区间为基准价值 × 0.7–1.3，任务生成即接受（Initiate），延迟到点后空投并结束。
+        /// D130：返回延迟计时 part，供子女加入请求在其触发的同一 tick 发信（无可用延迟奖励时返回 null）。
         /// </summary>
-        private void ScheduleDelayedReward(float baseValue)
+        private QuestPart_LTRetirementDelayedReward? ScheduleDelayedReward(float baseValue)
         {
             if (quest == null || faction == null || faction.defeated || faction.Hidden)
-                return;
+                return null;
 
             QuestScriptDef? def = DefDatabase<QuestScriptDef>.GetNamedSilentFail(
                 LTConstants.RetirementDelayedRewardQuestDefName);
@@ -67,7 +68,7 @@ namespace LifespanTheory
             {
                 LTLogger.Warn(LTLogModule.Retirement,
                     "缺少延迟奖励 QuestScriptDef：" + LTConstants.RetirementDelayedRewardQuestDefName);
-                return;
+                return null;
             }
 
             FloatRange valueRange = new FloatRange(
@@ -85,24 +86,36 @@ namespace LifespanTheory
             if (subQuest == null)
             {
                 LTLogger.Warn(LTLogModule.Retirement, "延迟奖励后续任务生成失败。");
-                return;
+                return null;
             }
             subQuest.parent = quest;
             subQuest.Accept(null);
+
+            QuestPart_LTRetirementDelayedReward? delayedPart =
+                subQuest.GetFirstPartOfType<QuestPart_LTRetirementDelayedReward>();
+            if (delayedPart == null)
+            {
+                LTLogger.Warn(LTLogModule.Retirement,
+                    "延迟奖励后续任务缺少 QuestPart_LTRetirementDelayedReward，子女加入请求不等待奖励。");
+                return null;
+            }
+
             LTLogger.Msg(LTLogModule.Retirement,
                 $"延迟奖励后续任务已创建：价值区间 {valueRange.min:0.#}–{valueRange.max:0.#}，"
                 + $"来源派系 {faction.Name}，延迟 {LTConstants.RetirementDelayedRewardMinDays}–"
                 + $"{LTConstants.RetirementDelayedRewardMaxDays} 天。");
+            return delayedPart;
         }
 
         // ================= 子女加入请求（D121–D123 / D125） =================
 
         /// <summary>
         /// 对每名存活、未销毁、未被招募且已安全离图的子女按平均心情独立判定是否请求加入（D121）；
-        /// 有请求者时创建隐藏加入任务并由 QuestPart_LTRetirementJoinOffer 保留世界 pawn 防 GC（D123），
-        /// 随后在隐藏任务 Ongoing 后发送自定义 ChoiceLetter 信件请求（D125）。
+        /// 有请求者时创建隐藏加入任务并由 QuestPart_LTRetirementJoinOffer 保留世界 pawn 防 GC（D123）；
+        /// D130：默认不立即发信，而是把隐藏加入任务挂到延迟奖励 part 上，等奖励空投触发的同一 tick 再发请求信；
+        /// 无法创建延迟奖励（来源派系失效 / 生成失败）时回退为结算时立即发信。
         /// </summary>
-        private void ScheduleJoinOffer(float normAvg, float baseValue)
+        private void ScheduleJoinOffer(float normAvg, float baseValue, QuestPart_LTRetirementDelayedReward? delayedReward)
         {
             if (quest == null || children.Count == 0)
                 return;
@@ -154,10 +167,20 @@ namespace LifespanTheory
                 LTLogger.Warn(LTLogModule.Retirement, "子女加入请求后续任务缺少 QuestPart_LTRetirementJoinOffer。");
                 return;
             }
-            offer.SendOfferLetters();
-            LTLogger.Msg(LTLogModule.Retirement,
-                $"子女加入请求已发出：{requesters.Count} 名（决定窗口 {LTConstants.RetirementJoinOfferWindowHours} 小时，"
-                + $"额外财产基准 {propertyValue:0.#}）。");
+            if (delayedReward != null)
+            {
+                delayedReward.joinOfferQuest = subQuest;
+                LTLogger.Msg(LTLogModule.Retirement,
+                    $"子女加入请求已暂存：{requesters.Count} 名（等待与延迟奖励同时发出，"
+                    + $"决定窗口 {LTConstants.RetirementJoinOfferWindowHours} 小时，额外财产基准 {propertyValue:0.#}）。");
+            }
+            else
+            {
+                offer.SendOfferLetters();
+                LTLogger.Msg(LTLogModule.Retirement,
+                    $"子女加入请求已立即发出：{requesters.Count} 名（无延迟奖励可联动，"
+                    + $"决定窗口 {LTConstants.RetirementJoinOfferWindowHours} 小时，额外财产基准 {propertyValue:0.#}）。");
+            }
         }
     }
 }

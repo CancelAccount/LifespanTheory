@@ -26,6 +26,9 @@ namespace LifespanTheory
         /// <summary>请求窗口时长（tick），发送 Letter 时用于 StartTimeout。</summary>
         public int windowTicks;
 
+        /// <summary>D130：请求信是否已发出；等待与延迟奖励同时触发期间为 false，此时不计算 24 小时决定窗口。</summary>
+        public bool offerSent;
+
         /// <summary>接受加入时额外带入的财产市场价值基准（D122：奖励基准 × 比例）。</summary>
         public float propertyValue;
 
@@ -43,11 +46,17 @@ namespace LifespanTheory
         /// <summary>
         /// 为全部待处理子女发送加入请求 ChoiceLetter（须在隐藏任务已接受为 Ongoing 后调用）：
         /// 提供查看角色面板 / 接受 / 拒绝 / 推迟，24 小时超时与隐藏任务窗口一致（D128）。
+        /// D130：由延迟奖励 part 在空投触发的同一 tick 调用，deadlineTick 从发信时刻起算；重复调用无副作用。
         /// </summary>
         public void SendOfferLetters()
         {
-            if (quest == null)
+            if (quest == null || offerSent)
                 return;
+            if (pending == null || pending.Count == 0)
+            {
+                TryFinishWhenEmpty();
+                return;
+            }
 
             LetterDef? letterDef = DefDatabase<LetterDef>.GetNamedSilentFail(LTConstants.RetirementJoinOfferLetterDefName);
             if (letterDef == null)
@@ -57,6 +66,7 @@ namespace LifespanTheory
                 return;
             }
 
+            int sent = 0;
             for (int i = 0; i < pending.Count; i++)
             {
                 Pawn pawn = pending[i];
@@ -72,7 +82,19 @@ namespace LifespanTheory
                 letter.lookTargets = new LookTargets(pawn);
                 letter.StartTimeout(windowTicks);
                 Find.LetterStack.ReceiveLetter(letter);
+                sent++;
             }
+
+            if (sent <= 0)
+            {
+                TryFinishWhenEmpty();
+                return;
+            }
+
+            offerSent = true;
+            deadlineTick = Find.TickManager.TicksGame + Math.Max(0, windowTicks);
+            LTLogger.Msg(LTLogModule.Retirement,
+                $"子女加入请求信已发出：{sent} 名（决定窗口 {LTConstants.RetirementJoinOfferWindowHours} 小时）。");
         }
 
         // ================= 玩家决定 =================
@@ -114,7 +136,7 @@ namespace LifespanTheory
 
                 arrived = LTRetirementUtility.TryArriveJoinedChild(pawn, map);
                 if (arrived)
-                    SpawnJoinProperty(pawn);
+                    GiveJoinProperty(pawn);
             }
             catch (Exception ex)
             {
@@ -182,7 +204,8 @@ namespace LifespanTheory
                     RemoveLetter(FindOfferLetter(pawn));
             }
 
-            if (now >= deadlineTick)
+            // D130：未发出请求信时处于等待与延迟奖励同时触发的阶段，不检查窗口到期（deadlineTick 尚未起算）。
+            if (offerSent && now >= deadlineTick)
             {
                 int expired = pending.Count;
                 RemoveAllOfferLetters();
@@ -250,12 +273,12 @@ namespace LifespanTheory
             }
         }
 
-        /// <summary>D122：按 propertyValue 在子女入场落点附近生成 Reward_ItemsStandard 物品包（与 D126 住宿费共用工具）。</summary>
-        private void SpawnJoinProperty(Pawn pawn)
+        /// <summary>D122：按 propertyValue 生成 Reward_ItemsStandard 物资并放入子女物品栏（无法放入时退回地面掉落）。</summary>
+        private void GiveJoinProperty(Pawn pawn)
         {
-            if (propertyValue <= 0f || pawn == null || !pawn.Spawned || pawn.Map == null)
+            if (propertyValue <= 0f || pawn == null)
                 return;
-            LTRetirementUtility.SpawnItemPackNear(pawn.Map, pawn.Position, propertyValue, "子女加入额外财产");
+            LTRetirementUtility.GiveItemPackToPawn(pawn, propertyValue, "子女加入额外财产");
         }
 
         // ================= 存档 =================
@@ -267,10 +290,15 @@ namespace LifespanTheory
             Scribe_Collections.Look(ref pending, "ltRetJoinPending", LookMode.Reference);
             Scribe_Values.Look(ref deadlineTick, "ltRetJoinDeadlineTick", 0);
             Scribe_Values.Look(ref windowTicks, "ltRetJoinWindowTicks", 0);
+            Scribe_Values.Look(ref offerSent, "ltRetJoinOfferSent", false);
             Scribe_Values.Look(ref propertyValue, "ltRetJoinPropertyValue", 0f);
             Scribe_Values.Look(ref colonyName, "ltRetJoinColonyName", string.Empty);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                // D130 旧存档迁移：旧版创建隐藏任务时即 deadlineTick = 创建时刻 + 窗口并立刻发过请求信；
+                // 新版等待奖励联动期间 deadlineTick = 0，据此区分是否已发信。
+                if (!offerSent && deadlineTick > 0)
+                    offerSent = true;
                 if (pending == null)
                     pending = new List<Pawn>();
                 pending.RemoveAll(p => p == null || p.Destroyed);

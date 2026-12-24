@@ -138,6 +138,7 @@ namespace LifespanTheory
                 burialStartTick = Find.TickManager.TicksGame;
                 graveCell = IntVec3.Invalid;
                 graveObject = null;
+                SendBurialMessage();
                 return;
             }
 
@@ -161,6 +162,7 @@ namespace LifespanTheory
         {
             elderDead = false;
             burialPending = false;
+            ReleaseEmptyGraveClaim();
             elderCorpse = null;
             graveCell = IntVec3.Invalid;
             graveObject = null;

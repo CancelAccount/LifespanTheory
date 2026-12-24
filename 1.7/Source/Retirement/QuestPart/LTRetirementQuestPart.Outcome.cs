@@ -78,10 +78,16 @@ namespace LifespanTheory
             // M17（D119–D123 / D125）：所有成功结算都调度隐藏后续任务——
             // 延迟物资奖励（「遗产/安葬费」空投）与子女加入请求；失败 / 中性结束不调用 Complete。
             float baseValue = ComputeRewardBaseValue(normAvg, now);
-            ScheduleDelayedReward(baseValue);
-            ScheduleJoinOffer(normAvg, baseValue);
-            SendLetter(LTConstants.RetirementLetterCompletedLabelKey,
-                LTConstants.RetirementLetterCompletedTextKey, LetterDefOf.PositiveEvent);
+            // D130：子女加入请求信延迟到与延迟奖励空投同时发出（无延迟奖励时在 ScheduleJoinOffer 内回退为立即发出）。
+            QuestPart_LTRetirementDelayedReward? delayedReward = ScheduleDelayedReward(baseValue);
+            ScheduleJoinOffer(normAvg, baseValue, delayedReward);
+            // D116：完成 Letter 仅用于老人自然死亡 / 老年病链路；住满离开链路已在派发离图时发过
+            // 住满离开 Letter（StayCompleted），此处不再重复发完成 Letter。
+            if (elderDeathCounted && !stayCompletedLetterSent)
+            {
+                SendLetter(LTConstants.RetirementLetterCompletedLabelKey,
+                    LTConstants.RetirementLetterCompletedTextKey, LetterDefOf.PositiveEvent);
+            }
             LTLogger.Msg(LTLogModule.Retirement, "养老任务完成。");
             Finish(QuestEndOutcome.Success);
         }
@@ -125,6 +131,7 @@ namespace LifespanTheory
         {
             leaveAuthorized = true;
             burialPending = false;
+            ReleaseEmptyGraveClaim();
             Map? map = mapParent?.Map;
             if (map == null)
                 return;
@@ -171,7 +178,7 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 统一投递任务 Letter：{0} 老人短名、{1} 来源派系名、{2} 殖民地 / 据点名（到达信对齐原版招待任务文案使用）。
+        /// 统一投递任务 Letter：{0} 老人短名、{1} 来源派系名、{2} 殖民地 / 据点名。
         /// 未使用的位置参数会被 string.Format 忽略，其余信件仅引用 {0} / {1}。
         /// </summary>
         private void SendLetter(string labelKey, string textKey, LetterDef letterDef)
@@ -183,6 +190,49 @@ namespace LifespanTheory
             string text = textKey.Translate(elderName, factionName, colonyName);
             Find.LetterStack.ReceiveLetter(label, text, letterDef,
                 elder != null ? new LookTargets(elder) : new LookTargets());
+        }
+
+        /// <summary>
+        /// D117：老人寿终后子女准备安葬时发送的 Message（非 Letter），提示玩家子女将着手处理安葬；
+        /// 占位符 {0} 老人短名、{1} 来源派系名、{2} 殖民地名。
+        /// </summary>
+        private void SendBurialMessage()
+        {
+            string elderName = LabelOf(elder);
+            string factionName = faction?.Name ?? string.Empty;
+            string colonyName = mapParent?.Label ?? Faction.OfPlayer.Name;
+            string text = LTConstants.RetirementBurialMessageKey.Translate(elderName, factionName, colonyName);
+            LookTargets targets;
+            if (elderCorpse != null && elderCorpse.Spawned)
+            {
+                targets = new LookTargets(elderCorpse);
+            }
+            else
+            {
+                List<Pawn> living = ActiveMembers();
+                targets = living.Count > 0 ? new LookTargets(living[0]) : new LookTargets();
+            }
+            Messages.Message(text, targets, MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        /// <summary>
+        /// D116：住满离开 Letter，参考原版难民与皇权招待任务的完成离开信：
+        /// 使用任务专属 PositiveEvent，Label 引用任务名（{0} 任务名），
+        /// Text 占位符为 {0} 老人短名、{1} 来源派系名、{2} 殖民地名、{3} 任务名。
+        /// </summary>
+        private void SendStayCompletedLetter(List<Pawn> leaving)
+        {
+            string elderName = LabelOf(elder);
+            string factionName = faction?.Name ?? string.Empty;
+            string colonyName = mapParent?.Label ?? Faction.OfPlayer.Name;
+            string questName = quest?.name ?? string.Empty;
+            string label = LTConstants.RetirementLetterStayCompletedLabelKey.Translate(questName);
+            string text = LTConstants.RetirementLetterStayCompletedTextKey.Translate(elderName, factionName, colonyName, questName);
+            LookTargets targets = elder != null && !elder.Destroyed
+                ? new LookTargets(elder)
+                : (leaving.Count > 0 ? new LookTargets(leaving[0]) : new LookTargets());
+            stayCompletedLetterSent = true;
+            Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.PositiveEvent, targets);
         }
 
         private static string LabelOf(Pawn? pawn)

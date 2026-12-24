@@ -67,6 +67,33 @@ namespace LifespanTheory
             return null;
         }
 
+        /// <summary>D129：查找当前正在送葬、目标墓地格与地图匹配的养老任务 part（供坟墓建成瞬间锁定墓主）。</summary>
+        public static LTRetirementQuestPart? FindBurialPartAt(Map map, IntVec3 cell)
+        {
+            if (map == null || !cell.IsValid)
+                return null;
+
+            List<Quest> quests = Find.QuestManager.ActiveQuestsListForReading;
+            for (int i = 0; i < quests.Count; i++)
+            {
+                Quest quest = quests[i];
+                if (quest.State != QuestState.Ongoing)
+                    continue;
+
+                List<QuestPart> parts = quest.PartsListForReading;
+                for (int j = 0; j < parts.Count; j++)
+                {
+                    if (parts[j] is LTRetirementQuestPart part
+                        && !part.settled
+                        && part.burialPending
+                        && part.graveCell == cell
+                        && part.mapParent?.Map == map)
+                        return part;
+                }
+            }
+            return null;
+        }
+
         // ================= 派系 / 种族池（D93 / D96） =================
 
         /// <summary>构建真实、非敌对、非隐藏派系的可去重 kind 池（过滤后为空的派系跳过）。</summary>

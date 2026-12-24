@@ -59,6 +59,8 @@ namespace LifespanTheory
 
         public bool cooldownRecorded;
         public bool rewardSettled;
+        /// <summary>D116：住满离开 Letter 是否已发送，避免离图完成时再发一次自然死亡完成 Letter。</summary>
+        public bool stayCompletedLetterSent;
 
         public float moodSum;
         public int moodCount;
@@ -227,6 +229,7 @@ namespace LifespanTheory
             Scribe_Collections.Look(ref leaveDispatched, "ltRetLeaveDispatched", LookMode.Reference);
             Scribe_Values.Look(ref cooldownRecorded, "ltRetCooldownRecorded", false);
             Scribe_Values.Look(ref rewardSettled, "ltRetRewardSettled", false);
+            Scribe_Values.Look(ref stayCompletedLetterSent, "ltRetStayCompletedLetterSent", false);
             Scribe_Values.Look(ref moodSum, "ltRetMoodSum", 0f);
             Scribe_Values.Look(ref moodCount, "ltRetMoodCount", 0);
             Scribe_Values.Look(ref lowMoodThreshold, "ltRetLowMoodThreshold", 0f);

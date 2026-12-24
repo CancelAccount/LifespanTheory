@@ -6,9 +6,9 @@ using Verse;
 namespace LifespanTheory
 {
     /// <summary>
-    /// D121 / D123 / D125：子女加入请求隐藏任务根节点。
-    /// 仅创建 QuestPart_LTRetirementJoinOffer（待处理子女名单、窗口到期 tick、财产基准与老人名）；
-    /// 请求 ChoiceLetter 由主任务在隐藏任务被接受为 Ongoing 之后统一发送。
+    /// D121 / D123 / D125 / D130：子女加入请求隐藏任务根节点。
+    /// 仅创建 QuestPart_LTRetirementJoinOffer（待处理子女名单、窗口时长、财产基准与殖民地名称）；
+    /// D130：创建时不发信，deadlineTick 置 0 等待延迟奖励 part 触发时再发送请求信并开始计算 24 小时窗口。
     /// </summary>
     public class QuestNode_Root_LTRetirementJoinOffer : QuestNode
     {
@@ -38,7 +38,9 @@ namespace LifespanTheory
             {
                 pending = new List<Pawn>(pawns),
                 windowTicks = windowTicks,
-                deadlineTick = Find.TickManager.TicksGame + windowTicks,
+                // D130：请求信与延迟奖励同时发出，deadlineTick 由 SendOfferLetters 在发信时设置。
+                deadlineTick = 0,
+                offerSent = false,
                 propertyValue = slate.Get<float>("propertyValue"),
                 colonyName = slate.Get<string>("colonyName", string.Empty)
             };

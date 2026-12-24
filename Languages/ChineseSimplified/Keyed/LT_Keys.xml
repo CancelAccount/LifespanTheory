@@ -53,7 +53,9 @@
   <LT.Retirement.Letter.Arrived.Label>客人抵达：{0}</LT.Retirement.Letter.Arrived.Label>
   <LT.Retirement.Letter.Arrived.Text>{0}（{1}）已经抵达，将在{2}暂居一段时间。</LT.Retirement.Letter.Arrived.Text>
   <LT.Retirement.Letter.Completed.Label>任务完成</LT.Retirement.Letter.Completed.Label>
-  <LT.Retirement.Letter.Completed.Text>{0}平静地度过了最后的时光，来自{1}的善意得到了回应。</LT.Retirement.Letter.Completed.Text>
+  <LT.Retirement.Letter.Completed.Text>{0}在{2}平静地度过了最后的时光。</LT.Retirement.Letter.Completed.Text>
+  <LT.Retirement.Letter.StayCompleted.Label>任务完成</LT.Retirement.Letter.StayCompleted.Label>
+  <LT.Retirement.Letter.StayCompleted.Text>{0}很享受在{2}度过的这段时光。{0}现在正启程前往下一站，并表示不会忘记你这些日子的照料。</LT.Retirement.Letter.StayCompleted.Text>
   <LT.Retirement.Letter.Failed.Label>任务失败</LT.Retirement.Letter.Failed.Label>
   <LT.Retirement.Letter.Failed.Text>任务未完成：{0}。来自{1}的客人将自行离开。</LT.Retirement.Letter.Failed.Text>
   <LT.Retirement.Letter.LowMoodFailed.Label>任务失败：{0}提前离开</LT.Retirement.Letter.LowMoodFailed.Label>
@@ -61,6 +63,7 @@
   <LT.Retirement.Letter.Neutral.Label>任务结束</LT.Retirement.Letter.Neutral.Label>
   <LT.Retirement.Letter.Neutral.Text>老人{0}被招募，养老任务以中性方式结束，不再结算好感。</LT.Retirement.Letter.Neutral.Text>
   <LT.Retirement.Message.CannotRecruit>{0}无法被招募。</LT.Retirement.Message.CannotRecruit>
+  <LT.Retirement.Message.Burial>{0}的子女准备在{2}附近建造一处墓地，让{0}入土为安。</LT.Retirement.Message.Burial>
 
   <!-- ===== 养老任务：成员标记与代词 ===== -->
   <LT.Retirement.Marker.Inspect>{0}：{1}后离开</LT.Retirement.Marker.Inspect>
@@ -83,7 +86,7 @@
 
   <!-- ===== 养老任务：子女加入请求与加入成功 Letter（{0} 子女短名，{1} 殖民地名） ===== -->
   <LT.Retirement.Letter.JoinOffer.Label>{0}请求加入殖民地</LT.Retirement.Letter.JoinOffer.Label>
-  <LT.Retirement.Letter.JoinOffer.Text>{0}在先前的暂住时光中对{1}印象很好，安排完老人的后事后，希望加入{1}。\n\n是否接纳？</LT.Retirement.Letter.JoinOffer.Text>
+  <LT.Retirement.Letter.JoinOffer.Text>{0}在先前的暂住时光中对{1}印象很好，希望加入{1}。\n\n是否接纳？</LT.Retirement.Letter.JoinOffer.Text>
   <LT.Retirement.JoinOffer.ViewPawn>查看{0}的角色面板</LT.Retirement.JoinOffer.ViewPawn>
   <LT.Retirement.Letter.JoinAccepted.Label>{0}加入</LT.Retirement.Letter.JoinAccepted.Label>
   <LT.Retirement.Letter.JoinAccepted.Text>{0}带着自己的行李加入了{1}。</LT.Retirement.Letter.JoinAccepted.Text>

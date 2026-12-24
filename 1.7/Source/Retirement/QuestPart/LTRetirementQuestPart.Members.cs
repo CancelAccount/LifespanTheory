@@ -35,17 +35,19 @@ namespace LifespanTheory
             if (leaving.Count == 0)
                 return;
 
-            // D116：住满首次派发离图时发原版 NeutralEvent 离开 Letter（阵营切回来源派系并开始离图）；
-            // 失败 / 中性结束与善终后子女离图不发，避免与对应 Letter 重复；同任务只发一封。
-            bool notifyLeaving = stayComplete && leaveDispatched.Count == 0;
+            // D116：住满首次派发离图时发本任务的离开 Letter（离开链路专用）；
+            // 老人已寿终（自然死亡链路由完成 Letter 表达）/ 失败 / 中性结束均不发；同任务只发一封。
+            bool notifyLeaving = stayComplete && !elderDeathCounted && leaveDispatched.Count == 0;
             ReleaseLord();
             if (quest != null)
-                LeaveQuestPartUtility.MakePawnsLeave(leaving, notifyLeaving, quest, true);
+                LeaveQuestPartUtility.MakePawnsLeave(leaving, false, quest, true);
             for (int i = 0; i < leaving.Count; i++)
             {
                 leaveDispatched.Add(leaving[i]);
                 RemoveFromExtraFaction(leaving[i]);
             }
+            if (notifyLeaving)
+                SendStayCompletedLetter(leaving);
             LTLogger.Msg(LTLogModule.Retirement, $"已派发 {leaving.Count} 名成员按原版方式离图。");
         }
 

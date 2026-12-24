@@ -179,6 +179,9 @@ namespace LifespanTheory
         public const string RetirementLetterArrivedTextKey = "LT.Retirement.Letter.Arrived.Text";
         public const string RetirementLetterCompletedLabelKey = "LT.Retirement.Letter.Completed.Label";
         public const string RetirementLetterCompletedTextKey = "LT.Retirement.Letter.Completed.Text";
+        public const string RetirementLetterStayCompletedLabelKey = "LT.Retirement.Letter.StayCompleted.Label";
+        public const string RetirementLetterStayCompletedTextKey = "LT.Retirement.Letter.StayCompleted.Text";
+        public const string RetirementBurialMessageKey = "LT.Retirement.Message.Burial";
         public const string RetirementLetterFailedLabelKey = "LT.Retirement.Letter.Failed.Label";
         public const string RetirementLetterFailedTextKey = "LT.Retirement.Letter.Failed.Text";
         public const string RetirementLetterNeutralLabelKey = "LT.Retirement.Letter.Neutral.Label";

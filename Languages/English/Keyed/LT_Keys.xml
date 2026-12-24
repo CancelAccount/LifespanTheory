@@ -55,7 +55,9 @@
   <LT.Retirement.Letter.Arrived.Label>Guest arrival: {0}</LT.Retirement.Letter.Arrived.Label>
   <LT.Retirement.Letter.Arrived.Text>{0} ({1}) has arrived and will stay at {2} for a while.</LT.Retirement.Letter.Arrived.Text>
   <LT.Retirement.Letter.Completed.Label>Quest completed</LT.Retirement.Letter.Completed.Label>
-  <LT.Retirement.Letter.Completed.Text>{0} spent their final days peacefully, and the goodwill from {1} was answered.</LT.Retirement.Letter.Completed.Text>
+  <LT.Retirement.Letter.Completed.Text>{0} spent their final days peacefully at {2}.</LT.Retirement.Letter.Completed.Text>
+  <LT.Retirement.Letter.StayCompleted.Label>Quest completed</LT.Retirement.Letter.StayCompleted.Label>
+  <LT.Retirement.Letter.StayCompleted.Text>{0} very much enjoyed their time at {2}. {0} is now moving on to their next stop, and says they won't forget the care you showed them during these days.</LT.Retirement.Letter.StayCompleted.Text>
   <LT.Retirement.Letter.Failed.Label>Quest failed</LT.Retirement.Letter.Failed.Label>
   <LT.Retirement.Letter.Failed.Text>The quest could not be completed: {0}. The guests from {1} will leave on their own.</LT.Retirement.Letter.Failed.Text>
   <LT.Retirement.Letter.LowMoodFailed.Label>Quest failed: {0} left early</LT.Retirement.Letter.LowMoodFailed.Label>
@@ -63,6 +65,7 @@
   <LT.Retirement.Letter.Neutral.Label>Quest ended</LT.Retirement.Letter.Neutral.Label>
   <LT.Retirement.Letter.Neutral.Text>{0} was recruited. The retirement quest ended neutrally and no goodwill is settled.</LT.Retirement.Letter.Neutral.Text>
   <LT.Retirement.Message.CannotRecruit>{0} cannot be recruited.</LT.Retirement.Message.CannotRecruit>
+  <LT.Retirement.Message.Burial>{0}'s children are preparing to build a grave near {2} so {0} can be laid to rest.</LT.Retirement.Message.Burial>
 
   <!-- ===== 养老任务：成员标记与代词 ===== -->
   <LT.Retirement.Marker.Inspect>{0}: leaving in {1}</LT.Retirement.Marker.Inspect>
@@ -85,7 +88,7 @@
 
   <!-- ===== 养老任务：子女加入请求与加入成功 Letter（{0} 子女短名，{1} 殖民地名） ===== -->
   <LT.Retirement.Letter.JoinOffer.Label>{0} asks to join the colony</LT.Retirement.Letter.JoinOffer.Label>
-  <LT.Retirement.Letter.JoinOffer.Text>During their stay, {0} was impressed by {1} and, after settling the elder's affairs, hopes to join {1}.\n\nWill you accept?</LT.Retirement.Letter.JoinOffer.Text>
+  <LT.Retirement.Letter.JoinOffer.Text>During their stay, {0} was impressed by {1} and hopes to join {1}.\n\nWill you accept?</LT.Retirement.Letter.JoinOffer.Text>
   <LT.Retirement.JoinOffer.ViewPawn>View {0}'s character panel</LT.Retirement.JoinOffer.ViewPawn>
   <LT.Retirement.Letter.JoinAccepted.Label>{0} joined</LT.Retirement.Letter.JoinAccepted.Label>
   <LT.Retirement.Letter.JoinAccepted.Text>{0} arrived with their belongings and joined {1}.</LT.Retirement.Letter.JoinAccepted.Text>

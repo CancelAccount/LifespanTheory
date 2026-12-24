@@ -147,5 +147,52 @@ namespace LifespanTheory
             }
             LTLogger.Msg(LTLogModule.Retirement, $"{logContext}：生成 {items.Count} 件物资（市场价值 {marketValue:0.#}）。");
         }
+        /// <summary>
+        /// D122：按固定市场价值生成 Reward_ItemsStandard 物资并放入指定 pawn 的物品栏；
+        /// 个别物品无法放入物品栏时退回散落到 pawn 所在格附近地面，避免丢失。
+        /// </summary>
+        public static void GiveItemPackToPawn(Pawn pawn, float marketValue, string logContext)
+        {
+            if (pawn == null || marketValue <= 0f)
+                return;
+
+            ThingSetMakerParams parms = new()
+            {
+                totalMarketValueRange = new FloatRange(marketValue, marketValue),
+                qualityGenerator = QualityGenerator.Reward
+            };
+            List<Thing> items = ThingSetMakerDefOf.Reward_ItemsStandard.root.Generate(parms);
+            if (items == null || items.Count == 0)
+                return;
+
+            int added = 0;
+            int dropped = 0;
+            for (int i = 0; i < items.Count; i++)
+            {
+                Thing item = items[i];
+                if (item == null || item.Destroyed)
+                    continue;
+                if (pawn.inventory != null && pawn.inventory.innerContainer.TryAdd(item, true))
+                {
+                    added++;
+                    continue;
+                }
+                if (pawn.Spawned && pawn.Map != null)
+                {
+                    if (GenPlace.TryPlaceThing(item, pawn.Position, pawn.Map, ThingPlaceMode.Near))
+                    {
+                        dropped++;
+                        continue;
+                    }
+                    if (!item.Destroyed)
+                    {
+                        GenSpawn.Spawn(item, pawn.Position, pawn.Map);
+                        dropped++;
+                    }
+                }
+            }
+            LTLogger.Msg(LTLogModule.Retirement,
+                $"{logContext}：生成 {items.Count} 件物资（市场价值 {marketValue:0.#}），放入物品栏 {added} 件，掉落地面 {dropped} 件。");
+        }
     }
 }

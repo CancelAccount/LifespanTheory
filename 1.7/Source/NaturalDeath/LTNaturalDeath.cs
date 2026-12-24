@@ -176,7 +176,10 @@ namespace LifespanTheory
         {
             if (pawn == null)
                 return;
-            SendLetterInternal(pawn);
+            // 任务客人死亡瞬间 QuestPart_ExtraFaction.Notify_PawnKilled 已先把派系恢复为来源派系，
+            // PawnUtility.ShouldSendNotificationAbout 会因不再是玩家派系而返回 false；
+            // 调用方已确认是进行中养老任务的老人善终，这里跳过该通知门控直接投递。
+            SendLetterInternal(pawn, skipNotificationCheck: true);
         }
 
         /// <summary>独立 Letter（D26）：中性提示。任务客人由任务侧投递专属 Letter，此处不重复发。</summary>
@@ -187,9 +190,9 @@ namespace LifespanTheory
             SendLetterInternal(pawn);
         }
 
-        private static void SendLetterInternal(Pawn pawn)
+        private static void SendLetterInternal(Pawn pawn, bool skipNotificationCheck = false)
         {
-            if (!PawnUtility.ShouldSendNotificationAbout(pawn))
+            if (!skipNotificationCheck && !PawnUtility.ShouldSendNotificationAbout(pawn))
                 return;
 
             LetterDef? letterDef = DefDatabase<LetterDef>.GetNamedSilentFail(LTConstants.NaturalDeathLetterDefName);

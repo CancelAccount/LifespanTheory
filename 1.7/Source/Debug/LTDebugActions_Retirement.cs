@@ -121,7 +121,8 @@ namespace LifespanTheory
 
         /// <summary>
         /// 调试：立即触发所有等待中的延迟奖励隐藏任务——把自定义低频计时 part 的 deadlineTick 清零并立即发送触发信号，
-        /// 由任务内 DropPods / QuestEnd 完成空投与结束（用于免等 5–20 天验证奖励数值与 Letter）。
+        /// 由任务内 DropPods / QuestEnd 完成空投与结束，同时触发关联的子女加入请求信（D130）；
+        /// 用于免等 5–20 天验证奖励数值与请求信 Letter。
         /// </summary>
         private static void TriggerDelayedReward()
         {

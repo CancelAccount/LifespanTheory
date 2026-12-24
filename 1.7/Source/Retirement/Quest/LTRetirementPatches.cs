@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
@@ -75,6 +76,45 @@ namespace LifespanTheory
                 Messages.Message(LTConstants.RetirementCannotRecruitMessageKey.Translate(__instance.LabelShort),
                     new LookTargets(__instance), MessageTypeDefOf.RejectInput, false);
                 return false;
+            }
+        }
+    }
+
+    /// <summary>
+    /// D129：坟墓框架完工瞬间立即把新建成坟墓的墓主指定为老人，消除“建成→领取搬运 Job”之间被其它尸体占用的窗口。
+    /// 蓝图 / 框架不是容器（Frame.Accepts 只接受建造材料），无法预先放入尸体，因此改为在 Frame.CompleteConstruction
+    /// 返回前同步锁定墓主；完成后 __instance.Map 已被销毁置空，按剩余 Position 在全地图查找新生成的 Building_Grave。
+    /// </summary>
+    [HarmonyPatch(typeof(Frame), nameof(Frame.CompleteConstruction))]
+    public static class Patch_LTRetirementGraveBuilt
+    {
+        public static void Postfix(Frame __instance)
+        {
+            if (__instance == null || __instance.BuildDef != ThingDefOf.Grave)
+                return;
+
+            IntVec3 cell = __instance.Position;
+            List<Map>? maps = Find.Maps;
+            if (maps == null)
+                return;
+            for (int m = 0; m < maps.Count; m++)
+            {
+                Map map = maps[m];
+                if (!cell.InBounds(map))
+                    continue;
+                List<Thing> things = map.thingGrid.ThingsListAt(cell);
+                for (int i = 0; i < things.Count; i++)
+                {
+                    if (things[i] is Building_Grave grave && !grave.Destroyed)
+                    {
+                        LTRetirementQuestPart? part = LTRetirementUtility.FindBurialPartAt(map, cell);
+                        if (part != null)
+                        {
+                            part.Notify_GraveBuilt(grave);
+                            return;
+                        }
+                    }
+                }
             }
         }
     }
