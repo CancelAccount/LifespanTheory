@@ -205,10 +205,12 @@ namespace LifespanTheory
         public const float RetirementRewardRandomMinFactor = 0.7f;
         public const float RetirementRewardRandomMaxFactor = 1.3f;
 
-        /// <summary>延迟奖励等待天数（含两端，对齐原版难民 5–20 天）与子女加入决定窗口（天，D121）。</summary>
+        /// <summary>
+        /// 延迟奖励等待天数（含两端，对齐原版难民 5–20 天）与子女加入请求窗口（小时，D128 对齐原版流浪者加入 24 小时 = 60000 tick）。
+        /// </summary>
         public const int RetirementDelayedRewardMinDays = 5;
         public const int RetirementDelayedRewardMaxDays = 20;
-        public const int RetirementJoinOfferWindowDays = 3;
+        public const int RetirementJoinOfferWindowHours = 24;
 
         /// <summary>接受子女加入时额外带入财产占奖励基准价值的比例（D122 草案）。</summary>
         public const float RetirementJoinPropertyRatio = 0.5f;

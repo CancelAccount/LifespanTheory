@@ -131,7 +131,7 @@ namespace LifespanTheory
             }
 
             float propertyValue = baseValue * LTConstants.RetirementJoinPropertyRatio;
-            int windowTicks = LTConstants.RetirementJoinOfferWindowDays * GenDate.TicksPerDay;
+            int windowTicks = LTConstants.RetirementJoinOfferWindowHours * GenDate.TicksPerHour;
             Slate slate = new Slate();
             slate.Set("joinPawns", requesters);
             slate.Set("propertyValue", propertyValue);
@@ -156,7 +156,7 @@ namespace LifespanTheory
             }
             offer.SendOfferLetters();
             LTLogger.Msg(LTLogModule.Retirement,
-                $"子女加入请求已发出：{requesters.Count} 名（决定窗口 {LTConstants.RetirementJoinOfferWindowDays} 天，"
+                $"子女加入请求已发出：{requesters.Count} 名（决定窗口 {LTConstants.RetirementJoinOfferWindowHours} 小时，"
                 + $"额外财产基准 {propertyValue:0.#}）。");
         }
     }

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <!--
+    Keyed 文案按功能分块（与中文 Keyed 逐块对齐）。
+    占位符说明：到达信 {0} 老人短名 / {1} 来源派系名 / {2} 殖民地名；
+    其余 Letter 参数含义见各块内注释。
+  -->
+
+  <!-- ===== 全局标识与设置 ===== -->
   <LT.LogPrefix>[Lifespan Theory]</LT.LogPrefix>
   <LT.SettingsCategory>Lifespan Theory</LT.SettingsCategory>
   <LT.Settings.Enabled>Enable life-stage scaling</LT.Settings.Enabled>
@@ -13,11 +20,15 @@
   <LT.Settings.WeddingGapThreshold>Lifespan-gap wedding threshold</LT.Settings.WeddingGapThreshold>
   <LT.Settings.WeddingGapThresholdTip>When the absolute difference between the couple's lifespans reaches this many years, both newlyweds gain an extra "wedding beyond time" memory (+10 mood, 30 days). Default: 100 years.</LT.Settings.WeddingGapThresholdTip>
   <LT.Settings.WeddingGapValue>{0} yrs</LT.Settings.WeddingGapValue>
+
+  <!-- ===== 角色信息与衰老文案 ===== -->
   <LT.CharacterTab.EquivalentAge>Life-stage equivalent: {0} yrs (actual {1} / lifespan {2})</LT.CharacterTab.EquivalentAge>
   <LT.RimTalk.EquivalentAge>Life-stage equivalent age: {0} (actual {1} / lifespan {2})</LT.RimTalk.EquivalentAge>
   <LT.RomanceFactors.EquivalentAge>Life-stage equivalent: {0} {1} yrs / {2} {3} yrs (gap {4} yrs)</LT.RomanceFactors.EquivalentAge>
   <LT.Aging.Self.Description>I feel my body withering away. I hope {0} will not worry about me.</LT.Aging.Self.Description>
   <LT.Aging.Self.Separator>, </LT.Aging.Self.Separator>
+
+  <!-- ===== 调试动作：恋爱与配偶 ===== -->
   <LT.Debug.Category>Lifespan Theory</LT.Debug.Category>
   <LT.Debug.Propose>Force propose</LT.Debug.Propose>
   <LT.Debug.Divorce>Force divorce</LT.Debug.Divorce>
@@ -25,8 +36,12 @@
   <LT.Debug.NoLover>Not lovers; nothing done.</LT.Debug.NoLover>
   <LT.Debug.AlreadyPartner>Already engaged or married.</LT.Debug.AlreadyPartner>
   <LT.Debug.NoSpouse>Not spouses; nothing done.</LT.Debug.NoSpouse>
+
+  <!-- ===== 未成年恋爱惩罚 Letter ===== -->
   <LT.Letter.LoliconPunishment.Label>Zap!</LT.Letter.LoliconPunishment.Label>
   <LT.Letter.LoliconPunishment.Text>Romance with minors? Straight to the lightning storm.</LT.Letter.LoliconPunishment.Text>
+
+  <!-- ===== 善终机制：设置 / Letter / 调试 ===== -->
   <LT.Settings.NaturalDeath>Enable natural death</LT.Settings.NaturalDeath>
   <LT.Settings.NaturalDeathTip>Colonists nearing the end of their lifespan may pass away peacefully in their sleep; disable to stop natural death entirely.</LT.Settings.NaturalDeathTip>
   <LT.Letter.NaturalDeath.Label>Peaceful passing</LT.Letter.NaturalDeath.Label>
@@ -35,35 +50,47 @@
   <LT.Debug.NaturalDeath.NotEligible>This pawn is not eligible for natural death.</LT.Debug.NaturalDeath.NotEligible>
   <LT.Debug.NaturalDeath.Chance>Show natural death chance</LT.Debug.NaturalDeath.Chance>
   <LT.Debug.NaturalDeath.ChanceResult>Natural death chance: {0}</LT.Debug.NaturalDeath.ChanceResult>
-  <LT.Retirement.Letter.Arrived.Label>Elderly guest: {0}</LT.Retirement.Letter.Arrived.Label>
-  <LT.Retirement.Letter.Arrived.Text>{0} ({1}) asks to stay with the colony for a while. Please provide a bed, food, suitable warmth and some company for their final days.</LT.Retirement.Letter.Arrived.Text>
-  <LT.Retirement.Letter.Completed.Label>Retirement quest completed</LT.Retirement.Letter.Completed.Label>
-  <LT.Retirement.Letter.Completed.Text>{0} spent their final days in the colony. The kindness shown by you was returned with gratitude from {1}.</LT.Retirement.Letter.Completed.Text>
+
+  <!-- ===== 养老任务：到达与结算 Letter（{0} 老人短名，{1} 来源派系名，{2} 殖民地名） ===== -->
+  <LT.Retirement.Letter.Arrived.Label>Guest arrival: {0}</LT.Retirement.Letter.Arrived.Label>
+  <LT.Retirement.Letter.Arrived.Text>{0} ({1}) has arrived and will stay at {2} for a while.</LT.Retirement.Letter.Arrived.Text>
+  <LT.Retirement.Letter.Completed.Label>Quest completed</LT.Retirement.Letter.Completed.Label>
+  <LT.Retirement.Letter.Completed.Text>{0} spent their final days peacefully, and the goodwill from {1} was answered.</LT.Retirement.Letter.Completed.Text>
   <LT.Retirement.Letter.Failed.Label>Quest failed</LT.Retirement.Letter.Failed.Label>
   <LT.Retirement.Letter.Failed.Text>The quest could not be completed: {0}. The guests from {1} will leave on their own.</LT.Retirement.Letter.Failed.Text>
   <LT.Retirement.Letter.LowMoodFailed.Label>Quest failed: {0} left early</LT.Retirement.Letter.LowMoodFailed.Label>
   <LT.Retirement.Letter.LowMoodFailed.Text>{0} was unhappy during their stay and decided to leave early. Before leaving, {0} left property worth about {2} silver at the colony as a lodging fee.</LT.Retirement.Letter.LowMoodFailed.Text>
-  <LT.Retirement.Letter.Neutral.Label>Retirement quest ended</LT.Retirement.Letter.Neutral.Label>
+  <LT.Retirement.Letter.Neutral.Label>Quest ended</LT.Retirement.Letter.Neutral.Label>
   <LT.Retirement.Letter.Neutral.Text>{0} was recruited. The retirement quest ended neutrally and no goodwill is settled.</LT.Retirement.Letter.Neutral.Text>
-  <LT.Retirement.Message.CannotRecruit>{0} is a guest of the retirement quest and cannot be recruited.</LT.Retirement.Message.CannotRecruit>
+  <LT.Retirement.Message.CannotRecruit>{0} cannot be recruited.</LT.Retirement.Message.CannotRecruit>
+
+  <!-- ===== 养老任务：成员标记与代词 ===== -->
   <LT.Retirement.Marker.Inspect>{0}: leaving in {1}</LT.Retirement.Marker.Inspect>
   <LT.Retirement.Marker.Leaving>Leaving soon</LT.Retirement.Marker.Leaving>
   <LT.Retirement.Pronoun.Neutral>they</LT.Retirement.Pronoun.Neutral>
   <LT.Retirement.Possessive.Neutral>their</LT.Retirement.Possessive.Neutral>
+
+  <!-- ===== 养老任务：调试动作（主任务） ===== -->
   <LT.Debug.Retirement.ForceStart>Force start retirement quest</LT.Debug.Retirement.ForceStart>
   <LT.Debug.Retirement.ForceStay>Force stay completion</LT.Debug.Retirement.ForceStay>
   <LT.Debug.Retirement.ShowStatus>Show retirement quest status</LT.Debug.Retirement.ShowStatus>
   <LT.Debug.Retirement.NoTask>There is no active retirement quest.</LT.Debug.Retirement.NoTask>
   <LT.Debug.Retirement.CannotForce>Cannot force start now: {0}</LT.Debug.Retirement.CannotForce>
+
+  <!-- ===== 养老任务：延迟奖励 Letter（{0} 来源派系名，{1} 老人短名，{2} 物资清单） ===== -->
   <LT.Retirement.Letter.DelayedRewardThanks.Label>Thank-you gift from {0}</LT.Retirement.Letter.DelayedRewardThanks.Label>
   <LT.Retirement.Letter.DelayedRewardThanks.Text>{0} has sent a shipment of supplies in gratitude for the care given to {1}:\n\n{2}</LT.Retirement.Letter.DelayedRewardThanks.Text>
   <LT.Retirement.Letter.DelayedRewardInheritance.Label>Inheritance from {0}</LT.Retirement.Letter.DelayedRewardInheritance.Label>
   <LT.Retirement.Letter.DelayedRewardInheritance.Text>{0} has sent the inheritance {1} left behind, as a burial fee and a final token of gratitude:\n\n{2}</LT.Retirement.Letter.DelayedRewardInheritance.Text>
+
+  <!-- ===== 养老任务：子女加入请求与加入成功 Letter（{0} 子女短名，{1} 殖民地名） ===== -->
   <LT.Retirement.Letter.JoinOffer.Label>{0} asks to join the colony</LT.Retirement.Letter.JoinOffer.Label>
   <LT.Retirement.Letter.JoinOffer.Text>During their stay, {0} was impressed by {1} and, after settling the elder's affairs, hopes to join {1}.\n\nWill you accept?</LT.Retirement.Letter.JoinOffer.Text>
   <LT.Retirement.JoinOffer.ViewPawn>View {0}'s character panel</LT.Retirement.JoinOffer.ViewPawn>
   <LT.Retirement.Letter.JoinAccepted.Label>{0} joined</LT.Retirement.Letter.JoinAccepted.Label>
   <LT.Retirement.Letter.JoinAccepted.Text>{0} arrived with their belongings and joined {1}.</LT.Retirement.Letter.JoinAccepted.Text>
+
+  <!-- ===== 养老任务：调试动作（奖励 / 子女加入 / 低心情失败） ===== -->
   <LT.Debug.Retirement.TriggerDelayedReward>Trigger delayed reward now</LT.Debug.Retirement.TriggerDelayedReward>
   <LT.Debug.Retirement.NoDelayedReward>No pending delayed reward.</LT.Debug.Retirement.NoDelayedReward>
   <LT.Debug.Retirement.DelayedRewardTriggered>Triggered {0} delayed reward(s).</LT.Debug.Retirement.DelayedRewardTriggered>

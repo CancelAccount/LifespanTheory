@@ -5,8 +5,11 @@ using Verse;
 namespace LifespanTheory
 {
     /// <summary>
-    /// D121 / D125：子女加入请求的自定义 ChoiceLetter（信件形式，不进入任务面板）。
-    /// 提供查看角色面板（Dialog_InfoCard）、接受、拒绝与稍后；
+    /// 子女加入请求的自定义 ChoiceLetter（信件形式，不进入任务面板）。
+    /// 窗口对齐原版流浪者加入（D128）：24 小时（60000 tick），到期后由 LetterWithTimeout 隐藏且不可推迟 / 延期，
+    /// 「推迟」只收起弹窗并在最后 1 tick 自动禁用（LastTickBeforeTimeout）。
+    /// 选项：查看角色面板 / 接受 / 拒绝 / 推迟。
+    /// 拒绝不施加原版 DeniedJoining 心情惩罚。
     /// 隐藏任务 LT_RetirementJoinOffer 的 QuestPart_LTRetirementJoinOffer 负责世界 pawn 保留与窗口超时清理。
     /// 不复用原版 ChoiceLetter_AcceptVisitors：其要求任务 Ongoing 且 pawn 已 spawned，不适用于离图后的世界 pawn。
     /// </summary>
@@ -32,7 +35,7 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 信件选项：查看角色面板 / 接受（无可用家园地图时禁用）/ 拒绝 / 稍后（临近超时禁用）。
+        /// 信件选项：查看角色面板 / 接受（无可用家园地图时禁用）/ 拒绝 / 推迟（最后 1 tick 禁用）。
         /// 已归档的信件只提供关闭选项。
         /// </summary>
         public override IEnumerable<DiaOption> Choices

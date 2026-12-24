@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
+  <!--
+    占位符说明：到达信 {0} 老人短名 / {1} 来源派系名 / {2} 殖民地名；
+  -->
+
+  <!-- ===== 全局标识与设置 ===== -->
   <LT.LogPrefix>[边缘寿命论]</LT.LogPrefix>
   <LT.SettingsCategory>边缘寿命论</LT.SettingsCategory>
   <LT.Settings.Enabled>启用生命阶段折算</LT.Settings.Enabled>
@@ -11,13 +16,17 @@
   <LT.Settings.CrossSpeciesFactor>跨种族求偶系数</LT.Settings.CrossSpeciesFactor>
   <LT.Settings.CrossSpeciesFactorTip>不同类人种族之间求偶的额外系数；默认 100%，调低可让跨种族相恋更稀有。</LT.Settings.CrossSpeciesFactorTip>
   <LT.Settings.WeddingGapThreshold>寿命差婚礼触发阈值</LT.Settings.WeddingGapThreshold>
-  <LT.Settings.WeddingGapThresholdTip>夫妻双方寿命的绝对差达到该值时，新婚双方额外获得「超越宿命的婚礼」心情（+10，持续 30 天）；默认 100 年。</LT.Settings.WeddingGapThresholdTip>
+  <LT.Settings.WeddingGapThresholdTip>夫妻双方寿命的绝对差达到该值时，新婚双方额外获得心情增益，以及一方衰老时的心情惩罚；默认 100 年。</LT.Settings.WeddingGapThresholdTip>
   <LT.Settings.WeddingGapValue>{0} 年</LT.Settings.WeddingGapValue>
+
+  <!-- ===== 角色信息与衰老文案 ===== -->
   <LT.CharacterTab.EquivalentAge>等效年龄：{0} 岁（实际 {1} 岁 / 寿命 {2} 年）</LT.CharacterTab.EquivalentAge>
   <LT.RimTalk.EquivalentAge>等效年龄 {0} 岁（实际 {1} 岁 / 寿命 {2} 年）</LT.RimTalk.EquivalentAge>
   <LT.RomanceFactors.EquivalentAge>相对生命周期：{0} {1} 岁 / {2} {3} 岁（差距 {4} 岁）</LT.RomanceFactors.EquivalentAge>
   <LT.Aging.Self.Description>我正在感觉自己的身体走向衰朽，希望{0}不要为我担忧。</LT.Aging.Self.Description>
   <LT.Aging.Self.Separator>、</LT.Aging.Self.Separator>
+
+  <!-- ===== 调试动作：恋爱与配偶 ===== -->
   <LT.Debug.Category>边缘寿命论</LT.Debug.Category>
   <LT.Debug.Propose>强制求婚</LT.Debug.Propose>
   <LT.Debug.Divorce>强制离婚</LT.Debug.Divorce>
@@ -25,8 +34,12 @@
   <LT.Debug.NoLover>双方不是恋人，已忽略</LT.Debug.NoLover>
   <LT.Debug.AlreadyPartner>双方已订婚或已婚</LT.Debug.AlreadyPartner>
   <LT.Debug.NoSpouse>双方不是配偶，已忽略</LT.Debug.NoSpouse>
+
+  <!-- ===== 未成年恋爱惩罚 Letter ===== -->
   <LT.Letter.LoliconPunishment.Label>电！</LT.Letter.LoliconPunishment.Label>
   <LT.Letter.LoliconPunishment.Text>踏马的萝莉控我电似你！</LT.Letter.LoliconPunishment.Text>
+
+  <!-- ===== 善终机制：设置 / Letter / 调试 ===== -->
   <LT.Settings.NaturalDeath>启用善终机制</LT.Settings.NaturalDeath>
   <LT.Settings.NaturalDeathTip>殖民者接近寿命界限时，有概率在睡梦中安详离世；关闭后不再触发善终。</LT.Settings.NaturalDeathTip>
   <LT.Letter.NaturalDeath.Label>寿终正寝</LT.Letter.NaturalDeath.Label>
@@ -35,35 +48,47 @@
   <LT.Debug.NaturalDeath.NotEligible>该 pawn 不在善终判定范围内</LT.Debug.NaturalDeath.NotEligible>
   <LT.Debug.NaturalDeath.Chance>善终概率（显示）</LT.Debug.NaturalDeath.Chance>
   <LT.Debug.NaturalDeath.ChanceResult>善终概率 {0}</LT.Debug.NaturalDeath.ChanceResult>
-  <LT.Retirement.Letter.Arrived.Label>养老客人来访：{0}</LT.Retirement.Letter.Arrived.Label>
-  <LT.Retirement.Letter.Arrived.Text>{0}（{1}）愿意在殖民地暂住一段时间。请提供床、食物、适宜的温度与一些娱乐，让老人安度晚年。</LT.Retirement.Letter.Arrived.Text>
-  <LT.Retirement.Letter.Completed.Label>养老任务完成</LT.Retirement.Letter.Completed.Label>
-  <LT.Retirement.Letter.Completed.Text>{0}在殖民地走完了最后的日子，来自{1}的善意得到了回应。</LT.Retirement.Letter.Completed.Text>
+
+  <!-- ===== 养老任务：到达与结算 Letter（{0} 老人短名，{1} 来源派系名，{2} 殖民地名） ===== -->
+  <LT.Retirement.Letter.Arrived.Label>客人抵达：{0}</LT.Retirement.Letter.Arrived.Label>
+  <LT.Retirement.Letter.Arrived.Text>{0}（{1}）已经抵达，将在{2}暂居一段时间。</LT.Retirement.Letter.Arrived.Text>
+  <LT.Retirement.Letter.Completed.Label>任务完成</LT.Retirement.Letter.Completed.Label>
+  <LT.Retirement.Letter.Completed.Text>{0}平静地度过了最后的时光，来自{1}的善意得到了回应。</LT.Retirement.Letter.Completed.Text>
   <LT.Retirement.Letter.Failed.Label>任务失败</LT.Retirement.Letter.Failed.Label>
   <LT.Retirement.Letter.Failed.Text>任务未完成：{0}。来自{1}的客人将自行离开。</LT.Retirement.Letter.Failed.Text>
   <LT.Retirement.Letter.LowMoodFailed.Label>任务失败：{0}提前离开</LT.Retirement.Letter.LowMoodFailed.Label>
   <LT.Retirement.Letter.LowMoodFailed.Text>{0}在居住期间并不开心，决定提前离开。临走前，{0}在殖民地留下了价值约 {2} 白银的财产作为住宿费。</LT.Retirement.Letter.LowMoodFailed.Text>
-  <LT.Retirement.Letter.Neutral.Label>养老任务结束</LT.Retirement.Letter.Neutral.Label>
+  <LT.Retirement.Letter.Neutral.Label>任务结束</LT.Retirement.Letter.Neutral.Label>
   <LT.Retirement.Letter.Neutral.Text>老人{0}被招募，养老任务以中性方式结束，不再结算好感。</LT.Retirement.Letter.Neutral.Text>
-  <LT.Retirement.Message.CannotRecruit>{0}是养老任务的客人，不能被招募。</LT.Retirement.Message.CannotRecruit>
+  <LT.Retirement.Message.CannotRecruit>{0}无法被招募。</LT.Retirement.Message.CannotRecruit>
+
+  <!-- ===== 养老任务：成员标记与代词 ===== -->
   <LT.Retirement.Marker.Inspect>{0}：{1}后离开</LT.Retirement.Marker.Inspect>
   <LT.Retirement.Marker.Leaving>即将离开</LT.Retirement.Marker.Leaving>
   <LT.Retirement.Pronoun.Neutral>其</LT.Retirement.Pronoun.Neutral>
   <LT.Retirement.Possessive.Neutral>其</LT.Retirement.Possessive.Neutral>
+
+  <!-- ===== 养老任务：调试动作（主任务） ===== -->
   <LT.Debug.Retirement.ForceStart>强制发放养老任务</LT.Debug.Retirement.ForceStart>
   <LT.Debug.Retirement.ForceStay>强制住满</LT.Debug.Retirement.ForceStay>
   <LT.Debug.Retirement.ShowStatus>显示养老任务状态</LT.Debug.Retirement.ShowStatus>
   <LT.Debug.Retirement.NoTask>当前没有进行中的养老任务</LT.Debug.Retirement.NoTask>
   <LT.Debug.Retirement.CannotForce>当前无法强制发放：{0}</LT.Debug.Retirement.CannotForce>
+
+  <!-- ===== 养老任务：延迟奖励 Letter（{0} 来源派系名，{1} 老人短名，{2} 物资清单） ===== -->
   <LT.Retirement.Letter.DelayedRewardThanks.Label>来自{0}的谢礼</LT.Retirement.Letter.DelayedRewardThanks.Label>
   <LT.Retirement.Letter.DelayedRewardThanks.Text>{0}送来了一批物资，附有感谢殖民地对{1}照料的留言以及物资清单：\n\n{2}</LT.Retirement.Letter.DelayedRewardThanks.Text>
   <LT.Retirement.Letter.DelayedRewardInheritance.Label>来自{0}的遗产</LT.Retirement.Letter.DelayedRewardInheritance.Label>
   <LT.Retirement.Letter.DelayedRewardInheritance.Text>{0}送来了{1}留下的遗产，作为安葬费与最后的心意：\n\n{2}</LT.Retirement.Letter.DelayedRewardInheritance.Text>
+
+  <!-- ===== 养老任务：子女加入请求与加入成功 Letter（{0} 子女短名，{1} 殖民地名） ===== -->
   <LT.Retirement.Letter.JoinOffer.Label>{0}请求加入殖民地</LT.Retirement.Letter.JoinOffer.Label>
-  <LT.Retirement.Letter.JoinOffer.Text>{0}先前的暂住时光中对{1}印象很好，在安排完老人的后事后，希望加入{1}。\n\n是否接纳？</LT.Retirement.Letter.JoinOffer.Text>
+  <LT.Retirement.Letter.JoinOffer.Text>{0}在先前的暂住时光中对{1}印象很好，安排完老人的后事后，希望加入{1}。\n\n是否接纳？</LT.Retirement.Letter.JoinOffer.Text>
   <LT.Retirement.JoinOffer.ViewPawn>查看{0}的角色面板</LT.Retirement.JoinOffer.ViewPawn>
   <LT.Retirement.Letter.JoinAccepted.Label>{0}加入</LT.Retirement.Letter.JoinAccepted.Label>
   <LT.Retirement.Letter.JoinAccepted.Text>{0}带着自己的行李加入了{1}。</LT.Retirement.Letter.JoinAccepted.Text>
+
+  <!-- ===== 养老任务：调试动作（奖励 / 子女加入 / 低心情失败） ===== -->
   <LT.Debug.Retirement.TriggerDelayedReward>立即触发延迟奖励</LT.Debug.Retirement.TriggerDelayedReward>
   <LT.Debug.Retirement.NoDelayedReward>当前没有等待发放的延迟奖励</LT.Debug.Retirement.NoDelayedReward>
   <LT.Debug.Retirement.DelayedRewardTriggered>已触发 {0} 个延迟奖励</LT.Debug.Retirement.DelayedRewardTriggered>

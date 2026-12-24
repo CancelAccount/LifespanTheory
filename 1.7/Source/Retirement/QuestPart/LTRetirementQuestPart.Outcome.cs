@@ -170,10 +170,17 @@ namespace LifespanTheory
                 quest.End(outcome, false, false);
         }
 
+        /// <summary>
+        /// 统一投递任务 Letter：{0} 老人短名、{1} 来源派系名、{2} 殖民地 / 据点名（到达信对齐原版招待任务文案使用）。
+        /// 未使用的位置参数会被 string.Format 忽略，其余信件仅引用 {0} / {1}。
+        /// </summary>
         private void SendLetter(string labelKey, string textKey, LetterDef letterDef)
         {
-            string label = labelKey.Translate(LabelOf(elder), faction?.Name ?? string.Empty);
-            string text = textKey.Translate(LabelOf(elder), faction?.Name ?? string.Empty);
+            string elderName = LabelOf(elder);
+            string factionName = faction?.Name ?? string.Empty;
+            string colonyName = mapParent?.Label ?? Faction.OfPlayer.Name;
+            string label = labelKey.Translate(elderName, factionName, colonyName);
+            string text = textKey.Translate(elderName, factionName, colonyName);
             Find.LetterStack.ReceiveLetter(label, text, letterDef,
                 elder != null ? new LookTargets(elder) : new LookTargets());
         }

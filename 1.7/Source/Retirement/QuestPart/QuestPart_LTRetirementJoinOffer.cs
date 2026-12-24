@@ -12,7 +12,8 @@ namespace LifespanTheory
     /// - 接受时取出世界 pawn、清理任务身份、转入玩家派系并按原版 EdgeWalkIn 入场，发放按奖励比例带入的财产；
     /// - 拒绝 / 子女死亡 / 窗口到期则移除保留与对应 Letter；全部处理完后结束隐藏任务释放保留。
     /// 隐藏任务不进入任务面板，玩家交互只通过 ChoiceLetter_LTRetirementJoinOffer 完成；
-    /// 由 LTRetirementComponent 每 250 tick 调用 Poll 检查窗口超时与失效引用。
+    /// 由 LTRetirementComponent 每 TickLongInterval（2000 tick）调用 Poll 检查窗口超时与失效引用。
+    /// 窗口为 24 小时（60000 tick，对齐原版流浪者加入），到期不可推迟，拒绝移除 Letter。
     /// </summary>
     public class QuestPart_LTRetirementJoinOffer : QuestPart
     {
@@ -41,7 +42,7 @@ namespace LifespanTheory
 
         /// <summary>
         /// 为全部待处理子女发送加入请求 ChoiceLetter（须在隐藏任务已接受为 Ongoing 后调用）：
-        /// 提供查看角色面板 / 接受 / 拒绝 / 稍后，超时与隐藏任务窗口一致。
+        /// 提供查看角色面板 / 接受 / 拒绝 / 推迟，24 小时超时与隐藏任务窗口一致（D128）。
         /// </summary>
         public void SendOfferLetters()
         {
@@ -125,13 +126,17 @@ namespace LifespanTheory
 
             string label = LTConstants.RetirementLetterJoinAcceptedLabelKey.Translate(pawn.LabelShort);
             string text = LTConstants.RetirementLetterJoinAcceptedTextKey.Translate(pawn.LabelShort, colonyName);
+            // 加入成功信使用原版 StandardLetter（PositiveEvent）：携带 LookTargets(pawn)，信件窗口自动提供「跳转到位置」。
             Find.LetterStack.ReceiveLetter(label, text, LetterDefOf.PositiveEvent, new LookTargets(pawn), null, quest);
             LTLogger.Msg(LTLogModule.Retirement,
                 $"子女 {pawn.LabelShort} 接受加入请求：入场={arrived}，额外财产基准={propertyValue:0.#}。");
             TryFinishWhenEmpty();
         }
 
-        /// <summary>玩家拒绝：移出待处理列表并移除 Letter；该世界 pawn 失去保留后交由 GC 正常回收。</summary>
+        /// <summary>
+        /// 玩家拒绝：移出待处理列表并移除 Letter；该世界 pawn 失去保留后交由 GC 正常回收。
+        /// D128：拒绝不施加原版流浪者加入的 GiveDiedOrDownedThoughts(DeniedJoining) 心情惩罚。
+        /// </summary>
         public void RejectOffer(Pawn? pawn, ChoiceLetter_LTRetirementJoinOffer? letter)
         {
             if (pending != null && pawn != null)
@@ -157,8 +162,8 @@ namespace LifespanTheory
         // ================= 轮询与清理 =================
 
         /// <summary>
-        /// 每 250 tick 轮询：先清理已死亡 / 销毁的待处理子女及其 Letter；
-        /// 窗口到期则视为全部拒绝，移除所有残留 Letter、清空待处理列表并结束隐藏任务释放保留。
+        /// 由组件每 TickLongInterval（2000 tick）轮询：先清理已死亡 / 销毁的待处理子女及其 Letter；
+        /// 窗口到期（24 小时，D128）则视为全部拒绝，移除所有残留 Letter、清空待处理列表并结束隐藏任务释放保留。
         /// </summary>
         public void Poll(int now)
         {
