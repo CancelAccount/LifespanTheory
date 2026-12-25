@@ -8,10 +8,11 @@ namespace LifespanTheory
 {
     /// <summary>
     /// 年龄折算工具：把绝对生物年龄换算为以人类为基准的「等效年龄」。
-    /// 折算方式（D20，分段映射）：
-    ///   未成年段：0–本种族成年锚  → 0–18；
-    ///   成年段：本种族成年锚–寿命 → 18–80。
-    /// 人类（成年 18 / 寿命 80）为恒等映射；寿命缺失或与成年锚矛盾时回落到单段映射。
+    /// 折算方式（D20，三段映射；比例尺 Scale = 成年锚 / 18）：
+    ///   儿童段：0–13×Scale         → 0–13；
+    ///   青年段：13×Scale–成年锚    → 13–18；
+    ///   成年段：成年锚–有效寿命     → 18–80。
+    /// 人类（成年 18 / 寿命 80，Scale = 1）为恒等映射；寿命缺失或与成年锚矛盾时回落到单段映射。
     /// </summary>
     public static class LTAgeScaleUtility
     {
@@ -23,6 +24,12 @@ namespace LifespanTheory
         }
 
         private static readonly Dictionary<ThingDef, Scale> Cache = new Dictionary<ThingDef, Scale>();
+
+        /// <summary>
+        /// 原始成年锚缓存：07 启动时会改写命中外星种族的 lifeStageAges.minAge（仅有一个 Adult 阶段时会提前到 M3），
+        /// 因此成年锚必须在改写前计算并缓存，供后续折算与 07 速率判定继续使用原始锚。
+        /// </summary>
+        private static readonly Dictionary<ThingDef, float> AdultAnchorCache = new Dictionary<ThingDef, float>();
 
         /// <summary>
         /// 该 pawn 是否参与本 mod 的折算与门控。
@@ -59,8 +66,8 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 计算等效年龄：分段线性映射。人类（18 / 80）返回原值；
-        /// 米莉拉（成年 80 / 寿命 750）168 岁 → 约 26 岁，80 岁 → 18 岁。
+        /// 计算等效年龄：三段线性映射（D20，2026-12-25 增加青年段拐点）。人类（18 / 80）返回原值；
+        /// 米莉拉（成年 80 / 寿命 750）57.8 岁 → 13（儿童→青年），80 岁 → 18，168 岁 → 约 26 岁。
         /// 有效寿命 = 种族基础寿命 × 个体 LifespanFactor（D21，基因/hediff 可改）。
         /// </summary>
         public static float EquivalentAge(Pawn pawn)
@@ -69,11 +76,20 @@ namespace LifespanTheory
             Scale scale = ScaleOf(pawn);
             float lifespan = EffectiveLifespan(pawn, scale.Lifespan);
 
-            // 正常情形：成年锚 < 寿命，未成年段与成年段分别映射到人类 0–18 与 18–80。
+            // 正常情形：成年锚 < 寿命，按儿童段 → 青年段 → 成年段映射到人类 0–13、13–18、18–80。
             if (scale.Adult > 0f && lifespan > scale.Adult)
             {
+                // 比例尺：成年锚对应人类成年锚（18 岁）；儿童结束/青年起点按同一比例对应 13 岁。
+                float growthScale = scale.Adult / LTConstants.HumanAdultAnchor;
+                float childStageEnd = LTConstants.HumanChildStageEndAge * growthScale;
+
+                if (actual <= childStageEnd)
+                    return actual / growthScale;
+
                 if (actual <= scale.Adult)
-                    return actual / scale.Adult * LTConstants.HumanAdultAnchor;
+                    return LTConstants.HumanChildStageEndAge
+                        + (actual - childStageEnd) / (scale.Adult - childStageEnd)
+                        * (LTConstants.HumanAdultAnchor - LTConstants.HumanChildStageEndAge);
 
                 return LTConstants.HumanAdultAnchor
                     + (actual - scale.Adult) / (lifespan - scale.Adult)
@@ -109,6 +125,56 @@ namespace LifespanTheory
         /// <summary>取本种族成年锚（HAR 字段优先，生命阶段兜底）。</summary>
         public static float AdultAnchor(Pawn pawn) => ScaleOf(pawn).Adult;
 
+        /// <summary>
+        /// 按种族 def 取成年锚（HAR 优先、最后一个 Adult 阶段 minAge 兜底）。
+        /// 供 07 在启动时计算成长节点并改写阶段 minAge 时复用，不依赖 Pawn 实例。
+        /// </summary>
+        internal static float AdultAnchorOfRace(ThingDef def)
+        {
+            if (def?.race == null)
+                return 0f;
+
+            if (AdultAnchorCache.TryGetValue(def, out float cached))
+                return cached;
+
+            float? harAnchor = TryGetAlienRaceSetting(def, "minAgeForAdulthood");
+            float anchor;
+            if (harAnchor.HasValue)
+            {
+                anchor = harAnchor.Value;
+            }
+            else
+            {
+                anchor = 0f;
+                List<LifeStageAge> stages = def.race.lifeStageAges;
+                for (int i = 0; i < stages.Count; i++)
+                {
+                    LifeStageAge stage = stages[i];
+                    if (stage?.def != null && stage.def.developmentalStage.Adult())
+                        anchor = stage.minAge;
+                }
+            }
+
+            AdultAnchorCache[def] = anchor;
+            return anchor;
+        }
+
+        /// <summary>
+        /// 成长比例尺 = 成年锚 / 人类成年锚（18）；成年锚缺失时按 1（人类）处理。
+        /// 把原版人类成长节点等比映射到目标种族，供 06 青年起点与 07 成长缩放复用。
+        /// </summary>
+        public static float GrowthScale(Pawn pawn)
+        {
+            float adult = ScaleOf(pawn).Adult;
+            return adult > 0f ? adult / LTConstants.HumanAdultAnchor : 1f;
+        }
+
+        /// <summary>
+        /// 青年起点 / 儿童阶段结束年龄：委托 07 成长节点 M3（命中外星返回各阶段间隔向上取整后的 M3，
+        /// 如米莉拉 60；人类与成年锚不高于 18 的种族返回原版 13），供 06 加速起点统一使用。
+        /// </summary>
+        public static float YouthStartAge(Pawn pawn) => LTGrowthUtility.YouthStartAge(pawn);
+
         /// <summary>取折算基准（成年锚 + 寿命），按 def 缓存并输出一次调试日志。</summary>
         private static Scale ScaleOf(Pawn pawn)
         {
@@ -118,31 +184,13 @@ namespace LifespanTheory
 
             Scale scale = new Scale
             {
-                Adult = ResolveAdultAnchor(pawn),
+                Adult = AdultAnchorOfRace(def),
                 Lifespan = pawn.RaceProps.lifeExpectancy
             };
             Cache[def] = scale;
             LTLogger.Debug(LTLogModule.Core,
                 $"折算基准 {def.defName}：成年 {scale.Adult:0.##} / 基础寿命 {scale.Lifespan:0.##}");
             return scale;
-        }
-
-        /// <summary>解析成年锚：HAR 设置优先，生命阶段兜底。</summary>
-        private static float ResolveAdultAnchor(Pawn pawn)
-        {
-            float? harAnchor = TryGetAlienRaceSetting(pawn.def, "minAgeForAdulthood");
-            if (harAnchor.HasValue)
-                return harAnchor.Value;
-
-            List<LifeStageAge> stages = pawn.RaceProps.lifeStageAges;
-            float anchor = 0f;
-            for (int i = 0; i < stages.Count; i++)
-            {
-                LifeStageAge stage = stages[i];
-                if (stage?.def != null && stage.def.developmentalStage.Adult())
-                    anchor = stage.minAge;
-            }
-            return anchor;
         }
 
         /// <summary>

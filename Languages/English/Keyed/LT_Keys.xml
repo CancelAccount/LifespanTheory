@@ -20,6 +20,9 @@
   <LT.Settings.WeddingGapThreshold>Lifespan-gap wedding threshold</LT.Settings.WeddingGapThreshold>
   <LT.Settings.WeddingGapThresholdTip>When the absolute difference between the couple's lifespans reaches this many years, both newlyweds gain an extra "wedding beyond time" memory (+10 mood, 30 days). Default: 100 years.</LT.Settings.WeddingGapThresholdTip>
   <LT.Settings.WeddingGapValue>{0} yrs</LT.Settings.WeddingGapValue>
+  <LT.Settings.TrueLifespanMultiplier>True-lifespan multiplier (adult aging)</LT.Settings.TrueLifespanMultiplier>
+  <LT.Settings.TrueLifespanMultiplierTip>Colonists, prisoners and slaves at or past their species' adulthood anchor age age at this multiplier as adults (1× leaves the vanilla difficulty setting untouched; 4× means a birthday every 15 days). Does not stack with the difficulty setting; minors, visitors, enemies and animals are unaffected.</LT.Settings.TrueLifespanMultiplierTip>
+  <LT.Settings.TrueLifespanFactorValue>{0}×</LT.Settings.TrueLifespanFactorValue>
 
   <!-- ===== 角色信息与衰老文案 ===== -->
   <LT.CharacterTab.EquivalentAge>Life-stage equivalent: {0} yrs (actual {1} / lifespan {2})</LT.CharacterTab.EquivalentAge>

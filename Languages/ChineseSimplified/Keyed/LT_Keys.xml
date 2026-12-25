@@ -18,6 +18,9 @@
   <LT.Settings.WeddingGapThreshold>寿命差婚礼触发阈值</LT.Settings.WeddingGapThreshold>
   <LT.Settings.WeddingGapThresholdTip>夫妻双方寿命的绝对差达到该值时，新婚双方额外获得心情增益，以及一方衰老时的心情惩罚；默认 100 年。</LT.Settings.WeddingGapThresholdTip>
   <LT.Settings.WeddingGapValue>{0} 年</LT.Settings.WeddingGapValue>
+  <LT.Settings.TrueLifespanMultiplier>寿命论倍率（成年衰老）</LT.Settings.TrueLifespanMultiplier>
+  <LT.Settings.TrueLifespanMultiplierTip>达到所属种族成年年龄的殖民者、囚犯与奴隶，成年衰老速度按此倍率计算（1 倍为原速）。不叠加难度设置；未成年、访客、敌人与动物不受影响。</LT.Settings.TrueLifespanMultiplierTip>
+  <LT.Settings.TrueLifespanFactorValue>{0} 倍</LT.Settings.TrueLifespanFactorValue>
 
   <!-- ===== 角色信息与衰老文案 ===== -->
   <LT.CharacterTab.EquivalentAge>等效年龄：{0} 岁（实际 {1} 岁 / 寿命 {2} 年）</LT.CharacterTab.EquivalentAge>

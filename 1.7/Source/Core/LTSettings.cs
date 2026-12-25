@@ -28,6 +28,12 @@ namespace LifespanTheory
         public bool verboseLogging;
 
         /// <summary>
+        /// 寿命论倍率（D28）：达到种族成年锚的殖民者 / 囚犯 / 奴隶的成年衰老倍率；
+        /// 1 倍不介入（保留原版难度设置），范围 1–6、步进 0.5，默认 1 倍。
+        /// </summary>
+        public float trueLifespanMultiplier = LTConstants.DefaultTrueLifespanMultiplier;
+
+        /// <summary>
         /// 是否启用善终机制（D47）：独立开关，不跟随折算总开关；
         /// 关闭后不再掷骰、已挂起的判定也不触发。
         /// </summary>
@@ -48,6 +54,7 @@ namespace LifespanTheory
             Scribe_Values.Look(ref crossSpeciesFactor, "crossSpeciesFactor", LTConstants.DefaultCrossSpeciesFactor);
             Scribe_Values.Look(ref weddingLifespanGapThreshold, "weddingLifespanGapThreshold", LTConstants.DefaultWeddingLifespanGapThreshold);
             Scribe_Values.Look(ref verboseLogging, "verboseLogging", false);
+            Scribe_Values.Look(ref trueLifespanMultiplier, "trueLifespanMultiplier", LTConstants.DefaultTrueLifespanMultiplier);
             Scribe_Values.Look(ref naturalDeathEnabled, "naturalDeathEnabled", true);
             Scribe_Values.Look(ref lastStormUtcTicks, "lastStormUtcTicks", 0L);
         }

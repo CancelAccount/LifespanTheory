@@ -19,6 +19,13 @@ namespace LifespanTheory
         public static bool ScaleEnabled => Settings != null && Settings.enabled;
 
         /// <summary>
+        /// 寿命论倍率（设置项 <c>trueLifespanMultiplier</c>）当前值；设置尚未初始化时回落默认值 1 倍。
+        /// 独立于折算总开关与善终开关；1 倍表示不介入，供成年衰老倍率补丁读取。
+        /// </summary>
+        public static float TrueLifespanMultiplier =>
+            Settings != null ? Settings.trueLifespanMultiplier : LTConstants.DefaultTrueLifespanMultiplier;
+
+        /// <summary>
         /// 构造函数：从 ModContentPack 加载（或创建）持久化设置。
         /// </summary>
         /// <param name="content">本 mod 的内容包，由游戏注入。</param>
@@ -79,7 +86,22 @@ namespace LifespanTheory
                 LTConstants.MinWeddingLifespanGapThreshold,
                 LTConstants.MaxWeddingLifespanGapThreshold));
 
-            // 修短随化（老年）篇：善终开关（D47）。设置页分组展示是总览既有约定，待统一分组 UI 时一并整理。
+            // 修短随化（老年）篇：寿命论倍率滑条（D28）与善终开关（D47）。
+            // 设置页分组展示是总览既有约定，待统一分组 UI 时一并整理。
+            string lifespanLabel = "LT.Settings.TrueLifespanMultiplier".Translate().Resolve()
+                + "  " + "LT.Settings.TrueLifespanFactorValue".Translate(
+                    Settings.trueLifespanMultiplier.ToString("0.#"));
+            listing.Label(
+                lifespanLabel,
+                -1f,
+                new TipSignal("LT.Settings.TrueLifespanMultiplierTip".Translate().Resolve()));
+            float rawLifespanMultiplier = listing.Slider(
+                Settings.trueLifespanMultiplier,
+                LTConstants.MinTrueLifespanMultiplier,
+                LTConstants.MaxTrueLifespanMultiplier);
+            Settings.trueLifespanMultiplier = Mathf.Round(
+                rawLifespanMultiplier / LTConstants.TrueLifespanMultiplierStep)
+                * LTConstants.TrueLifespanMultiplierStep;
             listing.CheckboxLabeled(
                 "LT.Settings.NaturalDeath".Translate(),
                 ref Settings.naturalDeathEnabled,

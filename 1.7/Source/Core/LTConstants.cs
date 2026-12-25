@@ -8,11 +8,58 @@ namespace LifespanTheory
     /// </summary>
     internal static class LTConstants
     {
-        /// <summary>人类成年锚（HumanlikeAdult 的 minAge），分段映射的未成年段终点。</summary>
+        /// <summary>人类儿童阶段结束 / 青年起点（HumanlikeTeenager 的 minAge，Biotech 13 岁起 Adult）。</summary>
+        public const float HumanChildStageEndAge = 13f;
+
+        /// <summary>人类婴儿阶段结束（HumanlikeChild 的 minAge，07 成长节点 B1 基准）。</summary>
+        public const float HumanBabyStageEndAge = 3f;
+
+        /// <summary>人类第一个成长时刻（Humanlike 7 岁，07 成长节点 M1 基准）。</summary>
+        public const float HumanGrowthMoment1Age = 7f;
+
+        /// <summary>人类第二个成长时刻（10 岁，07 成长节点 M2 基准）。</summary>
+        public const float HumanGrowthMoment2Age = 10f;
+
+        /// <summary>人类成年锚（HumanlikeAdult 的 minAge），分段映射的青年段终点与成年段起点。</summary>
         public const float HumanAdultAnchor = 18f;
 
         /// <summary>人类寿命（Human race lifeExpectancy），分段映射的成年段终点。</summary>
         public const float HumanLifeExpectancy = 80f;
+
+        // ==== 07 成长进度（D131 / D132） ====
+
+        /// <summary>原版 BiologicalTicksPerTick 的儿童速率插值起点（岁）。</summary>
+        public const float VanillaChildAgingRampStart = 11f;
+
+        /// <summary>原版 BiologicalTicksPerTick 的儿童速率插值终点（岁），此后使用成年倍率。</summary>
+        public const float VanillaChildAgingRampEnd = 20f;
+
+        /// <summary>原版成长点年轻系数（原版 AgeBiologicalYears &lt; 7 时取 0.75）。</summary>
+        public const float VanillaGrowthPointsFactorYoung = 0.75f;
+
+        /// <summary>原版成长点正常系数（第一个成长时刻之后取 1）。</summary>
+        public const float VanillaGrowthPointsFactorNormal = 1f;
+
+        /// <summary>原版 TrySimulateGrowthPoints 随机学习水平下限。</summary>
+        public const float SimulatedLearningLevelMin = 0.2f;
+
+        /// <summary>原版 TrySimulateGrowthPoints 随机学习水平上限。</summary>
+        public const float SimulatedLearningLevelMax = 0.5f;
+
+        /// <summary>RimWorld 一年天数，用于把现实年数换算为成长点模拟天数。</summary>
+        public const float DaysPerYear = 60f;
+
+        /// <summary>寿命论倍率滑条下限（D28）：1 倍不介入，保留原版难度设置。</summary>
+        public const float MinTrueLifespanMultiplier = 1f;
+
+        /// <summary>寿命论倍率滑条上限（D28）：对齐原版难度成年衰老滑条的 1–6 倍范围。</summary>
+        public const float MaxTrueLifespanMultiplier = 6f;
+
+        /// <summary>寿命论倍率滑条步进（D28）：0.5 倍半档调节。</summary>
+        public const float TrueLifespanMultiplierStep = 0.5f;
+
+        /// <summary>寿命论倍率默认值（D28）：1 倍，等同关闭，不覆盖原版难度倍率。</summary>
+        public const float DefaultTrueLifespanMultiplier = MinTrueLifespanMultiplier;
 
         /// <summary>原版未成年保护门与成长因子起点（岁）。</summary>
         public const float VanillaMinorGate = 16f;
