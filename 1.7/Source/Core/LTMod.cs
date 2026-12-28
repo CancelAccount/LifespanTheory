@@ -31,6 +31,8 @@ namespace LifespanTheory
         /// <param name="content">本 mod 的内容包，由游戏注入。</param>
         public LTMod(ModContentPack content) : base(content)
         {
+            // D133：XML def 解析前挂接 HAR ResolveReferences 前缀，捕获种族显式声明的成年锚。
+            LTAlienAnchorCapture.Install();
             Settings = GetSettings<LTSettings>();
         }
 

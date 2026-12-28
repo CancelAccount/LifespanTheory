@@ -216,6 +216,26 @@ namespace LifespanTheory
         }
 
         /// <summary>
+        /// D114：送葬门控阻断（存在非休眠敌人）时发送的 Message，提示安葬暂缓；
+        /// 占位符 {0} 老人短名。
+        /// </summary>
+        private void SendBurialBlockedMessage()
+        {
+            string text = LTConstants.RetirementBurialBlockedMessageKey.Translate(LabelOf(elder));
+            LookTargets targets;
+            if (elderCorpse != null && elderCorpse.Spawned)
+            {
+                targets = new LookTargets(elderCorpse);
+            }
+            else
+            {
+                List<Pawn> living = ActiveMembers();
+                targets = living.Count > 0 ? new LookTargets(living[0]) : new LookTargets();
+            }
+            Messages.Message(text, targets, MessageTypeDefOf.NeutralEvent, false);
+        }
+
+        /// <summary>
         /// D116：住满离开 Letter，参考原版难民与皇权招待任务的完成离开信：
         /// 使用任务专属 PositiveEvent，Label 引用任务名（{0} 任务名），
         /// Text 占位符为 {0} 老人短名、{1} 来源派系名、{2} 殖民地名、{3} 任务名。

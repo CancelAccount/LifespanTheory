@@ -126,7 +126,8 @@ namespace LifespanTheory
         public static float AdultAnchor(Pawn pawn) => ScaleOf(pawn).Adult;
 
         /// <summary>
-        /// 按种族 def 取成年锚（HAR 优先、最后一个 Adult 阶段 minAge 兜底）。
+        /// 按种族 def 取成年锚（D133：仅采纳种族 XML 显式声明的 HAR minAgeForAdulthood；
+        /// 未声明时回落最后一个 Adult 阶段 minAge，不采用 HAR 注入的默认 20）。
         /// 供 07 在启动时计算成长节点并改写阶段 minAge 时复用，不依赖 Pawn 实例。
         /// </summary>
         internal static float AdultAnchorOfRace(ThingDef def)
@@ -137,11 +138,10 @@ namespace LifespanTheory
             if (AdultAnchorCache.TryGetValue(def, out float cached))
                 return cached;
 
-            float? harAnchor = TryGetAlienRaceSetting(def, "minAgeForAdulthood");
             float anchor;
-            if (harAnchor.HasValue)
+            if (LTAlienAnchorCapture.TryGetDeclaredAnchor(def, out float declaredAnchor))
             {
-                anchor = harAnchor.Value;
+                anchor = declaredAnchor;
             }
             else
             {
@@ -193,25 +193,8 @@ namespace LifespanTheory
             return scale;
         }
 
-        /// <summary>
-        /// 反射读取 HAR 的 alienRace.generalSettings 下同名字段 / 属性。
-        /// 不硬引用 AlienRace.dll，未安装 HAR 或字段缺失时返回 null，回落到生命阶段锚。
-        /// </summary>
-        private static float? TryGetAlienRaceSetting(ThingDef def, string memberName)
-        {
-            object? alienRace = ReadMember(def, "alienRace");
-            object? generalSettings = ReadMember(alienRace, "generalSettings");
-            object? value = ReadMember(generalSettings, memberName);
-
-            if (value is int intValue && intValue > 0)
-                return intValue;
-            if (value is float floatValue && floatValue > 0f)
-                return floatValue;
-            return null;
-        }
-
         /// <summary>按名称（忽略大小写）读取 public 实例字段或属性。</summary>
-        private static object? ReadMember(object? target, string name)
+        internal static object? ReadMember(object? target, string name)
         {
             if (target == null)
                 return null;

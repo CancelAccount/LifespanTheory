@@ -24,6 +24,7 @@
 
   <!-- ===== 角色信息与衰老文案 ===== -->
   <LT.CharacterTab.EquivalentAge>等效年龄：{0} 岁（实际 {1} 岁 / 寿命 {2} 年）</LT.CharacterTab.EquivalentAge>
+  <LT.CharacterTab.EquivalentAgeMinor>等效年龄：{0} 岁（实际 {1} 岁 / 寿命 {2} 年，{3} 岁成年）</LT.CharacterTab.EquivalentAgeMinor>
   <LT.RimTalk.EquivalentAge>等效年龄 {0} 岁（实际 {1} 岁 / 寿命 {2} 年）</LT.RimTalk.EquivalentAge>
   <LT.RomanceFactors.EquivalentAge>相对生命周期：{0} {1} 岁 / {2} {3} 岁（差距 {4} 岁）</LT.RomanceFactors.EquivalentAge>
   <LT.Aging.Self.Description>我正在感觉自己的身体走向衰朽，希望{0}不要为我担忧。</LT.Aging.Self.Description>
@@ -67,6 +68,7 @@
   <LT.Retirement.Letter.Neutral.Text>老人{0}被招募，养老任务以中性方式结束，不再结算好感。</LT.Retirement.Letter.Neutral.Text>
   <LT.Retirement.Message.CannotRecruit>{0}无法被招募。</LT.Retirement.Message.CannotRecruit>
   <LT.Retirement.Message.Burial>{0}的子女准备在{2}附近建造一处墓地，让{0}入土为安。</LT.Retirement.Message.Burial>
+  <LT.Retirement.Message.BurialBlocked>{0}的安葬暂缓：附近存在敌对单位，安全后子女会继续尝试安葬。</LT.Retirement.Message.BurialBlocked>
 
   <!-- ===== 养老任务：成员标记与代词 ===== -->
   <LT.Retirement.Marker.Inspect>{0}：{1}后离开</LT.Retirement.Marker.Inspect>

@@ -60,8 +60,14 @@ namespace LifespanTheory
                 }
             }
 
-            if (target == null || lord.CurLordToil == target)
+            if (target == null)
                 return;
+            if (lord.CurLordToil == target)
+            {
+                // 轮询重试：即使已在送葬 toil，也重新分配 duty，避免首次分配时子女未接管而后续不再尝试。
+                target.UpdateAllDuties();
+                return;
+            }
             lord.GotoToil(target);
         }
 

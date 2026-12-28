@@ -384,10 +384,27 @@ namespace LifespanTheory
                 burialGateBlocked = LTRetirementUtility.ScanBurialGate(map).blocked;
                 if (burialGateBlocked)
                 {
+                    if (!burialGateWasBlocked)
+                    {
+                        burialGateWasBlocked = true;
+                        LTLogger.Msg(LTLogModule.Retirement,
+                            "送葬门控阻断：地图存在非休眠敌人，暂缓安葬（敌人清空后每 250 tick 自动重试）。");
+                        SendBurialBlockedMessage();
+                    }
                     ReleaseLord();
                     return;
                 }
+                if (burialGateWasBlocked)
+                {
+                    burialGateWasBlocked = false;
+                    LTLogger.Msg(LTLogModule.Retirement, "送葬门控解除：恢复安葬流程。");
+                }
                 SetLordPhase(LTRetirementLordPhase.Burial);
+                if (!burialDutyLogged && FindRetirementLord() != null)
+                {
+                    burialDutyLogged = true;
+                    LTLogger.Msg(LTLogModule.Retirement, "子女已进入送葬 Lord，开始尝试安葬行为。");
+                }
                 return;
             }
 

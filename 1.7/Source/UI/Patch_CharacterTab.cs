@@ -32,6 +32,8 @@ namespace LifespanTheory
         private static int cachedEquivalentTenths;
         private static int cachedActualYears;
         private static int cachedLifespanYears;
+        private static int cachedAdultTenths;
+        private static bool cachedMinor;
         private static string? cachedText;
 
         /// <summary>取页面当前显示的 pawn；反射不可用时返回 null。</summary>
@@ -57,28 +59,43 @@ namespace LifespanTheory
             float equivalent = LTAgeScaleUtility.EquivalentAge(pawn);
             float actual = pawn.ageTracker.AgeBiologicalYearsFloat;
             float lifespan = LTAgeScaleUtility.EffectiveLifespan(pawn);
+            float adultAnchor = LTAgeScaleUtility.AdultAnchor(pawn);
 
             // 与文案格式化精度对齐的比较键（"0.0" 与 "0"），避免年龄连续增长导致每帧重建字符串。
             int equivalentTenths = Mathf.FloorToInt(equivalent * 10f + 0.5f);
             int actualYears = Mathf.FloorToInt(actual + 0.5f);
             int lifespanYears = Mathf.FloorToInt(lifespan + 0.5f);
+            int adultTenths = Mathf.FloorToInt(adultAnchor * 10f + 0.5f);
+
+            // D134：未成年人（按显示的实际年龄小于成年锚）追加“X 岁成年”声明，避免等效年龄被误解。
+            bool isMinor = adultAnchor > 0f && actualYears < adultAnchor;
 
             if (cachedText == null
                 || !ReferenceEquals(pawn, cachedPawn)
                 || cachedCardSize != cardSize
                 || cachedEquivalentTenths != equivalentTenths
                 || cachedActualYears != actualYears
-                || cachedLifespanYears != lifespanYears)
+                || cachedLifespanYears != lifespanYears
+                || cachedAdultTenths != adultTenths
+                || cachedMinor != isMinor)
             {
                 cachedPawn = pawn;
                 cachedCardSize = cardSize;
                 cachedEquivalentTenths = equivalentTenths;
                 cachedActualYears = actualYears;
                 cachedLifespanYears = lifespanYears;
-                cachedText = "LT.CharacterTab.EquivalentAge".Translate(
-                    equivalent.ToString("0.0"),
-                    actual.ToString("0"),
-                    lifespan.ToString("0"));
+                cachedAdultTenths = adultTenths;
+                cachedMinor = isMinor;
+                cachedText = isMinor
+                    ? "LT.CharacterTab.EquivalentAgeMinor".Translate(
+                        equivalent.ToString("0.0"),
+                        actual.ToString("0"),
+                        lifespan.ToString("0"),
+                        adultAnchor.ToString("0.#"))
+                    : "LT.CharacterTab.EquivalentAge".Translate(
+                        equivalent.ToString("0.0"),
+                        actual.ToString("0"),
+                        lifespan.ToString("0"));
             }
 
             return cachedText!;

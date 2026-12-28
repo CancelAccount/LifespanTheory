@@ -15,6 +15,10 @@ namespace LifespanTheory
     {
         // ================= 送葬 =================
 
+        // 仅运行时用于日志去重，不写入存档。
+        private bool burialGateWasBlocked;
+        private bool burialDutyLogged;
+
         private void UpdateBurialState(int now, Map map)
         {
             if (!burialPending)
