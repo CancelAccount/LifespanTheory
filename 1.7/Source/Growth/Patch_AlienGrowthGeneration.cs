@@ -11,6 +11,7 @@ namespace LifespanTheory
     /// 07 生成链路修正：
     /// - PawnGenerator.GenerateTraits / GenerateSkills：把 GrowthUtility.IsGrowthBirthday 换成按 pawn 判定，
     ///   并把 GenerateSkills 的儿童分支门槛 13 换成 07 成长结束节点；
+    /// - GenerateTraits 后缀：M3 &lt; 13 的命中外星青年（如显式 13 压缩后 M3 = 9）补齐性取向特质；
     /// - TryGenerateSexualityTraitFor：命中外星在 M3 前拒绝发放性取向特质；
     /// - ChoiceLetter_GrowthMoment.MakeChoices：命中外星在 M3 成长时刻补发（等价原版 13 岁）。
     /// </summary>
@@ -49,6 +50,28 @@ namespace LifespanTheory
                     }
                     yield return instruction;
                 }
+            }
+
+            /// <summary>
+            /// 后缀：Biotech 激活时原版仅在 AgeBiologicalYears ≥ 13 才调用 TryGenerateSexualityTraitFor，
+            /// 命中外星 M3 &lt; 13 时（如显式 13 压缩后的 M3 = 9）为 M3 ≤ 年龄 &lt; 13 的生成青年补发；
+            /// ≥ 13 时原版已调用，不重复掷骰。
+            /// </summary>
+            [HarmonyPostfix]
+            public static void Postfix(Pawn pawn, PawnGenerationRequest request)
+            {
+                if (!ModsConfig.BiotechActive || pawn == null)
+                    return;
+
+                if (!LTGrowthUtility.TryGetNodes(pawn, out LTGrowthUtility.GrowthNodes nodes))
+                    return;
+
+                int childStageEndAge = (int)LTConstants.HumanChildStageEndAge;
+                int age = pawn.ageTracker.AgeBiologicalYears;
+                if (age < nodes.Moment3Age || age >= childStageEndAge)
+                    return;
+
+                PawnGenerator.TryGenerateSexualityTraitFor(pawn, request.AllowGay);
             }
         }
 

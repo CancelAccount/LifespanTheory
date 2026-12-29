@@ -170,8 +170,9 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 青年起点 / 儿童阶段结束年龄：委托 07 成长节点 M3（命中外星返回各阶段间隔向上取整后的 M3，
-        /// 如米莉拉 60；人类与成年锚不高于 18 的种族返回原版 13），供 06 加速起点统一使用。
+        /// 青年起点 / 儿童阶段结束年龄：委托 07 成长节点 M3（命中外星返回缩放后的 M3，如米莉拉 60、
+        /// 显式 13 标准骨架种族压缩为 9；人类、未声明成年锚与被自定义童年保护跳过的种族返回原版 13），
+        /// 供 06 加速起点统一使用。
         /// </summary>
         public static float YouthStartAge(Pawn pawn) => LTGrowthUtility.YouthStartAge(pawn);
 

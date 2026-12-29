@@ -49,6 +49,9 @@ namespace LifespanTheory
         /// <summary>RimWorld 一年天数，用于把现实年数换算为成长点模拟天数。</summary>
         public const float DaysPerYear = 60f;
 
+        /// <summary>标准童年骨架判定：阶段边界（0 / 3 / 13 / 18）浮点比较容差（D134）。</summary>
+        public const float StageAgeMatchTolerance = 0.001f;
+
         /// <summary>寿命论倍率滑条下限（D28）：1 倍不介入，保留原版难度设置。</summary>
         public const float MinTrueLifespanMultiplier = 1f;
 

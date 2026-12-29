@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
@@ -6,15 +7,16 @@ using Verse;
 namespace LifespanTheory
 {
     /// <summary>
-    /// 07 成长进度工具：为成年锚大于 18 的外星 Humanlike 种族计算拉伸后的成长时间轴，
+    /// 07 成长进度工具：为显式声明 HAR 成年锚且童年骨架标准的外星 Humanlike 种族计算缩放后的成长时间轴，
     /// 启动时改写内存中的生命阶段 / 工作门限 minAge，并提供速率换算、成长点模拟与生成 / UI 判定助手。
-    /// 节点公式（D131，各阶段间隔向上取整）：B1 = ceil(3×Scale)、M1 = B1 + ceil(4×Scale)、
-    /// M2 = M1 + ceil(3×Scale)、M3 = M2 + ceil(3×Scale)，成年锚保持原值；Scale = 成年锚 / 18。
+    /// 节点公式（D131 / D134）：Scale = 显式成年锚 / 18；Scale > 1 按阶段间隔向上取整（B1=ceil(3S)、
+    /// M1=B1+ceil(4S)、M2=M1+ceil(3S)、M3=M2+ceil(3S)）；Scale < 1 绝对就近取整（B1=round(3S)、
+    /// M1=round(7S)、M2=round(10S)、M3=round(13S)）；成年锚保持原值。自定义童年阶段逻辑的种族保护跳过。
     /// </summary>
     public static class LTGrowthUtility
     {
         /// <summary>
-        /// 命中外星种族的成长节点（按 def 缓存；仅在 AdultAnchor 大于 18 的外星 Humanlike 上启用）。
+        /// 命中外星种族的成长节点（按 def 缓存；仅在显式声明且通过标准童年骨架 / 成长配置 / 节点校验的种族上启用）。
         /// PreTeenAge 仅用于存在多个 Child 阶段时的外观边界，不参与成长点与成长时刻。
         /// </summary>
         public readonly struct GrowthNodes
@@ -106,7 +108,7 @@ namespace LifespanTheory
             return activeDefs.Count;
         }
 
-        /// <summary>判断 pawn 是否为命中外星并返回其成长节点；人类、成年锚 ≤ 18 与排除种族返回 false。</summary>
+        /// <summary>判断 pawn 是否为命中外星并返回其成长节点；人类、未声明成年锚、自定义童年逻辑与校验失败种族返回 false。</summary>
         public static bool TryGetNodes(Pawn pawn, out GrowthNodes nodes)
         {
             nodes = default;
@@ -129,8 +131,8 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 青年起点 / 儿童阶段结束年龄：命中外星返回 M3（米莉拉 60），
-        /// 人类与成年锚 ≤ 18 的种族返回原版 13。供 06 加速起点统一使用。
+        /// 青年起点 / 儿童阶段结束年龄：命中外星返回 M3（米莉拉 60；显式 13 标准骨架种族压缩为 9），
+        /// 人类与未命中 / 被保护跳过的种族返回原版 13。供 06 加速起点统一使用。
         /// </summary>
         public static float YouthStartAge(Pawn pawn)
         {
@@ -184,9 +186,11 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 成长段年龄速率换算（D132）：生物年龄 &lt; 成年锚且不在成长舱内时，
+        /// 成长段年龄速率换算（D132 / D134）：生物年龄 &lt; 成年锚且不在成长舱内时，
         /// 把原版结果按 (Scale × R(bio / Scale)) / R(bio) 比例换算，使等效年龄按原版曲线推进；
-        /// 以比例保留基因因子与其他 mod 的乘性修改，成年锚之后回落原版。
+        /// 以比例保留基因因子与其他 mod 的乘性修改。生物年龄 ≥ 成年锚后统一按成年倍率：
+        /// 比例 AdultAgingMultiplier / R(bio)，成年锚 ≥ 20 时等价原版，成年锚 &lt; 20 时移除原版
+        /// 按原始生物年龄残留的 11–20 岁儿童→成人 ramp，避免显式 13 岁等种族成年后仍以约 3.67× 加速衰老。
         /// </summary>
         public static float AdjustBiologicalTicksPerTick(Pawn pawn, Pawn_AgeTracker tracker, GrowthNodes nodes, float vanillaResult)
         {
@@ -194,11 +198,18 @@ namespace LifespanTheory
                 return vanillaResult;
 
             float bioAge = tracker.AgeBiologicalYearsFloat;
-            if (bioAge >= nodes.AdultAnchor)
-                return vanillaResult;
-
             float childRate = tracker.ChildAgingMultiplier;
             float adultRate = tracker.AdultAgingMultiplier;
+
+            if (bioAge >= nodes.AdultAnchor)
+            {
+                float rawRate = VanillaAgingRate(bioAge, childRate, adultRate);
+                if (adultRate <= 0f || rawRate <= 0f)
+                    return vanillaResult;
+
+                return vanillaResult * (adultRate / rawRate);
+            }
+
             float humanRate = VanillaAgingRate(bioAge / nodes.Scale, childRate, adultRate);
             float vanillaRate = VanillaAgingRate(bioAge, childRate, adultRate);
             if (humanRate <= 0f || vanillaRate <= 0f)
@@ -356,7 +367,8 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 构建种族节点：仅支持成年锚 &gt; 18 的外星 Humanlike，且生命阶段含 Baby、Child、Adult 三类。
+        /// 构建种族节点：仅支持显式声明 HAR 成年锚（D133，≠18）且通过标准童年骨架、
+        /// 标准 HAR 成长配置与节点合法性校验的外星 Humanlike；自定义童年逻辑种族保护跳过（D134）。
         /// </summary>
         private static CacheEntry BuildEntry(ThingDef def)
         {
@@ -365,13 +377,18 @@ namespace LifespanTheory
             if (!LTAgeScaleUtility.IsSupportedRace(def) || !def.race.Humanlike)
                 return new CacheEntry(false, default);
 
-            float anchor = LTAgeScaleUtility.AdultAnchorOfRace(def);
-            if (anchor <= LTConstants.HumanAdultAnchor)
+            // 仅显式声明的 HAR 成年锚参与 07；未声明 / 回退锚属于种族自有阶段逻辑，直接跳过。
+            if (!LTAlienAnchorCapture.TryGetDeclaredAnchor(def, out float anchor))
                 return new CacheEntry(false, default);
+            if (anchor <= 0f || Mathf.Abs(anchor - LTConstants.HumanAdultAnchor) < LTConstants.StageAgeMatchTolerance)
+                return new CacheEntry(false, default);
+
+            // 先让 01 缓存原始成年锚，再执行后面的生命阶段改写。
+            LTAgeScaleUtility.AdultAnchorOfRace(def);
 
             List<LifeStageAge> stages = def.race.lifeStageAges;
             if (stages == null || stages.Count == 0)
-                return new CacheEntry(false, default);
+                return Skip(def, "无生命阶段");
 
             int babyIndex = -1;
             int firstChild = -1;
@@ -401,20 +418,43 @@ namespace LifespanTheory
                 }
             }
 
-            if (babyIndex < 0 || firstChild < 0 || firstAdult < 0 || lastAdult < firstAdult)
-                return new CacheEntry(false, default);
+            if (!HasStandardChildhoodLayout(stages, babyIndex, firstChild, lastChild, firstAdult, lastAdult))
+                return Skip(def, "自定义童年阶段布局");
+            if (!HasStandardGrowthSettings(def))
+                return Skip(def, "自定义成长时刻 / 成长系数配置");
 
             float scale = anchor / LTConstants.HumanAdultAnchor;
-            int babyEnd = Mathf.CeilToInt(LTConstants.HumanBabyStageEndAge * scale);
-            int moment1 = babyEnd + Mathf.CeilToInt((LTConstants.HumanGrowthMoment1Age - LTConstants.HumanBabyStageEndAge) * scale);
-            int moment2 = moment1 + Mathf.CeilToInt((LTConstants.HumanGrowthMoment2Age - LTConstants.HumanGrowthMoment1Age) * scale);
-            int moment3 = moment2 + Mathf.CeilToInt((LTConstants.HumanChildStageEndAge - LTConstants.HumanGrowthMoment2Age) * scale);
+            int babyEnd;
+            int moment1;
+            int moment2;
+            int moment3;
+            if (scale > 1f)
+            {
+                // D131：成年锚 > 18，按阶段间隔向上取整，延长等效成长时间。
+                babyEnd = Mathf.CeilToInt(LTConstants.HumanBabyStageEndAge * scale);
+                moment1 = babyEnd + Mathf.CeilToInt((LTConstants.HumanGrowthMoment1Age - LTConstants.HumanBabyStageEndAge) * scale);
+                moment2 = moment1 + Mathf.CeilToInt((LTConstants.HumanGrowthMoment2Age - LTConstants.HumanGrowthMoment1Age) * scale);
+                moment3 = moment2 + Mathf.CeilToInt((LTConstants.HumanChildStageEndAge - LTConstants.HumanGrowthMoment2Age) * scale);
+            }
+            else
+            {
+                // D134：显式成年锚 < 18，绝对就近取整，贴近人类 3 / 7 / 10 / 13 对应现实时间。
+                babyEnd = RoundAge(LTConstants.HumanBabyStageEndAge * scale);
+                moment1 = RoundAge(LTConstants.HumanGrowthMoment1Age * scale);
+                moment2 = RoundAge(LTConstants.HumanGrowthMoment2Age * scale);
+                moment3 = RoundAge(LTConstants.HumanChildStageEndAge * scale);
+            }
+
+            if (!AreNodesValid(babyEnd, moment1, moment2, moment3, anchor))
+                return Skip(def, $"节点校验失败（{babyEnd}/{moment1}/{moment2}/{moment3}/{anchor:0.##}）");
 
             int preTeenAge = 0;
-            if (lastChild > firstChild)
+            if (lastChild > firstChild && TryGetStageMinAge(stages, lastChild, out float rawPreTeenAge))
             {
-                float rawPreTeenAge = stages[lastChild].minAge;
-                preTeenAge = Mathf.Clamp(Mathf.CeilToInt(rawPreTeenAge * scale), babyEnd + 1, moment3 - 1);
+                int scaledPreTeen = scale > 1f
+                    ? Mathf.CeilToInt(rawPreTeenAge * scale)
+                    : RoundAge(rawPreTeenAge * scale);
+                preTeenAge = Mathf.Clamp(scaledPreTeen, babyEnd + 1, moment3 - 1);
             }
 
             GrowthNodes nodes = new GrowthNodes(
@@ -433,7 +473,139 @@ namespace LifespanTheory
             return new CacheEntry(true, nodes);
         }
 
-        /// <summary>把生命阶段的原始 minAge 映射为缩放后的值：确认节点精确对应，其余视觉边界按 ceil(原值×Scale)。</summary>
+        /// <summary>正数四舍五入（half-up / 远离零）；用于 Scale &lt; 1 的节点与 PreTeen 外观边界。</summary>
+        private static int RoundAge(float value)
+        {
+            return Mathf.FloorToInt(value + 0.5f);
+        }
+
+        /// <summary>
+        /// 标准童年骨架校验（D134）：4 或 5 个阶段，顺序为 Baby(0) → Child(3) → [PreTeen(3&lt;x&lt;13)] →
+        /// Teen(Adult,13) → Adult(Adult,18)，不允许额外阶段（Elder / Ancient）或自定义边界；防止压缩自带童年设计的种族。
+        /// </summary>
+        private static bool HasStandardChildhoodLayout(
+            List<LifeStageAge> stages,
+            int babyIndex,
+            int firstChild,
+            int lastChild,
+            int firstAdult,
+            int lastAdult)
+        {
+            if (stages.Count < 4 || stages.Count > 5)
+                return false;
+            if (babyIndex != 0 || firstChild != 1)
+                return false;
+            if (lastChild != firstChild && lastChild != firstChild + 1)
+                return false;
+            if (firstAdult != lastChild + 1 || lastAdult != firstAdult + 1 || lastAdult != stages.Count - 1)
+                return false;
+
+            if (!TryGetStageMinAge(stages, 0, out float babyMinAge) || !Approximately(babyMinAge, 0f))
+                return false;
+            if (!TryGetStageMinAge(stages, firstChild, out float childMinAge)
+                || !Approximately(childMinAge, LTConstants.HumanBabyStageEndAge))
+                return false;
+            if (!TryGetStageMinAge(stages, firstAdult, out float teenMinAge)
+                || !Approximately(teenMinAge, LTConstants.HumanChildStageEndAge))
+                return false;
+            if (!TryGetStageMinAge(stages, lastAdult, out float adultMinAge)
+                || !Approximately(adultMinAge, LTConstants.HumanAdultAnchor))
+                return false;
+
+            if (lastChild > firstChild)
+            {
+                if (!TryGetStageMinAge(stages, lastChild, out float preTeenMinAge))
+                    return false;
+                if (preTeenMinAge <= LTConstants.HumanBabyStageEndAge || preTeenMinAge >= LTConstants.HumanChildStageEndAge)
+                    return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>浮点边界比较：使用统一容差，避免 XML 小数表示误差。</summary>
+        private static bool Approximately(float value, float expected)
+        {
+            return Mathf.Abs(value - expected) <= LTConstants.StageAgeMatchTolerance;
+        }
+
+        /// <summary>读取指定阶段 minAge；阶段或其 def 缺失时返回 false。</summary>
+        private static bool TryGetStageMinAge(List<LifeStageAge> stages, int index, out float minAge)
+        {
+            LifeStageAge? stage = stages[index];
+            if (stage == null)
+            {
+                minAge = 0f;
+                return false;
+            }
+
+            minAge = stage.minAge;
+            return true;
+        }
+
+        /// <summary>
+        /// 标准 HAR 成长配置校验（D134）：`growthAges` 为空或恰为 {7,10,13}，
+        /// `growthFactorByAge` 为空；自定义成长时刻 / 成长系数曲线（如 Gerzee、Monolyn）视为自带童年逻辑并跳过。
+        /// </summary>
+        private static bool HasStandardGrowthSettings(ThingDef def)
+        {
+            object? alienRace = LTAgeScaleUtility.ReadMember(def, "alienRace");
+            object? generalSettings = LTAgeScaleUtility.ReadMember(alienRace, "generalSettings");
+            if (generalSettings == null)
+                return true;
+
+            if (LTAgeScaleUtility.ReadMember(generalSettings, "growthFactorByAge") != null)
+                return false;
+
+            object? growthAges = LTAgeScaleUtility.ReadMember(generalSettings, "growthAges");
+            if (growthAges == null)
+                return true;
+            if (!(growthAges is IEnumerable ages))
+                return false;
+
+            int expected1 = Mathf.RoundToInt(LTConstants.HumanGrowthMoment1Age);
+            int expected2 = Mathf.RoundToInt(LTConstants.HumanGrowthMoment2Age);
+            int expected3 = Mathf.RoundToInt(LTConstants.HumanChildStageEndAge);
+            int index = 0;
+            foreach (object? item in ages)
+            {
+                if (!(item is int age))
+                    return false;
+
+                int expected = index == 0 ? expected1 : index == 1 ? expected2 : index == 2 ? expected3 : -1;
+                if (age != expected)
+                    return false;
+                index++;
+            }
+
+            return index == 3;
+        }
+
+        /// <summary>节点合法性校验（D134）：正整数、严格递增、M3 不超过成年锚，并覆盖生成器与文案的最低年龄门槛。</summary>
+        private static bool AreNodesValid(int babyEnd, int moment1, int moment2, int moment3, float anchor)
+        {
+            if (babyEnd < 1)
+                return false;
+            if (moment1 <= babyEnd || moment2 <= moment1 || moment3 <= moment2)
+                return false;
+            if (moment3 >= anchor)
+                return false;
+            if (moment1 < Mathf.RoundToInt(LTConstants.HumanBabyStageEndAge))
+                return false;
+            if (moment3 < Mathf.RoundToInt(LTConstants.HumanGrowthMoment1Age))
+                return false;
+
+            return true;
+        }
+
+        /// <summary>记录并跳过不适用 07 的候选种族（仅显式声明且经基础筛选后的种族会走到这里）。</summary>
+        private static CacheEntry Skip(ThingDef def, string reason)
+        {
+            LTLogger.Debug(LTLogModule.Core, $"跳过 07 成长缩放 {def.defName}：{reason}");
+            return new CacheEntry(false, default);
+        }
+
+        /// <summary>把生命阶段的原始 minAge 映射为缩放后的值：标准骨架各角色精确对应节点，其余边界按 Scale 分支取整。</summary>
         private static float MapStageMinAge(GrowthNodes nodes, int index, float originalMinAge)
         {
             if (index == nodes.FirstChildStageIndex)
