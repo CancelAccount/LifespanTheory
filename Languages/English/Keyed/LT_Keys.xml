@@ -71,6 +71,7 @@
   <LT.Retirement.Message.CannotRecruit>{0} cannot be recruited.</LT.Retirement.Message.CannotRecruit>
   <LT.Retirement.Message.Burial>{0}'s children are preparing to build a grave near {2} so {0} can be laid to rest.</LT.Retirement.Message.Burial>
   <LT.Retirement.Message.BurialBlocked>{0}'s burial is postponed: hostile units are nearby. {0}'s children will keep trying to bury {0} once it is safe.</LT.Retirement.Message.BurialBlocked>
+  <LT.Retirement.Message.JoinArrivalFailed>{2} accepted {0}'s join request, but there is no valid arrival spot on the map, so {0} could not enter yet.</LT.Retirement.Message.JoinArrivalFailed>
 
   <!-- ===== 养老任务：成员标记与代词 ===== -->
   <LT.Retirement.Marker.Inspect>{0}: leaving in {1}</LT.Retirement.Marker.Inspect>

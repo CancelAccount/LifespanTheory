@@ -116,6 +116,16 @@ namespace LifespanTheory
                 map, CellFinder.EdgeRoadChance_Hostile, out IntVec3 edgeCell)
                 ? edgeCell
                 : DropCellFinder.TradeDropSpot(map);
+            // 极端封闭 / 无 TradeDropSpot 的箱庭地图：再退到原版随机落点，仍无效则只记录警告，
+            // 避免以 IntVec3.Invalid 调 GenSpawn；专门适配留待实际反馈。
+            if (!cell.IsValid)
+                cell = DropCellFinder.RandomDropSpot(map);
+            if (!cell.IsValid)
+            {
+                LTLogger.Warn(LTLogModule.Retirement, "子女加入入场：地图无可用落点，跳过生成。");
+                return;
+            }
+
             GenSpawn.Spawn(pawn, cell, map);
         }
 

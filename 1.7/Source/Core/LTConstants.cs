@@ -238,6 +238,8 @@ namespace LifespanTheory
         public const string RetirementLetterNeutralLabelKey = "LT.Retirement.Letter.Neutral.Label";
         public const string RetirementLetterNeutralTextKey = "LT.Retirement.Letter.Neutral.Text";
         public const string RetirementCannotRecruitMessageKey = "LT.Retirement.Message.CannotRecruit";
+        /// <summary>子女加入请求接受后入场失败（无可用落点）的提示 Message（{0}=子女短名）。</summary>
+        public const string RetirementJoinArrivalFailedMessageKey = "LT.Retirement.Message.JoinArrivalFailed";
         /// <summary>选中养老任务成员时的离开倒计时标记（{0}=剩余时间，D107）。</summary>
         public const string RetirementMarkerInspectKey = "LT.Retirement.Marker.Inspect";
         /// <summary>已住满 / 获准离开后的“即将离开”标记（D107）。</summary>

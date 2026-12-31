@@ -69,6 +69,7 @@
   <LT.Retirement.Message.CannotRecruit>{0}无法被招募。</LT.Retirement.Message.CannotRecruit>
   <LT.Retirement.Message.Burial>{0}的子女准备在{2}附近建造一处墓地，让{0}入土为安。</LT.Retirement.Message.Burial>
   <LT.Retirement.Message.BurialBlocked>{0}的安葬暂缓：附近存在敌对单位，安全后子女会继续尝试安葬。</LT.Retirement.Message.BurialBlocked>
+  <LT.Retirement.Message.JoinArrivalFailed>{2}接受了{0}的加入请求，但当前地图没有可用落点，{0}暂时无法入场。</LT.Retirement.Message.JoinArrivalFailed>
 
   <!-- ===== 养老任务：成员标记与代词 ===== -->
   <LT.Retirement.Marker.Inspect>{0}：{1}后离开</LT.Retirement.Marker.Inspect>

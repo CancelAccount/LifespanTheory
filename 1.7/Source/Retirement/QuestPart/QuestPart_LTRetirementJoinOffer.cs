@@ -146,6 +146,18 @@ namespace LifespanTheory
                     Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Decide);
             }
 
+            if (!arrived)
+            {
+                LTLogger.Warn(LTLogModule.Retirement,
+                    $"子女 {pawn.LabelShort} 接受加入但入场失败：无可用落点，已退回世界 pawn，跳过加入成功信。");
+                Messages.Message(
+                    LTConstants.RetirementJoinArrivalFailedMessageKey.Translate(pawn.LabelShort, string.Empty, colonyName),
+                    MessageTypeDefOf.NegativeEvent,
+                    false);
+                TryFinishWhenEmpty();
+                return;
+            }
+
             string label = LTConstants.RetirementLetterJoinAcceptedLabelKey.Translate(pawn.LabelShort);
             string text = LTConstants.RetirementLetterJoinAcceptedTextKey.Translate(pawn.LabelShort, colonyName);
             // 加入成功信使用原版 StandardLetter（PositiveEvent）：携带 LookTargets(pawn)，信件窗口自动提供「跳转到位置」。
