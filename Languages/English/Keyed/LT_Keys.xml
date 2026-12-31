@@ -12,7 +12,7 @@
   <LT.Settings.Enabled>Enable life-stage scaling</LT.Settings.Enabled>
   <LT.Settings.EnabledTip>Romance chance is evaluated by life-stage-equivalent age instead of absolute age gap; disable to restore vanilla behavior.</LT.Settings.EnabledTip>
   <LT.Settings.VerboseLog>Verbose logging</LT.Settings.VerboseLog>
-  <LT.Settings.VerboseLogTip>Enable for troubleshooting; keep off during normal play.</LT.Settings.VerboseLogTip>
+  <LT.Settings.VerboseLogTip>Debug builds only: enables verbose debug logging for troubleshooting; keep off during normal play.</LT.Settings.VerboseLogTip>
   <LT.Settings.AllowMinorRomance>Disable the minor-romance gate</LT.Settings.AllowMinorRomance>
   <LT.Settings.AllowMinorRomanceTip>Disables the vanilla age-16 protection gate for non-short-lived species, lowering it to age-13. (If you pick this, brace yourself for a shock.)</LT.Settings.AllowMinorRomanceTip>
   <LT.Settings.CrossSpeciesFactor>Cross-species romance factor</LT.Settings.CrossSpeciesFactor>
@@ -54,6 +54,35 @@
   <LT.Debug.NaturalDeath.NotEligible>This pawn is not eligible for natural death.</LT.Debug.NaturalDeath.NotEligible>
   <LT.Debug.NaturalDeath.Chance>Show natural death chance</LT.Debug.NaturalDeath.Chance>
   <LT.Debug.NaturalDeath.ChanceResult>Natural death chance: {0}</LT.Debug.NaturalDeath.ChanceResult>
+
+  <!-- ===== 10 老年病：调试动作 ===== -->
+  <LT.Debug.OldAge.AddRheumatismStiffness>Old age: give rheumatism (stiffness)</LT.Debug.OldAge.AddRheumatismStiffness>
+  <LT.Debug.OldAge.AddRheumatismAches>Old age: give rheumatism (aches)</LT.Debug.OldAge.AddRheumatismAches>
+  <LT.Debug.OldAge.AddRheumatismInfirmity>Old age: give rheumatism (infirmity)</LT.Debug.OldAge.AddRheumatismInfirmity>
+  <LT.Debug.OldAge.AdvanceRheumatism>Old age: rheumatism severity +0.25</LT.Debug.OldAge.AdvanceRheumatism>
+  <LT.Debug.OldAge.ApplyFullCare>Old age: simulate full-quality tending (7 days)</LT.Debug.OldAge.ApplyFullCare>
+  <LT.Debug.OldAge.ExpireCare>Old age: simulate tending expiry</LT.Debug.OldAge.ExpireCare>
+  <LT.Debug.OldAge.RemoveRheumatism>Old age: remove rheumatism</LT.Debug.OldAge.RemoveRheumatism>
+  <LT.Debug.OldAge.AddAgeSpots>Old age: give age spots</LT.Debug.OldAge.AddAgeSpots>
+  <LT.Debug.OldAge.RemoveAgeSpots>Old age: remove age spots</LT.Debug.OldAge.RemoveAgeSpots>
+  <LT.Debug.OldAge.AddMemoryWear>Old age: give memory wear</LT.Debug.OldAge.AddMemoryWear>
+  <LT.Debug.OldAge.RemoveMemoryWear>Old age: remove memory wear</LT.Debug.OldAge.RemoveMemoryWear>
+  <LT.Debug.OldAge.TriggerWanderSad>Old age: trigger sad wander</LT.Debug.OldAge.TriggerWanderSad>
+  <LT.Debug.OldAge.ShowStatus>Old age: show disease status</LT.Debug.OldAge.ShowStatus>
+  <LT.Debug.OldAge.DefMissing>Missing HediffDef: {0}</LT.Debug.OldAge.DefMissing>
+  <LT.Debug.OldAge.RheumatismMissing>This pawn has no rheumatism.</LT.Debug.OldAge.RheumatismMissing>
+  <LT.Debug.OldAge.TendUnavailable>Rheumatism has no TendDuration comp; cannot simulate tending.</LT.Debug.OldAge.TendUnavailable>
+  <LT.Debug.OldAge.RheumatismSet>Rheumatism severity set to {0}</LT.Debug.OldAge.RheumatismSet>
+  <LT.Debug.OldAge.RheumatismAdvanced>Rheumatism severity: {0} → {1}</LT.Debug.OldAge.RheumatismAdvanced>
+  <LT.Debug.OldAge.CareApplied>Simulated full-quality tending (tendTicksLeft = {0})</LT.Debug.OldAge.CareApplied>
+  <LT.Debug.OldAge.CareExpired>Simulated tending expiry (tendTicksLeft = 0)</LT.Debug.OldAge.CareExpired>
+  <LT.Debug.OldAge.NoBrain>This pawn has no brain part; cannot give memory wear.</LT.Debug.OldAge.NoBrain>
+  <LT.Debug.OldAge.WanderBlocked>This pawn cannot enter the sad wander mental state right now.</LT.Debug.OldAge.WanderBlocked>
+  <LT.Debug.OldAge.StatusNone>none</LT.Debug.OldAge.StatusNone>
+  <LT.Debug.OldAge.StatusPresent>present</LT.Debug.OldAge.StatusPresent>
+  <LT.Debug.OldAge.StatusRheumatismTended>severity {0}, stage {1}, tended ({2} ticks left)</LT.Debug.OldAge.StatusRheumatismTended>
+  <LT.Debug.OldAge.StatusRheumatismUntended>severity {0}, stage {1}, untended</LT.Debug.OldAge.StatusRheumatismUntended>
+  <LT.Debug.OldAge.Status>Age {0} / lifespan {1} ({2})\nRheumatism: {3}\nAge spots: {4}\nMemory wear: {5} (absolute age threshold 150)</LT.Debug.OldAge.Status>
 
   <!-- ===== 养老任务：到达与结算 Letter（{0} 老人短名，{1} 来源派系名，{2} 殖民地名） ===== -->
   <LT.Retirement.Letter.Arrived.Label>Guest arrival: {0}</LT.Retirement.Letter.Arrived.Label>

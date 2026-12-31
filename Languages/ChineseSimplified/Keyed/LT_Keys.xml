@@ -10,7 +10,7 @@
   <LT.Settings.Enabled>启用生命阶段折算</LT.Settings.Enabled>
   <LT.Settings.EnabledTip>恋爱成功率按生命阶段当量而非绝对年龄差计算；关闭后完全恢复原版行为。</LT.Settings.EnabledTip>
   <LT.Settings.VerboseLog>输出详细日志</LT.Settings.VerboseLog>
-  <LT.Settings.VerboseLogTip>排查问题时开启；正常游玩请保持关闭。</LT.Settings.VerboseLogTip>
+  <LT.Settings.VerboseLogTip>仅调试包显示：开启后输出详细调试日志；正常游玩请保持关闭。</LT.Settings.VerboseLogTip>
   <LT.Settings.AllowMinorRomance>关闭未成年恋爱门控</LT.Settings.AllowMinorRomance>
   <LT.Settings.AllowMinorRomanceTip>关闭原版非短生物种的 16 岁未成年保护门，降低为相对年龄13岁。（选择此选项后请做好防电准备）</LT.Settings.AllowMinorRomanceTip>
   <LT.Settings.CrossSpeciesFactor>跨种族求偶系数</LT.Settings.CrossSpeciesFactor>
@@ -52,6 +52,35 @@
   <LT.Debug.NaturalDeath.NotEligible>该 pawn 不在善终判定范围内</LT.Debug.NaturalDeath.NotEligible>
   <LT.Debug.NaturalDeath.Chance>善终概率（显示）</LT.Debug.NaturalDeath.Chance>
   <LT.Debug.NaturalDeath.ChanceResult>善终概率 {0}</LT.Debug.NaturalDeath.ChanceResult>
+
+  <!-- ===== 10 老年病：调试动作 ===== -->
+  <LT.Debug.OldAge.AddRheumatismStiffness>老年病：授予风湿（僵硬）</LT.Debug.OldAge.AddRheumatismStiffness>
+  <LT.Debug.OldAge.AddRheumatismAches>老年病：授予风湿（酸痛）</LT.Debug.OldAge.AddRheumatismAches>
+  <LT.Debug.OldAge.AddRheumatismInfirmity>老年病：授予风湿（痼疾）</LT.Debug.OldAge.AddRheumatismInfirmity>
+  <LT.Debug.OldAge.AdvanceRheumatism>老年病：风湿严重度 +0.25</LT.Debug.OldAge.AdvanceRheumatism>
+  <LT.Debug.OldAge.ApplyFullCare>老年病：模拟满质量护理（7 天）</LT.Debug.OldAge.ApplyFullCare>
+  <LT.Debug.OldAge.ExpireCare>老年病：模拟护理到期</LT.Debug.OldAge.ExpireCare>
+  <LT.Debug.OldAge.RemoveRheumatism>老年病：移除风湿</LT.Debug.OldAge.RemoveRheumatism>
+  <LT.Debug.OldAge.AddAgeSpots>老年病：授予老年斑</LT.Debug.OldAge.AddAgeSpots>
+  <LT.Debug.OldAge.RemoveAgeSpots>老年病：移除老年斑</LT.Debug.OldAge.RemoveAgeSpots>
+  <LT.Debug.OldAge.AddMemoryWear>老年病：授予回忆磨损</LT.Debug.OldAge.AddMemoryWear>
+  <LT.Debug.OldAge.RemoveMemoryWear>老年病：移除回忆磨损</LT.Debug.OldAge.RemoveMemoryWear>
+  <LT.Debug.OldAge.TriggerWanderSad>老年病：触发悲伤徘徊</LT.Debug.OldAge.TriggerWanderSad>
+  <LT.Debug.OldAge.ShowStatus>老年病：显示疾病状态</LT.Debug.OldAge.ShowStatus>
+  <LT.Debug.OldAge.DefMissing>缺少 HediffDef：{0}</LT.Debug.OldAge.DefMissing>
+  <LT.Debug.OldAge.RheumatismMissing>该 pawn 当前没有风湿。</LT.Debug.OldAge.RheumatismMissing>
+  <LT.Debug.OldAge.TendUnavailable>风湿没有 TendDuration 组件，无法模拟护理。</LT.Debug.OldAge.TendUnavailable>
+  <LT.Debug.OldAge.RheumatismSet>已设置风湿 severity = {0}</LT.Debug.OldAge.RheumatismSet>
+  <LT.Debug.OldAge.RheumatismAdvanced>风湿 severity：{0} → {1}</LT.Debug.OldAge.RheumatismAdvanced>
+  <LT.Debug.OldAge.CareApplied>已模拟满质量护理（tendTicksLeft = {0}）</LT.Debug.OldAge.CareApplied>
+  <LT.Debug.OldAge.CareExpired>已模拟护理到期（tendTicksLeft = 0）</LT.Debug.OldAge.CareExpired>
+  <LT.Debug.OldAge.NoBrain>该 pawn 没有大脑部位，无法授予回忆磨损。</LT.Debug.OldAge.NoBrain>
+  <LT.Debug.OldAge.WanderBlocked>该 pawn 当前无法进入悲伤徘徊状态。</LT.Debug.OldAge.WanderBlocked>
+  <LT.Debug.OldAge.StatusNone>无</LT.Debug.OldAge.StatusNone>
+  <LT.Debug.OldAge.StatusPresent>有</LT.Debug.OldAge.StatusPresent>
+  <LT.Debug.OldAge.StatusRheumatismTended>严重度 {0}，阶段 {1}，护理中（剩余 {2} tick）</LT.Debug.OldAge.StatusRheumatismTended>
+  <LT.Debug.OldAge.StatusRheumatismUntended>严重度 {0}，阶段 {1}，未护理</LT.Debug.OldAge.StatusRheumatismUntended>
+  <LT.Debug.OldAge.Status>年龄 {0} / 寿命 {1}（{2}）\n风湿：{3}\n老年斑：{4}\n回忆磨损：{5}（绝对年龄门槛 150）</LT.Debug.OldAge.Status>
 
   <!-- ===== 养老任务：到达与结算 Letter（{0} 老人短名，{1} 来源派系名，{2} 殖民地名） ===== -->
   <LT.Retirement.Letter.Arrived.Label>客人抵达：{0}</LT.Retirement.Letter.Arrived.Label>

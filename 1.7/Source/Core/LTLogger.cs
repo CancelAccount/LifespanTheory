@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Verse;
 
 namespace LifespanTheory
@@ -68,11 +69,17 @@ namespace LifespanTheory
         /// <summary>错误：功能不可用等需要玩家注意的问题。</summary>
         public static void Error(string module, string message) => Log.Error(Tag(module) + " " + message);
 
-        /// <summary>仅在设置中开启详细日志时输出；设置未初始化时静默。</summary>
+        /// <summary>
+        /// 调试日志：仅在 Debug 包中编译并输出；调用点在 Release 编译时由 <see cref="ConditionalAttribute"/> 整体移除，不留下参数求值或字符串开销。
+        /// Debug 包内仍需设置中开启详细日志才实际写入；设置未初始化时静默。
+        /// </summary>
+        [Conditional("DEBUG")]
         public static void Debug(string module, string message)
         {
+#if DEBUG
             if (LTMod.Settings != null && LTMod.Settings.verboseLogging)
                 Log.Message(Tag(module) + " [调试] " + message);
+#endif
         }
     }
 }

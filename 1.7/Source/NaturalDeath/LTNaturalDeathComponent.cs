@@ -62,8 +62,10 @@ namespace LifespanTheory
             Scan(now);
         }
 
-        /// <summary>调试：跳过一切条件，立即善终。</summary>
+#if DEBUG
+        /// <summary>调试：跳过一切条件，立即善终（仅 Debug 包与调试动作使用）。</summary>
         public void ForceKill(Pawn pawn) => LTNaturalDeath.KillNow(pawn);
+#endif
 
         /// <summary>
         /// 扫描：有睡眠需求者——入睡时定下本次睡眠的掷骰时刻（1–3 小时后），

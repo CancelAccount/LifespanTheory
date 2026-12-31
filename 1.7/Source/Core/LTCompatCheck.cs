@@ -137,7 +137,7 @@ namespace LifespanTheory
 
                 if (LTConstants.KnownConflictMods.TryGetValue(mod.PackageIdNonUnique, out string? note)
                     && !string.IsNullOrEmpty(note))
-                    LTLogger.Msg(LTLogModule.Core, "已启用 " + mod.Name + "（" + mod.PackageIdNonUnique + "）：" + note);
+                    LTLogger.Debug(LTLogModule.Core, "已启用 " + mod.Name + "（" + mod.PackageIdNonUnique + "）：" + note);
             }
         }
     }

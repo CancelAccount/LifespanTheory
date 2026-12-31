@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 10 老年病（D152 / D153） -->
+  <LT_Rheumatism.label>风湿</LT_Rheumatism.label>
+  <LT_Rheumatism.description>一种慢性炎症，会导致关节疼痛与僵硬，导致患者疼痛与行动不便，若不持续疗养会随时间逐渐加重。</LT_Rheumatism.description>
+  <LT_Rheumatism.stages.stiffness.label>僵硬</LT_Rheumatism.stages.stiffness.label>
+  <LT_Rheumatism.stages.aches.label>酸痛</LT_Rheumatism.stages.aches.label>
+  <LT_Rheumatism.stages.infirmity.label>痼疾</LT_Rheumatism.stages.infirmity.label>
+
+  <!-- 10 老年病（D154） -->
+  <LT_AgeSpots.label>老年斑</LT_AgeSpots.label>
+  <LT_AgeSpots.description>随着皮肤老化，色素堆积，导致皮肤出现暗沉而丑陋的深色斑块，仿佛预示着愈加逼近的终末。</LT_AgeSpots.description>
+
+  <!-- 10 老年病（D155） -->
+  <LT_MemoryWear.label>回忆磨损</LT_MemoryWear.label>
+  <LT_MemoryWear.description>随着经历的时光越发久远，曾经珍贵的的记忆正逐渐变得模糊，如同时间本身般流逝而无力挽回。该症状并非生理性病变，但患者常常为此感到悲伤与恍惚。</LT_MemoryWear.description>
+</LanguageData>

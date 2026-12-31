@@ -162,6 +162,7 @@ namespace LifespanTheory
                 ? pawn.GetStatValue(StatDefOf.CancerRate, true, -1)
                 : 1f;
             float actualBioAge = pawn.ageTracker.AgeBiologicalYearsFloat;
+            float lifespan = LTAgeScaleUtility.EffectiveLifespan(pawn);
             int maxYear = Mathf.FloorToInt(equivAge);
 
             for (int year = 1; year < maxYear; year++)
@@ -172,6 +173,14 @@ namespace LifespanTheory
                     HediffGiver_Birthday giver = givers[i];
                     if (giver.hediff == null || giver.ageFractionChanceCurve == null)
                         continue;
+
+                    // D155：模拟“等效人类 year 岁获得”时换算为实际生理年龄，未满 150 岁不发放回忆磨损。
+                    if (LTOldAgeDiseaseUtility.IsMemoryWear(giver.hediff))
+                    {
+                        float actualAgeAtYear = (float)year / LTConstants.HumanLifeExpectancy * lifespan;
+                        if (!LTOldAgeDiseaseUtility.MeetsMemoryWearAbsoluteAge(actualAgeAtYear))
+                            continue;
+                    }
 
                     float chance = giver.ageFractionChanceCurve.Evaluate(x);
                     if (ModsConfig.BiotechActive && giver.hediff == HediffDefOf.Carcinoma)

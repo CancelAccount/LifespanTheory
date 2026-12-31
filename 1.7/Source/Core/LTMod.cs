@@ -52,10 +52,13 @@ namespace LifespanTheory
                 "LT.Settings.Enabled".Translate(),
                 ref Settings.enabled,
                 "LT.Settings.EnabledTip".Translate());
+#if DEBUG
+            // 详细日志仅 Debug 包提供；Release 包中 LTLogger.Debug 调用已在编译期移除，不展示无效开关。
             listing.CheckboxLabeled(
                 "LT.Settings.VerboseLog".Translate(),
                 ref Settings.verboseLogging,
                 "LT.Settings.VerboseLogTip".Translate());
+#endif
 
             // 记录勾选前状态，用于识别「由关转开」的一次性触发。
             bool allowedBefore = Settings.allowMinorRomance;

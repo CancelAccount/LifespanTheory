@@ -260,7 +260,8 @@ namespace LifespanTheory
             return pawn != null ? pawn.LabelShort : "?";
         }
 
-        // ================= 调试辅助 =================
+#if DEBUG
+        // ================= 调试辅助（仅 Debug 包） =================
 
         /// <summary>调试：把已住时间推到上限，触发待离开流程。</summary>
         public void DebugForceStayComplete()
@@ -305,5 +306,6 @@ namespace LifespanTheory
                 + $"平均心情={normAvg:0.###}(样本{moodCount}) 奖励基准={baseValue:0.#} 强制加入={debugForceJoinOffer} "
                 + $"低心情={moodBelowTicks}/{LTConstants.RetirementLowMoodFailTicks} 低心情阈值={lowMoodThreshold:0.##} 冷却={next}";
         }
+#endif
     }
 }

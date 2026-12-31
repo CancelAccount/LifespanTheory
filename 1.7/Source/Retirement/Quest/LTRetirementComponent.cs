@@ -20,8 +20,10 @@ namespace LifespanTheory
         /// <summary>隐藏后续任务（子女加入 / 延迟奖励）的下次轮询 tick（降频到 TickLongInterval，不随主任务 250 tick 轮询）。</summary>
         private int nextHiddenQuestPollTick;
 
-        /// <summary>调试动作使用：本次生成绕过冷却与单实例检查（用完即复位）。</summary>
+#if DEBUG
+        /// <summary>调试动作使用：本次生成绕过冷却与单实例检查（用完即复位，仅 Debug 包）。</summary>
         public static bool DebugBypassOffer;
+#endif
 
         public LTRetirementComponent(Game game)
         {
@@ -65,9 +67,10 @@ namespace LifespanTheory
         /// <summary>当前是否允许发放新养老任务：无进行中任务，且满足 5 天 + 上次实际持续时间冷却。</summary>
         public bool CanOfferNow()
         {
+#if DEBUG
             if (DebugBypassOffer)
                 return true;
-
+#endif
             if (LTRetirementUtility.FindActivePart() != null)
                 return false;
 
@@ -98,6 +101,7 @@ namespace LifespanTheory
                 + $"下次最早冷却至第 {((lastEndTick + LTConstants.RetirementCooldownBaseDays * GenDate.TicksPerDay + lastDurationTicks) / (float)GenDate.TicksPerDay):0.##} 天。");
         }
 
+#if DEBUG
         /// <summary>调试：跳过冷却与单实例限制（仅清空本组件冷却记录，不强制结束现有任务）。</summary>
         public void DebugResetCooldown()
         {
@@ -116,5 +120,6 @@ namespace LifespanTheory
                 return "已到期";
             return $"{remaining / (float)GenDate.TicksPerDay:0.##} 天后到期";
         }
+#endif
     }
 }

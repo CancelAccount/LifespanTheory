@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    10 老年病（D32）：把三种新老年病加入原版 OrganicStandard 生日病集合，
+    使人类、HAR 外星种族与 05 任务老人（D95 相对年龄生成）都通过原版 HediffGiver_Birthday 获得。
+    - 风湿：0.55 起，0.55→0 / 0.7→0.004 / 0.85→0.008 / 1.0→0.012（D152）；
+      病程改为自然时间进展（D156，参考哮喘）：未护理 +0.02/天，生成老人按 averageSeverityPerDayBeforeGeneration=0.02 模拟既往病程
+    - 老年斑：0.50 起，0.5→0 / 0.65→0.005 / 0.8→0.01 / 1.0→0.015（D154）
+    - 回忆磨损：0.70 起，0.7→0 / 0.85→0.004 / 1.0→0.01 / 1.2→0.02；挂大脑，另由
+      Patch_MemoryWearAgeGate 在应用 / 生成模拟入口强制绝对生理年龄 ≥150（D155）
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffGiverSetDef[defName="OrganicStandard"]/hediffGivers</xpath>
+    <value>
+      <li Class="HediffGiver_Birthday">
+        <hediff>LT_Rheumatism</hediff>
+        <averageSeverityPerDayBeforeGeneration>0.02</averageSeverityPerDayBeforeGeneration>
+        <ageFractionChanceCurve>
+          <points>
+            <li>(0.55, 0)</li>
+            <li>(0.7, 0.004)</li>
+            <li>(0.85, 0.008)</li>
+            <li>(1, 0.012)</li>
+          </points>
+        </ageFractionChanceCurve>
+      </li>
+      <li Class="HediffGiver_Birthday">
+        <hediff>LT_AgeSpots</hediff>
+        <ageFractionChanceCurve>
+          <points>
+            <li>(0.5, 0)</li>
+            <li>(0.65, 0.005)</li>
+            <li>(0.8, 0.01)</li>
+            <li>(1, 0.015)</li>
+          </points>
+        </ageFractionChanceCurve>
+      </li>
+      <li Class="HediffGiver_Birthday">
+        <hediff>LT_MemoryWear</hediff>
+        <partsToAffect>
+          <li>Brain</li>
+        </partsToAffect>
+        <countToAffect>1</countToAffect>
+        <ageFractionChanceCurve>
+          <points>
+            <li>(0.7, 0)</li>
+            <li>(0.85, 0.004)</li>
+            <li>(1, 0.01)</li>
+            <li>(1.2, 0.02)</li>
+          </points>
+        </ageFractionChanceCurve>
+      </li>
+    </value>
+  </Operation>
+</Patch>

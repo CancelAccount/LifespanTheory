@@ -12,6 +12,7 @@ namespace LifespanTheory
     /// </summary>
     public partial class LTRetirementQuestPart : QuestPart, ILTNaturalDeathAllowed
     {
+#if DEBUG
         /// <summary>调试开关（不存档）：置位后下次成功结算时所有符合条件的子女都请求加入，便于验证加入流程。</summary>
         public bool debugForceJoinOffer;
 
@@ -21,6 +22,7 @@ namespace LifespanTheory
             debugForceJoinOffer = true;
             LTLogger.Msg(LTLogModule.Retirement, "调试：已开启强制子女加入请求（下次成功结算生效）。");
         }
+#endif
 
         // ================= 价值计算（D120） =================
 
@@ -128,7 +130,11 @@ namespace LifespanTheory
                     continue;
                 if (recruited.Contains(child) || !leftSafely.Contains(child))
                     continue;
-                if (debugForceJoinOffer || Rand.Chance(normAvg))
+                bool requestJoin = Rand.Chance(normAvg);
+#if DEBUG
+                requestJoin |= debugForceJoinOffer;
+#endif
+                if (requestJoin)
                     requesters.Add(child);
             }
             if (requesters.Count == 0)

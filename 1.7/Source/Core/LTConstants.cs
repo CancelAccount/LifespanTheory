@@ -49,7 +49,7 @@ namespace LifespanTheory
         /// <summary>RimWorld 一年天数，用于把现实年数换算为成长点模拟天数。</summary>
         public const float DaysPerYear = 60f;
 
-        /// <summary>标准童年骨架判定：阶段边界（0 / 3 / 13 / 18）浮点比较容差（D134）。</summary>
+        /// <summary>标准童年骨架判定：阶段边界（0 / 3 / 13 / 18）浮点比较容差（D151）。</summary>
         public const float StageAgeMatchTolerance = 0.001f;
 
         /// <summary>寿命论倍率滑条下限（D28）：1 倍不介入，保留原版难度设置。</summary>
@@ -340,5 +340,18 @@ namespace LifespanTheory
         /// 70% 以上不变，等于或低于门槛不生效。
         /// </summary>
         public const float CaneMovingFloor = 0.7f;
+
+        // ==== 10 老年病（M23：D152 / D153 / D154 / D155 / D156） ====
+
+        /// <summary>三病的 HediffDef 名。</summary>
+        public const string RheumatismHediffDefName = "LT_Rheumatism";
+        public const string AgeSpotsHediffDefName = "LT_AgeSpots";
+        public const string MemoryWearHediffDefName = "LT_MemoryWear";
+
+        /// <summary>风湿护理期间疼痛 / 能力惩罚的保留比例（D153 / D157）：护理时输出原阶段的 50%。</summary>
+        public const float RheumatismCarePenaltyFactor = 0.5f;
+
+        /// <summary>回忆磨损绝对年龄门槛（D155）：生理年龄需 ≥150 年且相对年龄 ≥0.70。</summary>
+        public const float MemoryWearMinAbsoluteAgeYears = 150f;
     }
 }

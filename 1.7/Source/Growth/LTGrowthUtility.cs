@@ -9,7 +9,7 @@ namespace LifespanTheory
     /// <summary>
     /// 07 成长进度工具：为显式声明 HAR 成年锚且童年骨架标准的外星 Humanlike 种族计算缩放后的成长时间轴，
     /// 启动时改写内存中的生命阶段 / 工作门限 minAge，并提供速率换算、成长点模拟与生成 / UI 判定助手。
-    /// 节点公式（D131 / D134）：Scale = 显式成年锚 / 18；Scale > 1 按阶段间隔向上取整（B1=ceil(3S)、
+    /// 节点公式（D131 / D151）：Scale = 显式成年锚 / 18；Scale > 1 按阶段间隔向上取整（B1=ceil(3S)、
     /// M1=B1+ceil(4S)、M2=M1+ceil(3S)、M3=M2+ceil(3S)）；Scale < 1 绝对就近取整（B1=round(3S)、
     /// M1=round(7S)、M2=round(10S)、M3=round(13S)）；成年锚保持原值。自定义童年阶段逻辑的种族保护跳过。
     /// </summary>
@@ -186,7 +186,7 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 成长段年龄速率换算（D132 / D134）：生物年龄 &lt; 成年锚且不在成长舱内时，
+        /// 成长段年龄速率换算（D132 / D151）：生物年龄 &lt; 成年锚且不在成长舱内时，
         /// 把原版结果按 (Scale × R(bio / Scale)) / R(bio) 比例换算，使等效年龄按原版曲线推进；
         /// 以比例保留基因因子与其他 mod 的乘性修改。生物年龄 ≥ 成年锚后统一按成年倍率：
         /// 比例 AdultAgingMultiplier / R(bio)，成年锚 ≥ 20 时等价原版，成年锚 &lt; 20 时移除原版
@@ -368,7 +368,7 @@ namespace LifespanTheory
 
         /// <summary>
         /// 构建种族节点：仅支持显式声明 HAR 成年锚（D133，≠18）且通过标准童年骨架、
-        /// 标准 HAR 成长配置与节点合法性校验的外星 Humanlike；自定义童年逻辑种族保护跳过（D134）。
+        /// 标准 HAR 成长配置与节点合法性校验的外星 Humanlike；自定义童年逻辑种族保护跳过（D151）。
         /// </summary>
         private static CacheEntry BuildEntry(ThingDef def)
         {
@@ -438,7 +438,7 @@ namespace LifespanTheory
             }
             else
             {
-                // D134：显式成年锚 < 18，绝对就近取整，贴近人类 3 / 7 / 10 / 13 对应现实时间。
+                // D151：显式成年锚 < 18，绝对就近取整，贴近人类 3 / 7 / 10 / 13 对应现实时间。
                 babyEnd = RoundAge(LTConstants.HumanBabyStageEndAge * scale);
                 moment1 = RoundAge(LTConstants.HumanGrowthMoment1Age * scale);
                 moment2 = RoundAge(LTConstants.HumanGrowthMoment2Age * scale);
@@ -480,7 +480,7 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 标准童年骨架校验（D134）：4 或 5 个阶段，顺序为 Baby(0) → Child(3) → [PreTeen(3&lt;x&lt;13)] →
+        /// 标准童年骨架校验（D151）：4 或 5 个阶段，顺序为 Baby(0) → Child(3) → [PreTeen(3&lt;x&lt;13)] →
         /// Teen(Adult,13) → Adult(Adult,18)，不允许额外阶段（Elder / Ancient）或自定义边界；防止压缩自带童年设计的种族。
         /// </summary>
         private static bool HasStandardChildhoodLayout(
@@ -544,7 +544,7 @@ namespace LifespanTheory
         }
 
         /// <summary>
-        /// 标准 HAR 成长配置校验（D134）：`growthAges` 为空或恰为 {7,10,13}，
+        /// 标准 HAR 成长配置校验（D151）：`growthAges` 为空或恰为 {7,10,13}，
         /// `growthFactorByAge` 为空；自定义成长时刻 / 成长系数曲线（如 Gerzee、Monolyn）视为自带童年逻辑并跳过。
         /// </summary>
         private static bool HasStandardGrowthSettings(ThingDef def)
@@ -581,7 +581,7 @@ namespace LifespanTheory
             return index == 3;
         }
 
-        /// <summary>节点合法性校验（D134）：正整数、严格递增、M3 不超过成年锚，并覆盖生成器与文案的最低年龄门槛。</summary>
+        /// <summary>节点合法性校验（D151）：正整数、严格递增、M3 不超过成年锚，并覆盖生成器与文案的最低年龄门槛。</summary>
         private static bool AreNodesValid(int babyEnd, int moment1, int moment2, int moment3, float anchor)
         {
             if (babyEnd < 1)

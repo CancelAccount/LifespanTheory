@@ -106,6 +106,7 @@ namespace LifespanTheory
             LTRetirementUtility.SpawnItemPackNear(elder.Map, elder.Position, feeValue, "低心情失败住宿费");
         }
 
+#if DEBUG
         /// <summary>
         /// 调试：立即按当前已住天数触发低心情失败流程（验证住宿费、专属失败 Letter 与成员离图）。
         /// 返回是否成功触发；未到达或已结算时返回 false。
@@ -120,5 +121,6 @@ namespace LifespanTheory
             FailLowMood(Find.TickManager.TicksGame);
             return true;
         }
+#endif
     }
 }

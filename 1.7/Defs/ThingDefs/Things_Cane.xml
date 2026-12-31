@@ -68,7 +68,8 @@
       <workSkill>Crafting</workSkill>
       <effectWorking>Smith</effectWorking>
       <soundWorking>Recipe_Smith</soundWorking>
-      <recipeUsers>
+      <!-- Inherit="False"：BaseMeleeWeapon 默认 recipeUsers 含两种锻造台，不关闭继承会导致手工款也出现在锻造台。 -->
+      <recipeUsers Inherit="False">
         <li>CraftingSpot</li>
       </recipeUsers>
       <displayPriority>300</displayPriority>
@@ -90,7 +91,8 @@
       <workSkill>Crafting</workSkill>
       <effectWorking>Smith</effectWorking>
       <soundWorking>Recipe_Smith</soundWorking>
-      <recipeUsers>
+      <!-- Inherit="False"：显式绑定锻造台，只做锻造款，不继承父类列表。 -->
+      <recipeUsers Inherit="False">
         <li>FueledSmithy</li>
         <li>ElectricSmithy</li>
       </recipeUsers>

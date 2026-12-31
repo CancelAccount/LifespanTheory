@@ -24,7 +24,7 @@ namespace LifespanTheory
         /// </summary>
         public float weddingLifespanGapThreshold = LTConstants.DefaultWeddingLifespanGapThreshold;
 
-        /// <summary>是否输出详细日志；发行版默认关闭，避免刷屏。</summary>
+        /// <summary>是否输出详细调试日志；仅 Debug 包设置页显示并生效，Release 包编译期移除全部调试日志调用。</summary>
         public bool verboseLogging;
 
         /// <summary>

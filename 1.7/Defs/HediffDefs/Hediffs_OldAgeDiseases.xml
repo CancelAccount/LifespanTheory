@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    10 老年病（D32 / D152–D157）：
+    - LT_Rheumatism：风湿，D156 改为参考哮喘的自然时间进展（未护理 +0.02/天，护理净 -0.05/天）；
+      保留三阶段效果，可 Tending；护理期间由自定义 Hediff_LTRheumatism 重写 CurStage 将当前阶段
+      疼痛 / 能力惩罚减半（D157，不再单开药物护理 Hediff），与 severity 下降叠加。
+    - LT_AgeSpots：老年斑，单 stage，固定 PawnBeauty -1（D154）。
+    - LT_MemoryWear：回忆磨损，挂大脑，单 stage，间歇触发原版 Wander_Sad（D155）。
+    三病均不致死；英文文案内嵌于此，中文见 Languages/ChineseSimplified/DefInjected/HediffDef。
+  -->
+
+  <HediffDef ParentName="ChronicDiseaseBase">
+    <defName>LT_Rheumatism</defName>
+    <hediffClass>LifespanTheory.Hediff_LTRheumatism</hediffClass>
+    <label>rheumatism</label>
+    <description>A chronic inflammation that causes joint pain and stiffness, leading to pain and reduced mobility. Without ongoing medical care, it gradually worsens over time.</description>
+    <initialSeverity>0.25</initialSeverity>
+    <minSeverity>0.05</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>true</tendable>
+    <everCurableByItem>true</everCurableByItem>
+    <cureAllAtOnceIfCuredByItem>true</cureAllAtOnceIfCuredByItem>
+    <removeOnQuestLodgers>false</removeOnQuestLodgers>
+    <comps>
+      <li Class="HediffCompProperties_Immunizable">
+        <severityPerDayNotImmune>0.02</severityPerDayNotImmune>
+      </li>
+      <li Class="HediffCompProperties_TendDuration">
+        <baseTendDurationHours>168</baseTendDurationHours>
+        <tendAllAtOnce>true</tendAllAtOnce>
+        <severityPerDayTended>-0.07</severityPerDayTended>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>stiffness</label>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.04</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.04</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <label>aches</label>
+        <minSeverity>0.5</minSeverity>
+        <painOffset>0.16</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.08</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.08</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <label>infirmity</label>
+        <minSeverity>0.8</minSeverity>
+        <painOffset>0.24</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.12</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.12</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="ChronicDiseaseBase">
+    <defName>LT_AgeSpots</defName>
+    <label>age spots</label>
+    <description>As the skin ages, pigment builds up, leaving dark, dull and unsightly patches, as if foretelling an ever-approaching end.</description>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>true</everCurableByItem>
+    <cureAllAtOnceIfCuredByItem>true</cureAllAtOnceIfCuredByItem>
+    <removeOnQuestLodgers>false</removeOnQuestLodgers>
+    <stages>
+      <li>
+        <statOffsets>
+          <PawnBeauty>-1</PawnBeauty>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef ParentName="ChronicDiseaseBase">
+    <defName>LT_MemoryWear</defName>
+    <label>memory wear</label>
+    <description>As the years go by, once-precious memories slowly grow blurred, slipping away like time itself beyond recovery. This is not a physiological illness, yet those afflicted often feel sorrowful and dazed.</description>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <tendable>false</tendable>
+    <everCurableByItem>true</everCurableByItem>
+    <cureAllAtOnceIfCuredByItem>true</cureAllAtOnceIfCuredByItem>
+    <removeOnQuestLodgers>false</removeOnQuestLodgers>
+    <stages>
+      <li>
+        <mentalStateGivers>
+          <li>
+            <mentalState>Wander_Sad</mentalState>
+            <mtbDays>12</mtbDays>
+          </li>
+        </mentalStateGivers>
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>
