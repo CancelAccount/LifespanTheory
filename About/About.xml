@@ -3,16 +3,40 @@
   <name>边缘寿命论 Lifespan Theory</name>
   <author>Cancelation</author>
   <packageId>Cancelation.LifespanTheory</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>1.0.0</modVersion>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
   <description>
-    边缘寿命论：殖民者恋爱成功率按生命阶段当量而非绝对年龄差计算，长生种和短生种之间不再因绝对年龄差过大而无恋爱机会。
-    如 80 岁成年、750 年寿命的种族，100 岁时相当于人类的青年，与20岁的人类无恋爱年龄差惩罚。
+    边缘寿命论
+    关于寿命不同的种族以及暮年之人的内容扩展模组。
 
-    Lifespan Theory: romance chance between colonists is evaluated by life-stage-equivalent age instead of absolute age gap, so long-lived and short-lived races no longer lose all romance opportunity due to age difference.
-    Example: a race that matures at 80 with a 750-year lifespan is treated as a young adult at age 100, and has no romance age gap penalty with age 20.
+    【齐彭殇为妄作 · 跨越寿命的爱情】
+    · 生命阶段等效年龄：恋爱成功率按生命阶段当量而非绝对年龄差计算，长生种和短生种之间不再因绝对年龄差过大而无恋爱机会。
+      例：80 岁成年、750 年寿命的种族，100 岁时相当于人类的青年，与 20 岁的人类无恋爱年龄差惩罚。
+    · 若长生种与短生种终成眷属，会有更高的心情加成；当然，随着其中一方的衰老，双方也会有对应的悲伤之情。
+
+    【修短随化 · 生老病死的最后一站】
+    · 衰老倍率：殖民者 / 囚犯 / 奴隶成年后的衰老速度可调节，至多 6 倍。
+    · 善终机制：生命接近终点时概率触发善终，带有专属死因与心情替换。
+    · 养老任务：接待异乡老人与子女，照料其最后一程。
+    · 拐杖：为行动不便者提供一定的移动能力。
+    · 新增老年病：风湿、老年斑、回忆磨损。
+
+    Lifespan Theory
+    A RimWorld 1.7 expansion mod about lifespan gaps and the end of life.
+
+    [Romance Across Lifespans]
+    · Life-stage equivalent age: romance chance is evaluated by life-stage-equivalent age instead of absolute age gap, so long-lived and short-lived races no longer lose all romance opportunity due to age difference.
+      Example: a race that matures at 80 with a 750-year lifespan is treated as a young adult at age 100 and has no romance age gap penalty with a 20-year-old human.
+    · When a long-lived and a short-lived race do become a couple, they receive a higher mood bonus; naturally, as one of them ages, both will feel the corresponding sorrow.
+
+    [Aging · The Final Stop of Life]
+    · Aging speed: the aging speed of colonists, prisoners and slaves after adulthood can be adjusted, up to 6×.
+    · Natural death: near the end of life, there is a chance to trigger a peaceful passing, with a dedicated cause of death and mood replacement.
+    · Retirement quest: host an elderly visitor from afar and their children, caring for them through their final journey.
+    · Canes: provide some mobility for those with impaired movement.
+    · Added old-age ailments: rheumatism, age spots, and memory wear.
   </description>
   <modDependencies>
     <li>
