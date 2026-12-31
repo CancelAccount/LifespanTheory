@@ -304,6 +304,12 @@ namespace LifespanTheory
             // D107：成员到达后是玩家派系的临时殖民者，逗留期不创建任务 Lord，交给普通殖民者 AI；
             // 只有送葬 / 离图阶段才由任务 Lord 接管。
             DisableElderWork(elder);
+            TechLevel sourceTechLevel = faction?.def?.techLevel ?? TechLevel.Undefined;
+            if (LTCaneUtility.TryEquipCaneForLowMoving(elder, sourceTechLevel))
+            {
+                LTLogger.Msg(LTLogModule.Retirement,
+                    $"老人 {LabelOf(elder)} 到达时移动能力不高于 {LTConstants.CaneMovingFloor:P0}（来源派系科技等级 {sourceTechLevel}），已自动装备拐杖。");
+            }
             SendLetter(LTConstants.RetirementLetterArrivedLabelKey, LTConstants.RetirementLetterArrivedTextKey,
                 LetterDefOf.PositiveEvent);
             LTLogger.Msg(LTLogModule.Retirement,

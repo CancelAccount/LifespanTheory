@@ -106,4 +106,7 @@
   <LT.Debug.Retirement.ForceLowMoodFailure>强制低心情失败</LT.Debug.Retirement.ForceLowMoodFailure>
   <LT.Debug.Retirement.ForceLowMoodFailureDone>已触发低心情失败，并按已住天数留下住宿费</LT.Debug.Retirement.ForceLowMoodFailureDone>
   <LT.Debug.Retirement.LowMoodNotReady>老人尚未到达，无法触发低心情失败</LT.Debug.Retirement.LowMoodNotReady>
+
+  <!-- ===== 拐杖（08） ===== -->
+  <LT.Cane.Impactor>拐杖</LT.Cane.Impactor>
 </LanguageData>

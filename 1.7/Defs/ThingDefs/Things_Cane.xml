@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    拐杖（D30 / D138 / D142）：近战武器，占主武器槽；基础数值参考原版 MeleeWeapon_Club（costStuffCount 40 / Mass 2），
+    WorkToMake 经 D142 调整为 3000。
+    两款除贴图与制作台外完全相同，共享字段统一收在抽象基类 LT_CaneBase，
+    各自只声明 defName / graphicData / recipeMaker：
+      LT_Cane          手工加工点制作，木制手作风贴图；
+      LT_Cane_Smithed  燃料 / 电动锻造台制作，上一版带金属箍的贴图。
+    与原版 Club 的差异：
+      1. stuffCategories 仅 Woody（原木），不占用金属 / 石质；
+      2. 不带 weaponTags（NeolithicMeleeBasic），避免被原版 NPC 武器生成池选中而凭空发拐杖。
+    效果由 Patch_CaneMovingCapacity 提供：移动能力高于行动门槛、低于 70% 且 setMax 上限 ≥ 70% 时抬到 70%。
+    文案：英文内嵌于此，中文见 Languages/ChineseSimplified/DefInjected/ThingDef。
+  -->
+  <ThingDef Name="LT_CaneBase" Abstract="True" ParentName="BaseMeleeWeapon_Blunt">
+    <label>cane</label>
+    <description>A sturdy walking stick that helps those who have trouble moving get around. What goes on four legs in the morning, two legs at noon, and three legs in the evening?</description>
+    <uiIconScale>1.1</uiIconScale>
+    <techLevel>Neolithic</techLevel>
+    <weaponClasses>
+      <li>Neolithic</li>
+    </weaponClasses>
+    <costStuffCount>40</costStuffCount>
+    <statBases>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>2</Mass>
+    </statBases>
+    <!-- 贴图主轴自正上方顺时针约 41°；待机持械 num = 53 + offset，故屏幕角度 ≈ 94 + offset。-84 ≈ 竖直略倾 10°，接近拄杖；原版 Club 的 -65 会斜成 29°。 -->
+    <equippedAngleOffset>-84</equippedAngleOffset>
+    <stuffCategories>
+      <li>Woody</li>
+    </stuffCategories>
+    <tools>
+      <li>
+        <label>handle</label>
+        <capacities>
+          <li>Poke</li>
+        </capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>head</label>
+        <labelUsedInLogging>false</labelUsedInLogging>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>14</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="LT_CaneBase">
+    <defName>LT_Cane</defName>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/LTCane</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <!-- D144：CutoutComplex + 同目录 LTCane_m.png（黑白灰度：白 = 随材料变色，黑 = 保持贴图原色）。平涂贴图下亮白木质与中性灰木纹色块为白（随材料变色），麻色缠绳与描边为黑、保持贴图原色。
+           必须用 _m 后缀而不是 maskPath：带材料着色时走的 Graphic_Single.GetColoredVersion 不传 maskPath，只按 path + "_m" 兜底查找。 -->
+      <shaderType>CutoutComplex</shaderType>
+      <!-- D143：贴图主轴 1144px / 1024 画布 ≈ 1.12 格，默认 drawSize 1,1 时比人物还高；0.75 让钩柄落在手部、杖尖落在脚底 -->
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+      </recipeUsers>
+      <displayPriority>300</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="LT_CaneBase">
+    <defName>LT_Cane_Smithed</defName>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/LTCaneSmithed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <!-- D144：CutoutComplex + 同目录 LTCaneSmithed_m.png（平涂贴图下只有浅灰白木质为白；上段环扣钢灰、中段哑光塑料、下段杖尖钢灰与描边为黑、保持原色，段间木质随材料变色） -->
+      <shaderType>CutoutComplex</shaderType>
+      <!-- D143：同手工款，0.75 使两款手持长度一致 -->
+      <drawSize>0.75</drawSize>
+    </graphicData>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <displayPriority>300</displayPriority>
+    </recipeMaker>
+  </ThingDef>
+</Defs>

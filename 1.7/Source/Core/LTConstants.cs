@@ -326,5 +326,19 @@ namespace LifespanTheory
                 ["divinederivative.romance"] =
                     "Way Better Romance 也会改写恋爱判定；本 mod 的跨种族系数与其设置可能叠加，请按需只保留一处。",
             };
+
+        // ==== 08 拐杖（D30） ====
+
+        /// <summary>拐杖 ThingDef 的 defName（近战武器，占主武器槽）。</summary>
+        public const string CaneDefName = "LT_Cane";
+
+        /// <summary>锻造款拐杖 ThingDef 的 defName（D138：锻造台制作，贴图与手工款不同，效果一致）。</summary>
+        public const string CaneSmithedDefName = "LT_Cane_Smithed";
+
+        /// <summary>
+        /// 拄拐后的移动能力下限（D30 / D139）：原值高于行动门槛（Moving.minForCapable，原版 0.15）时至少抬到该值；
+        /// 70% 以上不变，等于或低于门槛不生效。
+        /// </summary>
+        public const float CaneMovingFloor = 0.7f;
     }
 }

@@ -108,4 +108,7 @@
   <LT.Debug.Retirement.ForceLowMoodFailure>Force low-mood failure</LT.Debug.Retirement.ForceLowMoodFailure>
   <LT.Debug.Retirement.ForceLowMoodFailureDone>Low-mood failure triggered; a lodging fee was left based on days stayed.</LT.Debug.Retirement.ForceLowMoodFailureDone>
   <LT.Debug.Retirement.LowMoodNotReady>The elder has not arrived yet; low-mood failure cannot be triggered.</LT.Debug.Retirement.LowMoodNotReady>
+
+  <!-- ===== Cane (08) ===== -->
+  <LT.Cane.Impactor>cane</LT.Cane.Impactor>
 </LanguageData>

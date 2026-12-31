@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 两款拐杖除贴图与制作台外完全相同，文案共用同一套。 -->
+  <LT_Cane.label>拐杖</LT_Cane.label>
+  <LT_Cane.description>一根结实的拐杖，帮助行动不便之人行走。什么东西早上四条腿，中午两条腿，晚上三条腿？</LT_Cane.description>
+  <LT_Cane_Smithed.label>拐杖</LT_Cane_Smithed.label>
+  <LT_Cane_Smithed.description>一根结实的拐杖，帮助行动不便之人行走。什么东西早上四条腿，中午两条腿，晚上三条腿？</LT_Cane_Smithed.description>
+</LanguageData>
